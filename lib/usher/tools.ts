@@ -4,7 +4,7 @@ import * as M from '../metrics.ts';
 import { ValidationError } from '../db.ts';
 import type { Scope } from '../db.ts';
 import type { ChangePayload, EvidenceSnapshot, Fact, FactKind, FactUnit, Proposal, TaskProposalPayload, ToolMeta, ToolResult } from './types.ts';
-import { show } from './format.ts';
+import { longDate, show } from './format.ts';
 import { DATA_DICTIONARY, KNOWN_GAPS, findGap } from './gaps.ts';
 
 /** Per-turn state: every fact produced so far (operands for calculate) and the numbers the user typed. */
@@ -387,7 +387,7 @@ export const TOOLS: ToolDef[] = [
       const rows = args.campaign ? r.rows : [];
       for (const w of rows) {
         const p = `weekly.${w.campaignId}.${w.weekStart}`;
-        const l = `${w.campaignName}, week of ${w.weekStart}`;
+        const l = `${w.campaignName}, week of ${longDate(w.weekStart)}`;
         k.add(`${p}.spend`, `${l}: spend`, w.spend, 'inr');
         k.add(`${p}.registrations`, `${l}: registrations`, w.registrations, 'count');
         k.add(`${p}.clicks`, `${l}: clicks`, w.clicks, 'count');
@@ -397,7 +397,7 @@ export const TOOLS: ToolDef[] = [
       }
       for (const w of r.totals) {
         const p = `weekly.all.${w.weekStart}`;
-        const l = `All campaigns, week of ${w.weekStart}`;
+        const l = `All campaigns, week of ${longDate(w.weekStart)}`;
         k.add(`${p}.spend`, `${l}: spend`, w.spend, 'inr');
         k.add(`${p}.registrations`, `${l}: registrations`, w.registrations, 'count');
         k.add(`${p}.costPerRegistration`, `${l}: cost per registration`, w.costPerRegistration, 'inr_per_unit');
@@ -430,7 +430,7 @@ export const TOOLS: ToolDef[] = [
       }
       for (const x of r.readings) {
         if (!x.isValid || x.reading == null) continue;
-        k.add(`stop.${x.campaignId}.reading.${x.sunday}`, `${x.campaignName}: weekly reading on ${x.sunday}`, x.reading, 'inr_per_unit', 'target');
+        k.add(`stop.${x.campaignId}.reading.${x.sunday}`, `${x.campaignName}: weekly reading on ${longDate(x.sunday)}`, x.reading, 'inr_per_unit', 'target');
       }
       if (!args.campaign) k.add('stop.totalUnspentAfterFire', 'All stopped channels: net spend dated after their stop dates, through the latest data (hindsight)', r.totalUnspentAfterFire, 'inr', 'data');
       return { data: r, facts: k.facts, meta: metaOf('get_stop_rule', args, r.meta) };

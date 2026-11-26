@@ -233,6 +233,10 @@ const kpi: Handler = async (args, env) => {
       const rowLabel = (x: M.MeasureRow) => (dimension === 'day' || dimension === 'week' ? (dimension === 'week' ? 'week of ' : '') + longDate(String(x.key)) : dimension === 'month' && /^\d{4}-\d{2}/.test(String(x.key)) ? longDate(String(x.key).slice(0, 7) + '-01').replace(/^1 /, '') : String(x.label).replace(/_/g, ' '));
       out.say(`${who}${cid ? plain(measure) : label} by ${dimWord}${rw}: ${shown.map((x) => `${rowLabel(x)} ${out.v(`${p}.${String(x.key ?? 'none')}`)}`).join('; ')}${rows.length > shown.length ? '; (more rows in the evidence card)' : ''}.`);
       if (!(dimension === 'campaign' && scoped)) out.say(`Total: ${out.v(`${p}.total`)}.`);
+      if (['day', 'week', 'month'].includes(dimension) && rows.length > 1) {
+        const sorted = [...rows].sort((a, b) => (b.value as number) - (a.value as number));
+        out.say(`Highest: ${rowLabel(sorted[0])} (${out.v(`${p}.${String(sorted[0].key ?? 'none')}`)}); lowest: ${rowLabel(sorted[sorted.length - 1])} (${out.v(`${p}.${String(sorted[sorted.length - 1].key ?? 'none')}`)}).`);
+      }
       if (['verified_attendees', 'walk_in_attendees'].includes(measure) && ['day', 'week', 'month'].includes(dimension)) out.say('Each person is counted once, on the first day they were admitted; someone who came on both days appears only under the first.');
     }
   }

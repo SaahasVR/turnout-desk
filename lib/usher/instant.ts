@@ -276,7 +276,9 @@ export async function answerInstant(question: string, viewScope: Scope, context:
         case 'kpi': plans.push({ intent: 'kpi', args: buildKpi(g.clauses, multi ? [] : inherit([])) }); break;
         case 'rank': {
           const ms = findMeasures(stripCampaignTokens(text));
-          if (!own.length && ms.length && twoMonths && !/channel|campaign/i.test(text)) { plans.push({ intent: 'kpi', args: { items: ms.map((mm) => ({ measure: mm, campaignIds: null, dimension: 'month' })), pooled: null } }); break; }
+          if (own.length <= 1 && ms.length && twoMonths && !/channel|campaign/i.test(text)) { plans.push({ intent: 'kpi', args: { items: ms.map((mm) => ({ measure: mm, campaignIds: own.length ? own : null, dimension: 'month' })), pooled: null } }); break; }
+          const timeWord = /\b(week|month|day)s?\b/i.exec(text);
+          if (own.length <= 1 && ms.length && timeWord && !/channel|campaign/i.test(text)) { plans.push({ intent: 'kpi', args: { items: ms.map((mm) => ({ measure: mm, campaignIds: own.length ? own : null, dimension: timeWord[1].toLowerCase() })), pooled: null } }); break; }
           let rIds = own;
           const compareCue = /\bcompare[ds]?\b|\bversus\b|\bvs\b|\bagainst\b|\bthan\b/i.test(text);
           if (compareCue && rIds.length === 1 && last?.campaignIds?.length && /\b(that|it|this|those)\b/i.test(text)) rIds = [...last.campaignIds.filter((x) => x !== rIds[0]).slice(0, 1), ...rIds];

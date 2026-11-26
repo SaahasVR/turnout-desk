@@ -1,6 +1,6 @@
 # Usher evaluation results: instant answers
 
-Run: 2026-11-26T18:14:52.099Z  Commit: c70a2f8  Data version at start: 260  Where: local test database
+Run: 2026-11-26T18:27:38.467Z  Commit: 3346d0b  Data version at start: 28  Where: local test database
 
 AI wording on: not run. The sandbox this was built in cannot reach the model API, so the AI column is empty rather than estimated.
 
