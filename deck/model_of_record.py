@@ -253,7 +253,7 @@ N("plan.budget_double", 2 * BUDGET, "Rs", "DERIVED", "2 x plan.budget", rs(2 * B
 for c in CH:
     N(f"plan.{SLUG[c]}.spend", PLAN[c], "Rs", "ASSUMPTION", f"plan allocation for {c} (Proposal A section 3.4)", rs(PLAN[c]))
     N(f"plan.{SLUG[c]}.change", PLAN[c] - int(g.loc[c, "spend"]), "Rs", "DERIVED", f"plan.{SLUG[c]}.spend - ch.{SLUG[c]}.spend", rs(PLAN[c] - int(g.loc[c, "spend"])))
-N("plan.test_line", TEST_LINE, "Rs", "ASSUMPTION", "test line paid per verified arrival (idea 4); counted as zero attendees in the base", rs(TEST_LINE))
+N("plan.test_line", TEST_LINE, "Rs", "ASSUMPTION", "test line paid per verified arrival (idea 5); counted as zero attendees in the base", rs(TEST_LINE))
 N("plan.showup_ops", SHOWUP_OPS, "Rs", "ASSUMPTION", "show-up operations: gate desk, rosters, follow-up, messaging", rs(SHOWUP_OPS))
 N("plan.reserve", RESERVE, "Rs", "ASSUMPTION", "reserve, unallocated at the start", rs(RESERVE))
 chan_total = sum(PLAN.values()); other_total = TEST_LINE + SHOWUP_OPS + RESERVE
@@ -475,7 +475,7 @@ N("bf.cost_ratio", COST_RATIO, "ratio", "DERIVED", "bf.rel_cpa / rel.cpa: the ba
 N("bf.cost_ratio_pct", COST_RATIO - 1, "ratio", "DERIVED", "bf.cost_ratio - 1", pct(COST_RATIO - 1, 0))
 check("base plan relationship cost: Rs 1,95,000 / 1,930 = Rs 101, 1.17 x 2025", (base_rel_spend, rh(base_rel_att, -1), rh(base_rel_spend / base_rel_att), rh(COST_RATIO, 2)) == (195000, 1930, 101, 1.17))
 
-# ---- stretch (blueprint section 3, rung 2: idea 4 is the per-arrival test line, not paid retargeting)
+# ---- stretch (blueprint section 3, rung 2: idea 5 is the per-arrival test line, not paid retargeting)
 N("st.total_unrounded", S["total"], "people", "DERIVED", "the same bridge at the stretch assumptions", f1(S["total"]))
 STRETCH_T = int(math.floor(S["total"] / 10) * 10)
 N("stretch.att", STRETCH_T, "people", "DERIVED", f"st.total_unrounded ({S['total']:.1f}) rounded DOWN to the nearest ten and stated as 'about'", ind(STRETCH_T))
@@ -540,6 +540,20 @@ for k, unr, stated in (("base", B["total"], BASE_T), ("stretch", S["total"], STR
     v = rh(unr * day1 / ATT25, -1)
     N(f"d1.{k}", v, "people", "DERIVED", f"rung total x d1.share, to the nearest ten ({unr * day1 / ATT25:.0f}); assumes the 2025 day split", ind(v))
     check(f"day-1 load ({k}) is the same from the stated and the unrounded rung total", rh(stated * day1 / ATT25, -1) == v)
+first = okc.sort_values("occurred_at").drop_duplicates(["person_id", "day"]).copy()      # first verified entry per person per day (Asia/Kolkata wall time)
+first["hour"] = pd.to_datetime(first.occurred_at).dt.hour
+by_dh = first.groupby(["day", "hour"]).size()
+peak_day, peak_hour = by_dh.idxmax()
+peak_n = int(by_dh.max()); peak_day_n = int((first.day == peak_day).sum())
+PEAK = peak_n / peak_day_n
+N("pk.obs", peak_n, "people", "DATA", f"most first entries in one hour, 2025: {peak_hour}:00 to {peak_hour + 1}:00 on {peak_day.date()} (first verified admitted entry per external person per day, by hour)")
+N("pk.share", PEAK, "ratio", "DERIVED", "pk.obs / that day's first entries (251 / 1,430)", pct(PEAK))
+for k, unr in (("base", B["total"]), ("stretch", S["total"]), ("t2", t2_line)):
+    v = rh(unr * day1 / ATT25 * PEAK, -1)
+    N(f"pk.{k}", v, "people", "DERIVED", f"rung total x d1.share x pk.share, to the nearest ten ({unr * day1 / ATT25 * PEAK:.0f}); assumes the 2025 day and hour pattern", ind(v))
+    check(f"peak-hour arrivals ({k}) are the same from the printed day-one load", rh(NUM[f"d1.{k}"]["value"] * PEAK, -1) == v)
+check("peak hour 2025: 251 of 1,430 first entries on day 1 = 17.6%", (peak_n, peak_day_n, peak_day, pct(PEAK)) == (251, 1430, EVENT_D1, "17.6%"), f"{100 * PEAK:.2f}%, hour {peak_hour}")
+check("peak-hour arrivals: about 300 / 370 / 540", [NUM[f"pk.{k}"]["value"] for k in ("base", "stretch", "t2")] == [300, 370, 540])
 check("day-1 loads: about 1,720 / 2,090 / 3,070 against 1,430 observed", (NUM["d1.base"]["value"], NUM["d1.stretch"]["value"], NUM["d1.t2"]["value"], day1) == (1720, 2090, 3070, 1430))
 
 # ----------------------------------------------------------------------------
@@ -547,17 +561,17 @@ check("day-1 loads: about 1,720 / 2,090 / 3,070 against 1,430 observed", (NUM["d
 # ----------------------------------------------------------------------------
 I1 = ["College Partnerships", "Campus Ambassadors", "Community Groups"]
 def ideas(o):
-    return {1: sum(o["net"][c] for c in I1), 2: o["gate"] + o["stuck"] + o["warm"], 3: o["net"]["Student Referrals"], 4: o["bounty"], 5: o["rsvp"],
+    return {1: sum(o["net"][c] for c in I1), 2: o["gate"] + o["stuck"] + o["warm"], 3: o["net"]["Student Referrals"], 4: o["rsvp"], 5: o["bounty"],
             "organic": o["net"]["Organic Search"], "cuts": o["cut_ps"] + o["cut_cr"]}
 IB, IS = ideas(B), ideas(S)
 EVID = {1: 0.7, 2: 1.0, 3: 0.7, 4: 0.4, 5: 0.4}
 IDEA_NAME = {1: "College contingents, captains paid per verified check-in", 2: "Nobody left in limbo", 3: "Bring-two-friends link at confirmation",
-             4: "Pay for people who walk in, not for reach", 5: "Commit-to-come prompt 3 days before"}
+             4: "Commit-to-come prompt 3 days before", 5: "Pay for people who walk in, not for reach"}
 IDEA_DERIV = {1: "College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap",
               2: "gate desk + stuck registrations confirmed + warm follow-up (42.0 + 50.1 + 20.3 in the base)",
               3: "Student Referrals gross add (144.7 in the base) less overlap",
-              4: "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch",
-              5: "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch)"}
+              4: "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch)",
+              5: "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch"}
 for i in range(1, 6):
     N(f"idea.{i}.name", IDEA_NAME[i], "text", "ASSUMPTION", "idea as named in the blueprint", IDEA_NAME[i])
     N(f"idea.{i}.base", IB[i], "people", "DERIVED", IDEA_DERIV[i], sgn(IB[i]) if rh(IB[i]) else "0")
@@ -571,46 +585,48 @@ N("idea.organic.base_plain", IB["organic"], "people", "DERIVED", "idea.organic.b
 N("idea.organic.stretch", IS["organic"], "people", "DERIVED", "Organic Search at the stretch assumptions", sgn(IS["organic"]))
 N("idea.cuts.base", IB["cuts"], "people", "DERIVED", "br.cuts; the same in base and stretch", ind(abs(rh(IB["cuts"]))))
 rounded_sum = ATT25 + sum(rh(IB[k]) for k in IB)
-N("idea.check_rounded", rounded_sum, "people", "DERIVED", "2,050 - 233 + 348 + 112 + 130 + 0 + 19 + 42 from the rounded lines")
+N("idea.check_rounded", rounded_sum, "people", "DERIVED", "2,050 - 233 + 348 + 112 + 130 + 19 + 0 + 42 from the rounded lines")
 N("idea.five_base", sum(IB[i] for i in range(1, 6)), "people", "DERIVED", "sum of the five ideas' base contributions, unrounded", sgn(sum(IB[i] for i in range(1, 6))))
-check("per-idea base contributions: +348, +112, +130, 0, +19; Organic Search +42; cuts -233",
-      [rh(IB[k]) for k in (1, 2, 3, 4, 5, "organic", "cuts")] == [348, 112, 130, 0, 19, 42, -233])
+check("per-idea base contributions: +348, +112, +130, +19, 0; Organic Search +42; cuts -233",
+      [rh(IB[k]) for k in (1, 2, 3, 4, 5, "organic", "cuts")] == [348, 112, 130, 19, 0, 42, -233])
 check("per-idea contributions add to the base bridge before rounding (2,470) and to 2,468 from rounded lines",
       abs(ATT25 + sum(IB.values()) - B["total"]) < 1e-6 and rounded_sum == 2468, f"unrounded {ATT25 + sum(IB.values()):.2f}; rounded lines {rounded_sum}")
 check("per-idea stretch contributions add to the stretch total before rounding", abs(ATT25 + sum(IS.values()) - S["total"]) < 1e-6,
       "stretch by idea: " + ", ".join(f"{k}: {v:.1f}" for k, v in IS.items()))
-check("per-idea stretch contributions: +552, +170, +206, +92, +90", [rh(IS[i]) for i in range(1, 6)] == [552, 170, 206, 92, 90])
-check("framework score order on the base (1, 2, 3 lead; idea 5 scores above idea 4, which is counted as zero by choice)",
-      [NUM[f"idea.{i}.score"]["value"] for i in (1, 2, 3)] == sorted([NUM[f"idea.{i}.score"]["value"] for i in (1, 2, 3)], reverse=True)
-      and NUM["idea.3.score"]["value"] > NUM["idea.5.score"]["value"] > NUM["idea.4.score"]["value"] == 0,
+check("per-idea stretch contributions: +552, +170, +206, +90, +92", [rh(IS[i]) for i in range(1, 6)] == [552, 170, 206, 90, 92])
+_sc = [NUM[f"idea.{i}.score"]["value"] for i in range(1, 6)]
+check("framework score order on the base is descending, idea 1 > 2 > 3 > 4 > 5, with idea 5 at zero by choice",
+      all(_sc[i] > _sc[i + 1] for i in range(4)) and _sc[4] == 0,
       "scores " + ", ".join(f"{i}: {NUM[f'idea.{i}.score']['value']:.1f} (stretch {NUM[f'idea.{i}.score_stretch']['value']:.1f})" for i in range(1, 6)))
+check("renumbering ideas 4 and 5 changed no total: base 2,470, stretch 2,993.8, budget Rs 3,00,000",
+      BASE_T == 2470 and f1(S["total"]) == "2,993.8" and BUDGET == 300000)
 
 # budgets. Channel lines belong to the idea that runs through them. The Rs 37,200 outside the channel lines:
-#   idea 4: the Rs 12,000 per-arrival test line.
-#   idea 5: Rs 4,000 of show-up operations (messaging; Proposal A section 4.4).
+#   idea 4: Rs 4,000 of show-up operations (messaging; Proposal A section 4.4).
+#   idea 5: the Rs 12,000 per-arrival test line.
 #   idea 2: the other Rs 11,000 of show-up operations (gate desk, rosters, follow-up calls) plus the Rs 10,200 reserve,
 #           which is held against idea 2 because it is the only idea with nothing to stop: its people are already counted.
-IDEA5_OPS = 4000
-IDEA2_OPS = SHOWUP_OPS - IDEA5_OPS
-N("bud.idea2_ops", IDEA2_OPS, "Rs", "ASSUMPTION", "show-up operations assigned to idea 2: gate desk, rosters, follow-up calls (plan.showup_ops less the idea 5 share)", rs(IDEA2_OPS))
-bud = {1: sum(PLAN[c] for c in I1), 2: IDEA2_OPS + RESERVE, 3: PLAN["Student Referrals"], 4: PLAN["Creator Partners"] + TEST_LINE, 5: IDEA5_OPS}
+IDEA4_OPS = 4000
+IDEA2_OPS = SHOWUP_OPS - IDEA4_OPS
+N("bud.idea2_ops", IDEA2_OPS, "Rs", "ASSUMPTION", "show-up operations assigned to idea 2: gate desk, rosters, follow-up calls (plan.showup_ops less the idea 4 share)", rs(IDEA2_OPS))
+bud = {1: sum(PLAN[c] for c in I1), 2: IDEA2_OPS + RESERVE, 3: PLAN["Student Referrals"], 4: IDEA4_OPS, 5: PLAN["Creator Partners"] + TEST_LINE}
 bud_deriv = {1: "plan lines of College Partnerships + Campus Ambassadors + Community Groups (56,000 + 60,000 + 26,000)",
              2: "bud.idea2_ops + plan.reserve (11,000 + 10,200); split of the show-up operations line is an ASSUMPTION",
              3: "plan line of Student Referrals",
-             4: "plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms",
-             5: "messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION"}
+             4: "messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION",
+             5: "plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms"}
 for i in range(1, 6):
     N(f"bud.idea.{i}", bud[i], "Rs", "DERIVED", bud_deriv[i], rs(bud[i]))
 N("bud.ps", PLAN["Paid Social"], "Rs", "ASSUMPTION", "Paid Social capped; not an idea", rs(PLAN["Paid Social"]))
 N("bud.os", PLAN["Organic Search"], "Rs", "ASSUMPTION", "Organic Search; a reallocation, not an idea", rs(PLAN["Organic Search"]))
 N("bud.not_idea", PLAN["Paid Social"] + PLAN["Organic Search"], "Rs", "DERIVED", "bud.ps + bud.os", rs(PLAN["Paid Social"] + PLAN["Organic Search"]))
 N("bud.outside_channels.2", bud[2], "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 2", rs(bud[2]))
-N("bud.outside_channels.4", TEST_LINE, "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 4", rs(TEST_LINE))
-N("bud.outside_channels.5", bud[5], "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 5", rs(bud[5]))
+N("bud.outside_channels.4", bud[4], "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 4", rs(bud[4]))
+N("bud.outside_channels.5", TEST_LINE, "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 5", rs(TEST_LINE))
 N("bud.ideas_total", sum(bud.values()), "Rs", "DERIVED", "sum of the five idea budgets", rs(sum(bud.values())))
 check("per-idea budgets + Paid Social + Organic Search = Rs 3,00,000", sum(bud.values()) + PLAN["Paid Social"] + PLAN["Organic Search"] == BUDGET,
       " + ".join(str(v) for v in bud.values()) + f" + {PLAN['Paid Social']} + {PLAN['Organic Search']}")
-check("the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 12,000 + 4,000)", bud[2] + TEST_LINE + bud[5] == other_total == 37200)
+check("the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)", bud[2] + bud[4] + TEST_LINE == other_total == 37200)
 N("idea.1.cost_lo", min(g.loc[c, "cpa"] * BASE["mult"] for c in I1), "Rs per attendee", "DERIVED", "lowest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost)", rs(min(g.loc[c, "cpa"] * BASE["mult"] for c in I1)))
 N("idea.1.cost_hi", max(g.loc[c, "cpa"] * BASE["mult"] for c in I1), "Rs per attendee", "DERIVED", "highest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost)", rs(max(g.loc[c, "cpa"] * BASE["mult"] for c in I1)))
 
@@ -856,7 +872,7 @@ for k, v, unit, d, disp in [
     ("thr.reply_stop", 0.40, "ratio", "reply rate to the prompt: under this, treat replies as information only", "40%"),
     ("thr.optout", 0.05, "ratio", "opt-outs above this share: stop the message", "5%"),
     ("thr.prompt_days", 3, "days", "the prompt is sent this many days before the event", "3"),
-    ("thr.pilot_captains", 10, "captains", "pilot size for idea 1", "10"),
+    ("thr.pilot_colleges", 10, "colleges", "pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available)", "10"),
     ("thr.first_reading_week", 3, "season week", "earliest week a channel's 28-day window usually holds 50 registrations", "3"),
 ]:
     N(k, v, unit, "ASSUMPTION", d, disp)
@@ -872,6 +888,7 @@ N("bm.sms_with", 0.786, "ratio", "BENCHMARK", "attendance with a text reminder, 
 N("bm.plan_prompt", 0.04, "ratio", "BENCHMARK", "writing down a date and time raised follow-through by 4.0 points, Milkman et al., PNAS 2011, n = 3,272: https://pmc.ncbi.nlm.nih.gov/articles/PMC3127912", "4 points")
 N("bm.pay_lo", 0.02, "ratio", "BENCHMARK", "paying registrants show up 2 to 4 points more than non-paying ones at the same event, PheedLoop Event Data Lab Report #06 (195 events): https://pheedloop.com/blog/event-data-lab-report-06", "2")
 N("bm.pay_hi", 0.04, "ratio", "BENCHMARK", "upper end of the same range, PheedLoop Report #06", "4 points")
+N("bm.insta_male", 0.69, "ratio", "BENCHMARK", "share of India's Instagram audience that is male, about 69%, Meta ad tools via NapoleonCat as given in the benchmarks report: https://napoleoncat.com/stats/instagram-users-in-india/", "about 69%")
 N("bm.free_show", 0.72, "ratio", "BENCHMARK", "median show rate at free events (28% no-show), PheedLoop Event Data Lab Report #05, 1,070 events: https://pheedloop.com/blog/event-data-lab-report-5", "72%")
 
 # ----------------------------------------------------------------------------

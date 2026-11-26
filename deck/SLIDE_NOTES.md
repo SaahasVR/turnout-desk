@@ -34,7 +34,7 @@ Before presenting: put the candidate's name in candidate.json and rebuild; until
 - **Rs 121 each.** "Rs 3,00,000 divided by 2,470. Last year it was Rs 134."
 - **About 2,990, the stretch.** "Same money. It needs the added spend to hold last year's cost (1.0x instead of 1.5x) with 5% overlap, 90% recovery at the gate and on stuck registrations, the prompt to add 8 points on Paid Social and Creator registrants and 2 points elsewhere, warm follow-up to convert 20%, and the Rs 12,000 per-arrival line to be fully claimed at Rs 130. By size: relationship channels +304, per-arrival pay +92, prompt +71, stuck +25, warm +20, gate +12. That is +524, so 2,993.8; I state it as about 2,990, rounded down." The prompt figure rests on outside studies only and is the weakest part.
 - **Up to about 4,400, the second Rs 3 lakh.** "This is not committed. One line: 2,470 plus Rs 3,00,000 divided by Rs 155 is 4,405. Rs 155 per added attendee is my assumption: 1.8x last year's relationship-channel average of Rs 86.5, at about 4 times last year's spend in those channels. If it costs Rs 144 the answer is 4,550; at Rs 192 it is 4,030; at the stop line of Rs 250 it is 3,670." If the release test on slide 3 fails, nothing above Rs 3,00,000 is spent and the plan is 2,470 to about 2,990.
-- **People on day one.** "Last year 1,430 of the 2,050 came on day one (69.8%). At the same split the three rungs need room for about 1,720, 2,090 and 3,070. Venue capacity is not in the data; I would confirm it before committing to the stretch."
+- **People on day one and the busiest hour.** "The festival is held at YMCA Grounds, Nandanam (YMCA College of Physical Education ground, Anna Salai; Chennai's usual ground for large events), an open ground and not an indoor hall. A campus would be free; YMCA is neutral ground that no single college owns, which suits contingents from ten colleges. Last year 1,430 of the 2,050 came on day one (69.8%). At the same split the three rungs need room for about 1,720, 2,090 and 3,070. The busiest hour last year saw 251 first entries, 17.6% of that day's; at the same pattern the gate must take about 300, 370 and 540 arrivals in an hour. The ground's capacity is not published and is not in the data; I confirm it with the venue before committing to the stretch. Venue hire is outside the Rs 3,00,000, which is the marketing budget as in the 2025 data, and is not costed here because no published rate was found." The venue choice is an ASSUMPTION (read from "venue" in candidate.json); the day-one and peak-hour figures are DERIVED from 2025 DATA.
 - **Funnel rows.** "Last year: 6.66 lakh reported reach, 24,645 sessions, 5,548 form starts, 2,800 registrations, 2,500 confirmed, 1,925 attended, plus 125 walk-ins. The plan needs 3,013 registrations and gets 2,345 of them through the gate, 77.8% against 68.8%." The plan's reach (6.21 lakh), sessions (25,900) and form starts (6,000) are extrapolated at each channel's 2025 ratios and are labelled so. Reach goes down because registrations move to channels where people turn up (81% from the relationship channels, against 63%).
 - **Audience table.** "Reported reach is added up over days, so it is not a count of people. People identified is the number of named people each channel produced." Priority follows cost per verified attendee and room to grow: the four relationship channels at Rs 69 to Rs 108, Organic Search cheap but small, Paid Social at Rs 274, Creator Partners at Rs 337.
 - **Why Chennai.** "Tamil Nadu's gross enrolment ratio in higher education is 52.3 against 30.0 for India, so student supply is not the constraint, and I can check colleges, venue and commute in person." No Chennai student count is claimed; none was found.
@@ -104,36 +104,36 @@ Other judgement calls on this slide, all ASSUMPTION: walk-ins held at 125; the d
 
 ### Speaker notes
 
-- **Idea 1, +348 (stretch +552), Rs 1,42,000.** "College Partnerships had the best show rate last year, 85.6%, at Rs 81 per attendee. I extend that motion to ambassadors and community groups and pay captains per verified check-in, not per sign-up." The number is the three channels' added attendees (207.0, 111.4, 68.8) less 10% overlap. The budget is those three channel lines. Honest limit: the data has no college or group field, so "coming as a group causes show-up" is inferred, and the pilot tests it.
+- **Idea 1, +348 (stretch +552), Rs 1,42,000.** "College Partnerships had the best show rate last year, 85.6%, at Rs 81 per attendee. I extend that motion to ambassadors and community groups and pay captains per verified check-in, not per sign-up." The pilot runs with captains at 10 colleges: Loyola College; Presidency College; Madras Christian College; Stella Maris College; Ethiraj College for Women; Women's Christian College; Queen Mary's College; College of Engineering Guindy (Anna University); SRM Institute of Science and Technology, Kattankulathur; SSN College of Engineering. This list is an ASSUMPTION: chosen on national ranking and transport access; enrolment figures were not available. Four of the ten are women's colleges on purpose, because paid social under-reaches women students: Instagram's India audience is about 69% male (Meta ad tools via NapoleonCat, as given in the benchmarks report; BENCHMARK), so women's colleges need on-campus captains. The number is the three channels' added attendees (207.0, 111.4, 68.8) less 10% overlap. The budget is those three channel lines. Honest limit: the data has no college or group field, so "coming as a group causes show-up" is inferred, and the pilot tests it.
 - **Idea 2, +112 (stretch +170), Rs 21,200.** "117 registrations ended waitlisted or interested and none of them attended; 60 confirmed people reached the gate and were denied or left unverified, all from Campus Ambassadors. Add personal follow-up of 293 people who started the form or took the brochure." 42.0 + 50.1 + 20.3. The budget is Rs 11,000 for the desk, rosters and calls, plus the Rs 10,200 reserve held against it.
 - **Idea 3, +130 (stretch +206), Rs 34,000.** "Referrals were the cheapest channel, Rs 69 each with 78.6% showing up. The link goes out at confirmation and both rewards are paid only when the friend checks in."
-- **Idea 4, 0 in the base (stretch +92), Rs 27,000.** "Creators cost Rs 337 per attendee on flat fees. The Rs 15,000 creator line and a Rs 12,000 test line move to pay-per-verified-arrival. I count the test line as zero in the base on purpose; if it is fully claimed at Rs 130 it adds 92."
-- **Idea 5, +19 (stretch +90), Rs 4,000.** "Three days before, each confirmed registrant is asked which day, what time and with whom. In clinic trials a text reminder took attendance from 67.8% to 78.6%; a festival is not a clinic, so I count 4 points on the 480 Paid Social and Creator registrants only, and test it against a group that is not prompted."
+- **Idea 4, +19 (stretch +90), Rs 4,000.** "Three days before, each confirmed registrant is asked which day, what time and with whom. In clinic trials a text reminder took attendance from 67.8% to 78.6%; a festival is not a clinic, so I count 4 points on the 480 Paid Social and Creator registrants only, and test it against a group that is not prompted."
+- **Idea 5, 0 in the base (stretch +92), Rs 27,000.** "Creators cost Rs 337 per attendee on flat fees. The Rs 15,000 creator line and a Rs 12,000 test line move to pay-per-verified-arrival. I count the test line as zero in the base on purpose; if it is fully claimed at Rs 130 it adds 92."
 - **Not ideas.** Organic Search gets a small top-up (+42); capping Paid Social and cutting Creator flat fees gives up 233.
-- **The check line.** "2,050 minus 233, plus 348, 112, 130, 0, 19 and 42 is 2,468 from the rounded lines; before rounding it is 2,469.7, which is the 2,470 on slide 1."
-- **Budget check.** Rs 1,42,000 + Rs 21,200 + Rs 34,000 + Rs 27,000 + Rs 4,000 for the five ideas, plus Paid Social Rs 52,800 and Organic Search Rs 19,000, is Rs 3,00,000. Channel lines add to Rs 2,62,800; the other Rs 37,200 sits with idea 2 (Rs 21,200), idea 4 (Rs 12,000) and idea 5 (Rs 4,000).
-- **Ranking.** Score = base attendees times evidence weight: 244, 112, 91, 0, 8. Say openly that on the base score idea 5 sits above idea 4, because idea 4 is counted at zero by choice; at stretch they are level (37 against 36). Both are small tests, so their order does not move money.
-- **Rejected.** (a) More cold Paid Social and flat-fee creators: Rs 394 per attendee for Paid Social after 3 March and Rs 337 for creators. (b) Scoring individuals on engagement, and more nurture email before registration: brochure downloaders show up at 74.7% against 61.9%, a gap of 13 points, but inside a channel the gap is 1.2 points; people who were sent the nurture email showed up at 69.0% against 68.7%. Every such email was sent before registration, so the data says nothing either way about reminders sent after registration, and idea 5 is exactly that test. (c) A deposit or paid pass for everyone: payers show up only 2 to 4 points more at the same event.
+- **The check line.** "2,050 minus 233, plus 348, 112, 130, 19, 0 and 42 is 2,468 from the rounded lines; before rounding it is 2,469.7, which is the 2,470 on slide 1."
+- **Budget check.** Rs 1,42,000 + Rs 21,200 + Rs 34,000 + Rs 4,000 + Rs 27,000 for the five ideas, plus Paid Social Rs 52,800 and Organic Search Rs 19,000, is Rs 3,00,000. Channel lines add to Rs 2,62,800; the other Rs 37,200 sits with idea 2 (Rs 21,200), idea 4 (Rs 4,000) and idea 5 (Rs 12,000).
+- **Ranking.** Score = base attendees times evidence weight: 244, 112, 91, 8, 0, so the order on the slide is the order of the scores. Idea 5 is counted at zero in the base on purpose and earns its place only in the stretch, where it scores 37 against 36 for idea 4. Both are small tests.
+- **Rejected.** (a) More cold Paid Social and flat-fee creators: Rs 394 per attendee for Paid Social after 3 March and Rs 337 for creators. (b) Scoring individuals on engagement, and more nurture email before registration: brochure downloaders show up at 74.7% against 61.9%, a gap of 13 points, but inside a channel the gap is 1.2 points; people who were sent the nurture email showed up at 69.0% against 68.7%. Every such email was sent before registration, so the data says nothing either way about reminders sent after registration, and idea 4 is exactly that test. (c) A deposit or paid pass for everyone: payers show up only 2 to 4 points more at the same event.
 
 ### Assumptions and benchmarks on this slide
 
 | Shown as | Label | What it is | Key |
 |---|---|---|---|
 | Rs 3,00,000 | ASSUMPTION | committed budget for the next edition = the 2025 revised budget (Targets row 2) | `plan.budget` |
-| 10 | ASSUMPTION | pilot size for idea 1 | `thr.pilot_captains` |
+| 10 | ASSUMPTION | pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available) | `thr.pilot_colleges` |
 | Rs 130 | ASSUMPTION | at or under this: scale; calibrated on 2025, not validated | `rule.scale_line` |
 | Rs 10,200 | ASSUMPTION | reserve, unallocated at the start | `plan.reserve` |
 | 0 | ASSUMPTION | stuck registrations a week before the event | `thr.stuck_target` |
 | 0.5% | ASSUMPTION | target share of arrivals left unresolved | `thr.gate_target` |
 | 0.045 | ASSUMPTION | weekly referral registrations per earlier registrant: scale at or above this (the best 2025 week) | `thr.ref_scale` |
-| Rs 15,000 | ASSUMPTION | plan allocation for Creator Partners (Proposal A section 3.4) | `plan.cr.spend` |
-| Rs 12,000 | ASSUMPTION | test line paid per verified arrival (idea 4); counted as zero attendees in the base | `plan.test_line` |
-| Rs 130 | ASSUMPTION | fixed price paid per verified arrival on the test line (= the scale line) | `as.bounty_price` |
-| Rs 250 | ASSUMPTION | over this on two Sundays running: stop; calibrated on 2025, not validated | `rule.stop_line` |
 | 3 | ASSUMPTION | the prompt is sent this many days before the event | `thr.prompt_days` |
 | 67.8% | BENCHMARK | attendance without a text reminder, Cochrane review CD007458 (health appointments, 8 trials, 6,615 people): https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments | `bm.sms_without` |
 | 78.6% | BENCHMARK | attendance with a text reminder, same Cochrane review | `bm.sms_with` |
 | 60% | ASSUMPTION | reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists) | `thr.reply_scale` |
+| Rs 15,000 | ASSUMPTION | plan allocation for Creator Partners (Proposal A section 3.4) | `plan.cr.spend` |
+| Rs 12,000 | ASSUMPTION | test line paid per verified arrival (idea 5); counted as zero attendees in the base | `plan.test_line` |
+| Rs 130 | ASSUMPTION | fixed price paid per verified arrival on the test line (= the scale line) | `as.bounty_price` |
+| Rs 250 | ASSUMPTION | over this on two Sundays running: stop; calibrated on 2025, not validated | `rule.stop_line` |
 | Rs 19,000 | ASSUMPTION | Organic Search; a reallocation, not an idea | `bud.os` |
 | 3 March | ASSUMPTION | Paid Social is capped at what it had spent before this date in 2025 | `as.ps_cut_date` |
 | Rs 52,800 | ASSUMPTION | Paid Social capped; not an idea | `bud.ps` |
@@ -144,7 +144,7 @@ Other judgement calls on this slide, all ASSUMPTION: walk-ins held at 125; the d
 | 2 | BENCHMARK | paying registrants show up 2 to 4 points more than non-paying ones at the same event, PheedLoop Event Data Lab Report #06 (195 events): https://pheedloop.com/blog/event-data-lab-report-06 | `bm.pay_lo` |
 | 4 points | BENCHMARK | upper end of the same range, PheedLoop Report #06 | `bm.pay_hi` |
 
-Other judgement calls, all ASSUMPTION: the wording of each test; who owns each idea (roles, not names); the split of the Rs 15,000 show-up operations line between idea 2 (Rs 11,000) and idea 5 (Rs 4,000), and holding the Rs 10,200 reserve against idea 2. The blueprint asks only that the Rs 37,200 be shown against ideas 2, 4 and 5; this split is the model's and should be confirmed.
+Other judgement calls, all ASSUMPTION: the wording of each test; who owns each idea (roles, not names); the split of the Rs 15,000 show-up operations line between idea 2 (Rs 11,000) and idea 4 (Rs 4,000), and holding the Rs 10,200 reserve against idea 2. The blueprint asks only that the Rs 37,200 be shown against ideas 2, 4 and 5; this split is the model's and should be confirmed.
 
 ---
 
@@ -177,7 +177,7 @@ Other judgement calls, all ASSUMPTION: the wording of each test; who owns each i
 - **Table, idea 1.** Planned cost of the added spend is Rs 121 to Rs 162 per attendee. Readable from about week 3, once a window holds 50 registrations.
 - **Table, idea 2.** Last year 3.0% of arrivals were left unresolved (60 of 1,985). The trigger is 2% in any hour, the target 0.5%.
 - **Table, idea 3.** Last year's weekly referral rate ran from 0.017 to 0.045 with no reward in place.
-- **Table, idea 5.** There is no baseline for reply rate; 60% and 40% are starting values to be reset after the first reading.
+- **Table, idea 4.** There is no baseline for reply rate; 60% and 40% are starting values to be reset after the first reading.
 - **Sample sizes.** "With about 150 people in each group I can tell 60% from 75% show-up (exactly 152). Telling 70% from 75% needs about 1,250 in each group (exactly 1,251), which would be 2,502 people, 92% of all 2,706 confirmed registrants in the plan. So those tests are read on the early signal, and I say so." Two-proportion test, alpha 0.05 two-sided, power 0.80.
 - **In the product.** Turnout Desk is the dashboard; Usher is its analyst. Diagnose shows every reading on this chart and the release test; Execute holds the task. The three "Start here" links are the demo.
 
@@ -225,4 +225,4 @@ Other judgement calls, all ASSUMPTION: every threshold in the table; Rs 130 and 
 - Stretch: 2,993.8 before rounding, stated as about 2,990 (rounded down to the nearest ten).
 - Second Rs 3 lakh: 4,405, stated as up to about 4,400 (nearest hundred).
 - Slide 2 check: 2,468 from rounded lines, 2,470 before rounding.
-- People on day one: nearest ten.
+- People on day one and arrivals in the busiest hour: nearest ten.

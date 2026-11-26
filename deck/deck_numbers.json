@@ -2,7 +2,7 @@
  "meta": {
   "source_workbook": "Attendee_Dataset.xlsx",
   "script": "model_of_record.py",
-  "checks": "77 of 77 checks passed",
+  "checks": "83 of 83 checks passed",
   "note": "Every slide figure is read from this file. Labels: DATA, BENCHMARK, ASSUMPTION, DERIVED."
  },
  "numbers": {
@@ -1235,7 +1235,7 @@
    "value": 12000,
    "unit": "Rs",
    "label": "ASSUMPTION",
-   "derivation": "test line paid per verified arrival (idea 4); counted as zero attendees in the base",
+   "derivation": "test line paid per verified arrival (idea 5); counted as zero attendees in the base",
    "display": "Rs 12,000"
   },
   "plan.showup_ops": {
@@ -2374,6 +2374,46 @@
    "derivation": "rung total x d1.share, to the nearest ten (3073); assumes the 2025 day split",
    "display": "3,070"
   },
+  "pk.obs": {
+   "key": "pk.obs",
+   "value": 251,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "most first entries in one hour, 2025: 11:00 to 12:00 on 2025-04-12 (first verified admitted entry per external person per day, by hour)",
+   "display": "251"
+  },
+  "pk.share": {
+   "key": "pk.share",
+   "value": 0.17552447552447553,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "pk.obs / that day's first entries (251 / 1,430)",
+   "display": "17.6%"
+  },
+  "pk.base": {
+   "key": "pk.base",
+   "value": 300,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share x pk.share, to the nearest ten (302); assumes the 2025 day and hour pattern",
+   "display": "300"
+  },
+  "pk.stretch": {
+   "key": "pk.stretch",
+   "value": 370,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share x pk.share, to the nearest ten (367); assumes the 2025 day and hour pattern",
+   "display": "370"
+  },
+  "pk.t2": {
+   "key": "pk.t2",
+   "value": 540,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share x pk.share, to the nearest ten (539); assumes the 2025 day and hour pattern",
+   "display": "540"
+  },
   "idea.1.name": {
    "key": "idea.1.name",
    "value": "College contingents, captains paid per verified check-in",
@@ -2544,35 +2584,35 @@
   },
   "idea.4.name": {
    "key": "idea.4.name",
-   "value": "Pay for people who walk in, not for reach",
+   "value": "Commit-to-come prompt 3 days before",
    "unit": "text",
    "label": "ASSUMPTION",
    "derivation": "idea as named in the blueprint",
-   "display": "Pay for people who walk in, not for reach"
+   "display": "Commit-to-come prompt 3 days before"
   },
   "idea.4.base": {
    "key": "idea.4.base",
-   "value": 0.0,
+   "value": 19.18915254237288,
    "unit": "people",
    "label": "DERIVED",
-   "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch",
-   "display": "0"
+   "derivation": "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch)",
+   "display": "+19"
   },
   "idea.4.base_plain": {
    "key": "idea.4.base_plain",
-   "value": 0.0,
+   "value": 19.18915254237288,
    "unit": "people",
    "label": "DERIVED",
    "derivation": "idea.4.base without its sign",
-   "display": "0"
+   "display": "19"
   },
   "idea.4.stretch": {
    "key": "idea.4.stretch",
-   "value": 92.3076923076923,
+   "value": 90.03253934382346,
    "unit": "people",
    "label": "DERIVED",
-   "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch at the stretch assumptions",
-   "display": "+92"
+   "derivation": "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) at the stretch assumptions",
+   "display": "+90"
   },
   "idea.4.evidence": {
    "key": "idea.4.evidence",
@@ -2584,51 +2624,51 @@
   },
   "idea.4.score": {
    "key": "idea.4.score",
-   "value": 0.0,
+   "value": 7.6000000000000005,
    "unit": "points",
    "label": "DERIVED",
    "derivation": "idea.4.base (rounded) x idea.4.evidence",
-   "display": "0"
+   "display": "8"
   },
   "idea.4.score_stretch": {
    "key": "idea.4.score_stretch",
-   "value": 36.800000000000004,
+   "value": 36.0,
    "unit": "points",
    "label": "DERIVED",
    "derivation": "idea.4.stretch (rounded) x idea.4.evidence",
-   "display": "37"
+   "display": "36"
   },
   "idea.5.name": {
    "key": "idea.5.name",
-   "value": "Commit-to-come prompt 3 days before",
+   "value": "Pay for people who walk in, not for reach",
    "unit": "text",
    "label": "ASSUMPTION",
    "derivation": "idea as named in the blueprint",
-   "display": "Commit-to-come prompt 3 days before"
+   "display": "Pay for people who walk in, not for reach"
   },
   "idea.5.base": {
    "key": "idea.5.base",
-   "value": 19.18915254237288,
+   "value": 0.0,
    "unit": "people",
    "label": "DERIVED",
-   "derivation": "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch)",
-   "display": "+19"
+   "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch",
+   "display": "0"
   },
   "idea.5.base_plain": {
    "key": "idea.5.base_plain",
-   "value": 19.18915254237288,
+   "value": 0.0,
    "unit": "people",
    "label": "DERIVED",
    "derivation": "idea.5.base without its sign",
-   "display": "19"
+   "display": "0"
   },
   "idea.5.stretch": {
    "key": "idea.5.stretch",
-   "value": 90.03253934382346,
+   "value": 92.3076923076923,
    "unit": "people",
    "label": "DERIVED",
-   "derivation": "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) at the stretch assumptions",
-   "display": "+90"
+   "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch at the stretch assumptions",
+   "display": "+92"
   },
   "idea.5.evidence": {
    "key": "idea.5.evidence",
@@ -2640,19 +2680,19 @@
   },
   "idea.5.score": {
    "key": "idea.5.score",
-   "value": 7.6000000000000005,
+   "value": 0.0,
    "unit": "points",
    "label": "DERIVED",
    "derivation": "idea.5.base (rounded) x idea.5.evidence",
-   "display": "8"
+   "display": "0"
   },
   "idea.5.score_stretch": {
    "key": "idea.5.score_stretch",
-   "value": 36.0,
+   "value": 36.800000000000004,
    "unit": "points",
    "label": "DERIVED",
    "derivation": "idea.5.stretch (rounded) x idea.5.evidence",
-   "display": "36"
+   "display": "37"
   },
   "idea.organic.base": {
    "key": "idea.organic.base",
@@ -2691,7 +2731,7 @@
    "value": 2468,
    "unit": "people",
    "label": "DERIVED",
-   "derivation": "2,050 - 233 + 348 + 112 + 130 + 0 + 19 + 42 from the rounded lines",
+   "derivation": "2,050 - 233 + 348 + 112 + 130 + 19 + 0 + 42 from the rounded lines",
    "display": "2,468"
   },
   "idea.five_base": {
@@ -2707,7 +2747,7 @@
    "value": 11000,
    "unit": "Rs",
    "label": "ASSUMPTION",
-   "derivation": "show-up operations assigned to idea 2: gate desk, rosters, follow-up calls (plan.showup_ops less the idea 5 share)",
+   "derivation": "show-up operations assigned to idea 2: gate desk, rosters, follow-up calls (plan.showup_ops less the idea 4 share)",
    "display": "Rs 11,000"
   },
   "bud.idea.1": {
@@ -2736,19 +2776,19 @@
   },
   "bud.idea.4": {
    "key": "bud.idea.4",
-   "value": 27000,
-   "unit": "Rs",
-   "label": "DERIVED",
-   "derivation": "plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms",
-   "display": "Rs 27,000"
-  },
-  "bud.idea.5": {
-   "key": "bud.idea.5",
    "value": 4000,
    "unit": "Rs",
    "label": "DERIVED",
    "derivation": "messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION",
    "display": "Rs 4,000"
+  },
+  "bud.idea.5": {
+   "key": "bud.idea.5",
+   "value": 27000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms",
+   "display": "Rs 27,000"
   },
   "bud.ps": {
    "key": "bud.ps",
@@ -2784,19 +2824,19 @@
   },
   "bud.outside_channels.4": {
    "key": "bud.outside_channels.4",
-   "value": 12000,
-   "unit": "Rs",
-   "label": "DERIVED",
-   "derivation": "part of the Rs 37,200 shown against idea 4",
-   "display": "Rs 12,000"
-  },
-  "bud.outside_channels.5": {
-   "key": "bud.outside_channels.5",
    "value": 4000,
    "unit": "Rs",
    "label": "DERIVED",
-   "derivation": "part of the Rs 37,200 shown against idea 5",
+   "derivation": "part of the Rs 37,200 shown against idea 4",
    "display": "Rs 4,000"
+  },
+  "bud.outside_channels.5": {
+   "key": "bud.outside_channels.5",
+   "value": 12000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "part of the Rs 37,200 shown against idea 5",
+   "display": "Rs 12,000"
   },
   "bud.ideas_total": {
    "key": "bud.ideas_total",
@@ -5878,12 +5918,12 @@
    "derivation": "the prompt is sent this many days before the event",
    "display": "3"
   },
-  "thr.pilot_captains": {
-   "key": "thr.pilot_captains",
+  "thr.pilot_colleges": {
+   "key": "thr.pilot_colleges",
    "value": 10,
-   "unit": "captains",
+   "unit": "colleges",
    "label": "ASSUMPTION",
-   "derivation": "pilot size for idea 1",
+   "derivation": "pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available)",
    "display": "10"
   },
   "thr.first_reading_week": {
@@ -5957,6 +5997,14 @@
    "label": "BENCHMARK",
    "derivation": "upper end of the same range, PheedLoop Report #06",
    "display": "4 points"
+  },
+  "bm.insta_male": {
+   "key": "bm.insta_male",
+   "value": 0.69,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "share of India's Instagram audience that is male, about 69%, Meta ad tools via NapoleonCat as given in the benchmarks report: https://napoleoncat.com/stats/instagram-users-in-india/",
+   "display": "about 69%"
   },
   "bm.free_show": {
    "key": "bm.free_show",
@@ -6159,12 +6207,37 @@
    "detail": ""
   },
   {
+   "name": "peak-hour arrivals (base) are the same from the printed day-one load",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "peak-hour arrivals (stretch) are the same from the printed day-one load",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "peak-hour arrivals (t2) are the same from the printed day-one load",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "peak hour 2025: 251 of 1,430 first entries on day 1 = 17.6%",
+   "passed": true,
+   "detail": "17.55%, hour 11"
+  },
+  {
+   "name": "peak-hour arrivals: about 300 / 370 / 540",
+   "passed": true,
+   "detail": ""
+  },
+  {
    "name": "day-1 loads: about 1,720 / 2,090 / 3,070 against 1,430 observed",
    "passed": true,
    "detail": ""
   },
   {
-   "name": "per-idea base contributions: +348, +112, +130, 0, +19; Organic Search +42; cuts -233",
+   "name": "per-idea base contributions: +348, +112, +130, +19, 0; Organic Search +42; cuts -233",
    "passed": true,
    "detail": ""
   },
@@ -6176,25 +6249,30 @@
   {
    "name": "per-idea stretch contributions add to the stretch total before rounding",
    "passed": true,
-   "detail": "stretch by idea: 1: 551.7, 2: 169.9, 3: 206.2, 4: 92.3, 5: 90.0, organic: 66.2, cuts: -232.5"
+   "detail": "stretch by idea: 1: 551.7, 2: 169.9, 3: 206.2, 4: 90.0, 5: 92.3, organic: 66.2, cuts: -232.5"
   },
   {
-   "name": "per-idea stretch contributions: +552, +170, +206, +92, +90",
+   "name": "per-idea stretch contributions: +552, +170, +206, +90, +92",
    "passed": true,
    "detail": ""
   },
   {
-   "name": "framework score order on the base (1, 2, 3 lead; idea 5 scores above idea 4, which is counted as zero by choice)",
+   "name": "framework score order on the base is descending, idea 1 > 2 > 3 > 4 > 5, with idea 5 at zero by choice",
    "passed": true,
-   "detail": "scores 1: 243.6 (stretch 386.4), 2: 112.0 (stretch 170.0), 3: 91.0 (stretch 144.2), 4: 0.0 (stretch 36.8), 5: 7.6 (stretch 36.0)"
+   "detail": "scores 1: 243.6 (stretch 386.4), 2: 112.0 (stretch 170.0), 3: 91.0 (stretch 144.2), 4: 7.6 (stretch 36.0), 5: 0.0 (stretch 36.8)"
+  },
+  {
+   "name": "renumbering ideas 4 and 5 changed no total: base 2,470, stretch 2,993.8, budget Rs 3,00,000",
+   "passed": true,
+   "detail": ""
   },
   {
    "name": "per-idea budgets + Paid Social + Organic Search = Rs 3,00,000",
    "passed": true,
-   "detail": "142000 + 21200 + 34000 + 27000 + 4000 + 52800 + 19000"
+   "detail": "142000 + 21200 + 34000 + 4000 + 27000 + 52800 + 19000"
   },
   {
-   "name": "the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 12,000 + 4,000)",
+   "name": "the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)",
    "passed": true,
    "detail": ""
   },

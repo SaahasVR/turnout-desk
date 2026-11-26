@@ -29,7 +29,15 @@ from reportlab.lib.enums import TA_RIGHT, TA_CENTER, TA_LEFT
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOC = json.load(open(os.path.join(HERE, "deck_numbers.json")))
 NUM = DOC["numbers"]
-CAND = json.load(open(os.path.join(HERE, "candidate.json")))["name"].strip()
+CJ = json.load(open(os.path.join(HERE, "candidate.json")))
+CAND = CJ["name"].strip()
+PILOT = [str(x).strip() for x in CJ.get("pilot_colleges", [])]
+assert len(PILOT) == NUM["thr.pilot_colleges"]["value"], "candidate.json pilot_colleges must list as many colleges as thr.pilot_colleges in the model"
+# free text from candidate.json, used as {@name} in slide text (names, never figures)
+VENUE = (CJ.get("venue") or CJ.get("host_campus") or "").strip()
+VNOTE = (CJ.get("venue_note") or "").strip()
+CTEXT = {"venue": (VENUE + (" (" + VNOTE + ")" if VNOTE else "")) if VENUE else "a Chennai venue still to be chosen",
+         "venue_short": VENUE or "a Chennai venue still to be chosen", "pilot_colleges": "; ".join(PILOT)}
 PLACEHOLDER = "NAME TO BE CONFIRMED"
 IS_DRAFT = (CAND == PLACEHOLDER or not CAND)
 FINAL = os.path.join(HERE, "Turnout_Desk_3_slides.pdf")
@@ -89,6 +97,7 @@ def fill(s):
 
     def sub(m):
         k = m.group(1)
+        if k.startswith("@"): return CTEXT[k[1:]].replace("&", "&amp;")
         if k not in NUM: raise SystemExit("unknown key in slide text: " + k)
         if k not in USED[SLIDE]: USED[SLIDE].append(k)
         return str(NUM[k]["display"]).replace("Rs ", "Rs ").replace(" lakh", " lakh").replace(" points", " points")
@@ -193,7 +202,9 @@ def slide1(c):
     wl = [88, 116, 58, 56, 268, 256, 58]
     h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(3.2, 3.2))
     y -= h + 3
-    h = para(c, "People on day one assumes the {y.event_year} split of days ({d1.obs} of {f25.att} came on day one). Venue capacity is not in the data; to be confirmed with the venue.", M, y, CW, S_SMALLG)
+    h = para(c, "Held at {@venue}, an open ground (ASSUMPTION). Needs room for about {d1.base}, {d1.stretch} and {d1.t2} people across day one and about "
+                "{pk.base}, {pk.stretch} and {pk.t2} arrivals in the busiest hour (DERIVED from {y.event_year} DATA). Capacity is not published, to be confirmed with the venue; "
+                "hire is outside the {plan.budget} marketing budget, not costed.", M, y, CW, S_SMALLG)
     y -= h + 7
 
     # funnel rows (left) and audience table (right)
@@ -209,7 +220,7 @@ def slide1(c):
           P("–", S_CELLR), P("{bf.reg_att} ({bf.show})", S_CELLR), P("{bf.walkins}", S_CELLR), P("<b>{base.att}</b>", S_CELLR)]
     hf = table(c, [fh, f1, f2], [50, 50, 48, 38, 58, 54, 68, 40, 42], M, y2, pad=(2.6, 2.6))
     hn = para(c, "{y.event_year} conversion: {f25.sess_per_reach} of reach became a session, {f25.reg_per_sess} of sessions a registration, {f25.show_per_reg} of registrations an attendee. "
-                 "* Extrapolated at each channel's {y.event_year} reach, sessions and form starts per registration; confirmed is not modelled. Reach is the reported daily sum, "
+                 "* Extrapolated at each channel's {y.event_year} ratios per registration; confirmed is not modelled. Reach is the reported daily sum, "
                  "not unique people. The plan needs less reach because registrations move to where people turn up: {bf.rel_reg_share} from the five relationship channels, against {f25.rel_reg_share}.",
               M, y2 - hf - 3, lw, S_SMALLG)
     y_left = y2 - hf - 3 - hn
@@ -244,7 +255,7 @@ def slide2(c):
         ("<b>College contingents</b>, captains paid per verified check-in",
          "College Partnerships: {ch.cp.show} show up, at {ch.cp.cpa} each (DATA)",
          "{bud.idea.1}<br/><font color='#5f5f5f'>three channel lines</font>",
-         "Pilot with {thr.pilot_captains} captains; partnerships lead",
+         "Pilot with captains at {thr.pilot_colleges} colleges; partnerships lead",
          "Colleges offered captains in two random waves",
          "Cost per expected attendee, {rule.scale_line} or under"),
         ("<b>Nobody left in limbo</b>: confirm stuck registrations, staff a gate desk, call warm non-registrants",
@@ -259,18 +270,18 @@ def slide2(c):
          "From week two; referrals lead",
          "The ask shown to a random half at confirmation",
          "Referrals per earlier registrant each week, {thr.ref_scale} or more"),
-        ("<b>Pay for people who walk in</b>, not for reach",
-         "Flat-fee creators cost {ch.cr.cpa} per attendee (DATA)",
-         "{bud.idea.4}<br/><font color='#5f5f5f'>{plan.cr.spend} creator line + {plan.test_line} test</font>",
-         "Terms agreed before first spend; creators lead",
-         "{plan.test_line} line at {as.bounty_price} per verified arrival",
-         "Arrivals claimed; cost per expected attendee under {rule.stop_line}"),
         ("<b>Commit-to-come prompt</b> {thr.prompt_days} days before: which day, what time, with whom",
          "Text reminders lifted attendance from {bm.sms_without} to {bm.sms_with} in clinic trials (BENCHMARK)",
-         "{bud.idea.5}",
+         "{bud.idea.4}",
          "Sent {thr.prompt_days} days before; registration lead",
          "Against a random group that is not prompted",
          "Reply rate, {thr.reply_scale} or more; show-up gap on event day"),
+        ("<b>Pay for people who walk in</b>, not for reach",
+         "Flat-fee creators cost {ch.cr.cpa} per attendee (DATA)",
+         "{bud.idea.5}<br/><font color='#5f5f5f'>{plan.cr.spend} creator line + {plan.test_line} test</font>",
+         "Terms agreed before first spend; creators lead",
+         "{plan.test_line} line at {as.bounty_price} per verified arrival",
+         "Arrivals claimed; cost per expected attendee under {rule.stop_line}"),
     ]
     rows = [hd]
     for i, (a, b, bud, when, test, watch) in enumerate(ideas, start=1):
@@ -285,26 +296,27 @@ def slide2(c):
                    "from rounded lines; {base.att} before rounding.</font>"), P(""), P("")])
     wl = [14, 166, 146, 92, 96, 114, 128, 144]
     n = len(rows)
-    h = table(c, rows, wl, M, y, pad=(4.2, 4.2),
+    h = table(c, rows, wl, M, y, pad=(2.5, 2.5),
               extra=[("SPAN", (5, n - 1), (7, n - 1)), ("LINEABOVE", (0, n - 1), (-1, n - 1), 0.9, INK), ("LINEBELOW", (0, 5), (-1, 5), 0.9, INK)])
     y -= h + 8
     lw = (CW - 18) / 2
     h1 = para(c, "<b>How the ideas are ranked.</b> Added verified attendees after overlap, times strength of evidence ({idea.2.evidence} counted in the data, {idea.1.evidence} extrapolated "
                  "from an observed channel, {idea.4.evidence} outside benchmark only), then rupees per attendee, then how soon the result can be read. "
-                 "Base scores: {idea.1.score}, {idea.2.score}, {idea.3.score}, {idea.4.score}, {idea.5.score}. Idea four is counted at zero in the base on purpose; "
-                 "at stretch it scores {idea.4.score_stretch} against {idea.5.score_stretch} for idea five.", M, y, lw, S_SMALL)
+                 "Base scores: {idea.1.score}, {idea.2.score}, {idea.3.score}, {idea.4.score}, {idea.5.score}. "
+                 "Idea five is counted at zero in the base on purpose and earns its place only in the stretch.", M, y, lw, S_SMALL)
     h1 += 5 + para(c, "<b>Overlap and dependencies.</b> {as.overlap_base} of the attendees added by ideas one and three is removed, because the same students are reached twice. "
-                      "Idea five is sized only on the {br.rsvp_pool} confirmed Paid Social and Creator registrants left after the cuts. Idea three grows with idea one's volume. "
+                      "Idea four is sized only on the {br.rsvp_pool} confirmed Paid Social and Creator registrants left after the cuts. Idea three grows with idea one's volume. "
                       "The data has no college or group field: the contingent effect is inferred from the channel gap, and the pilot tests it.", M, y - h1 - 5, lw, S_SMALL)
     h2 = para(c, "<b>Double down:</b> ideas one and two. <b>Test small:</b> ideas four and five. <b>Rejected, with the data reason:</b> "
                  "more cold Paid Social and flat-fee creators past the stop line ({ps.late_cpa} and {ch.cr.cpa} per attendee); "
                  "scoring each person on engagement, and more nurture email before registration (brochure downloaders show up {eng.bro_pooled_gap} more overall but only "
                  "{eng.bro_within_gap} more inside a channel; emailed {eng.nurture_yes} against {eng.nurture_no}; the data says nothing about reminders sent after registration); "
                  "a deposit or paid pass for everyone (payers show up only {bm.pay_lo} to {bm.pay_hi} more at the same event; BENCHMARK).", M + lw + 18, y, lw, S_SMALL)
+    h2 += 5 + para(c, "<b>Pilot colleges for idea one</b> (ASSUMPTION): {@pilot_colleges}.", M + lw + 18, y - h2 - 5, lw, S_SMALL)
     y -= max(h1, h2)
-    footer(c, "DATA: the {y.event_year} workbook. ASSUMPTION: the budget split by idea (channel lines sit with the idea that runs through them; of the {plan.other_lines} outside channel lines, "
-              "{bud.outside_channels.2} sits with idea two, {bud.outside_channels.4} with idea four, {bud.outside_channels.5} with idea five), the evidence weights and every stretch figure. "
-              "BENCHMARK: Cochrane review of text reminders; PheedLoop event reports. Attendees added are after overlap.", y)
+    footer(c, "DATA: the {y.event_year} workbook. ASSUMPTION: the budget split by idea (of the {plan.other_lines} outside channel lines, {bud.outside_channels.2} sits with idea two, "
+              "{bud.outside_channels.4} with idea four, {bud.outside_channels.5} with idea five), the evidence weights, every stretch figure, and the pilot colleges (chosen on national ranking and "
+              "transport access; enrolment figures were not available). BENCHMARK: Cochrane review of text reminders; PheedLoop event reports.", y)
 
 
 # ================================================================ SLIDE 3
@@ -364,18 +376,18 @@ def slide3(c):
          P("<b>Scale</b> at {thr.ref_scale} or more for two weeks. <b>Change</b> between {thr.ref_stop} and {thr.ref_scale}. <b>Stop</b> the reward under {thr.ref_stop} by week {thr.ref_stop_week}.", T),
          P("Ask at every confirmation / new reward or wording / keep the link, move the reward money.", T),
          P("Rate: weekly from about week {thr.first_reading_week}. Show-up: event day.", T)],
-        [P("<b>Pay for people who walk in</b>", T),
-         P("Share of paid arrivals who would not have come anyway. Risk: paying for people already coming.", T),
-         P("Registrations on creator codes; creator-line cost per expected attendee", T),
-         P("<b>Scale</b> at or under " + R + ". <b>Change</b> once between " + R + " and " + X + ". <b>Stop</b> over " + X + " two Sundays running, until someone reopens it.", T),
-         P("Offer the terms to community admins / change creator or audience / money returns to the reserve.", T),
-         P("Registrations: from about week {thr.first_reading_week}. Arrivals: event day.", T)],
         [P("<b>Commit-to-come prompt</b>", T),
          P("Show-up gap, prompted against not prompted. Risk: the message annoys committed registrants.", T),
          P("Reply rate {thr.prompt_days} days before, by channel", T),
          P("<b>Scale</b> at {thr.reply_scale} replies or more. <b>Change</b> between {thr.reply_stop} and {thr.reply_scale}. <b>Stop</b> under {thr.reply_stop}, or opt-outs over {thr.optout}.", T),
          P("Keep for everyone / one simpler reminder / use replies as information only.", T),
          P("Replies: {thr.prompt_days} days before. Gap: event day.", T)],
+        [P("<b>Pay for people who walk in</b>", T),
+         P("Share of paid arrivals who would not have come anyway. Risk: paying for people already coming.", T),
+         P("Registrations on creator codes; creator-line cost per expected attendee", T),
+         P("<b>Scale</b> at or under " + R + ". <b>Change</b> once between " + R + " and " + X + ". <b>Stop</b> over " + X + " two Sundays running, until someone reopens it.", T),
+         P("Offer the terms to community admins / change creator or audience / money returns to the reserve.", T),
+         P("Registrations: from about week {thr.first_reading_week}. Arrivals: event day.", T)],
     ]
     h = table(c, rows, [96, 200, 128, 212, 160, 104], M, y, pad=(1.8, 1.8))
     y -= h + 4
@@ -514,6 +526,7 @@ def write_notes():
 
     def sub(m):
         k = m.group(1)
+        if k.startswith("@"): return CTEXT[k[1:]]
         if k not in NUM: raise SystemExit("unknown key in SLIDE_NOTES.template.md: " + k)
         return str(NUM[k]["display"])
     out = re.sub(r"\{([^}\s]+)\}", sub, tpl)

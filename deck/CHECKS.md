@@ -48,14 +48,20 @@ model_of_record.py exits non-zero and writes nothing if any of these fails.
 [PASS] day-1 load (base) is the same from the stated and the unrounded rung total
 [PASS] day-1 load (stretch) is the same from the stated and the unrounded rung total
 [PASS] day-1 load (t2) is the same from the stated and the unrounded rung total
+[PASS] peak-hour arrivals (base) are the same from the printed day-one load
+[PASS] peak-hour arrivals (stretch) are the same from the printed day-one load
+[PASS] peak-hour arrivals (t2) are the same from the printed day-one load
+[PASS] peak hour 2025: 251 of 1,430 first entries on day 1 = 17.6%  (17.55%, hour 11)
+[PASS] peak-hour arrivals: about 300 / 370 / 540
 [PASS] day-1 loads: about 1,720 / 2,090 / 3,070 against 1,430 observed
-[PASS] per-idea base contributions: +348, +112, +130, 0, +19; Organic Search +42; cuts -233
+[PASS] per-idea base contributions: +348, +112, +130, +19, 0; Organic Search +42; cuts -233
 [PASS] per-idea contributions add to the base bridge before rounding (2,470) and to 2,468 from rounded lines  (unrounded 2469.66; rounded lines 2468)
-[PASS] per-idea stretch contributions add to the stretch total before rounding  (stretch by idea: 1: 551.7, 2: 169.9, 3: 206.2, 4: 92.3, 5: 90.0, organic: 66.2, cuts: -232.5)
-[PASS] per-idea stretch contributions: +552, +170, +206, +92, +90
-[PASS] framework score order on the base (1, 2, 3 lead; idea 5 scores above idea 4, which is counted as zero by choice)  (scores 1: 243.6 (stretch 386.4), 2: 112.0 (stretch 170.0), 3: 91.0 (stretch 144.2), 4: 0.0 (stretch 36.8), 5: 7.6 (stretch 36.0))
-[PASS] per-idea budgets + Paid Social + Organic Search = Rs 3,00,000  (142000 + 21200 + 34000 + 27000 + 4000 + 52800 + 19000)
-[PASS] the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 12,000 + 4,000)
+[PASS] per-idea stretch contributions add to the stretch total before rounding  (stretch by idea: 1: 551.7, 2: 169.9, 3: 206.2, 4: 90.0, 5: 92.3, organic: 66.2, cuts: -232.5)
+[PASS] per-idea stretch contributions: +552, +170, +206, +90, +92
+[PASS] framework score order on the base is descending, idea 1 > 2 > 3 > 4 > 5, with idea 5 at zero by choice  (scores 1: 243.6 (stretch 386.4), 2: 112.0 (stretch 170.0), 3: 91.0 (stretch 144.2), 4: 7.6 (stretch 36.0), 5: 0.0 (stretch 36.8))
+[PASS] renumbering ideas 4 and 5 changed no total: base 2,470, stretch 2,993.8, budget Rs 3,00,000
+[PASS] per-idea budgets + Paid Social + Organic Search = Rs 3,00,000  (142000 + 21200 + 34000 + 4000 + 27000 + 52800 + 19000)
+[PASS] the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)
 [PASS] first spend falls on a Monday (week 1 = that Monday to Sunday)  (2025-01-20)
 [PASS] week 12 closes on day 2 of the event
 [PASS] replay: Creator Partners readings 312, 336, 357, 275, 330, 218 (23 Feb to 30 Mar)
@@ -88,7 +94,7 @@ model_of_record.py exits non-zero and writes nothing if any of these fails.
 [PASS] referral thresholds sit inside the 2025 weekly range (0.017 to 0.045)
 [PASS] 2025 gate unresolved rate = 3.0% (60 of 1,985 arrivals)
 
-77 of 77 checks passed
+83 of 83 checks passed
 ```
 
 ## 2. Every figure on the slides, with its value in deck_numbers.json
@@ -159,7 +165,9 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 6 | `rel_test.checkpoint_b` | 6 | season week | ASSUMPTION | second half released at the Sunday close of this week |
 | about 4 times | `t2.spend_multiple` | 4.0574 | ratio | DERIVED | (bf.rel_spend + second Rs 3,00,000) / rel.spend |
 | 3,070 | `d1.t2` | 3070 | people | DERIVED | rung total x d1.share, to the nearest ten (3073); assumes the 2025 day split |
-| 1,430 | `d1.obs` | 1430 | people | DATA | unique verified external people admitted on day 1 |
+| 300 | `pk.base` | 300 | people | DERIVED | rung total x d1.share x pk.share, to the nearest ten (302); assumes the 2025 day and hour pattern |
+| 370 | `pk.stretch` | 370 | people | DERIVED | rung total x d1.share x pk.share, to the nearest ten (367); assumes the 2025 day and hour pattern |
+| 540 | `pk.t2` | 540 | people | DERIVED | rung total x d1.share x pk.share, to the nearest ten (539); assumes the 2025 day and hour pattern |
 | 6.66 lakh | `f25.reach_lakh` | 6.6630 | lakh reach events | DERIVED | f25.reach / 1,00,000 |
 | 24,645 | `f25.sessions` | 24645 | sessions | DATA | sum of landing_page_sessions, Daily Marketing |
 | 5,548 | `f25.starts` | 5548 | registration starts | DATA | sum of registration_starts, Daily Marketing (anonymous counts) |
@@ -247,7 +255,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | Rs 81 | `ch.cp.cpa` | 80.5195 | Rs per attendee | DERIVED | ch.cp.spend / ch.cp.att |
 | +552 | `idea.1.stretch` | 551.7141 | people | DERIVED | College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap at the stretch assumptions |
 | Rs 1,42,000 | `bud.idea.1` | 142000 | Rs | DERIVED | plan lines of College Partnerships + Campus Ambassadors + Community Groups (56,000 + 60,000 + 26,000) |
-| 10 | `thr.pilot_captains` | 10 | captains | ASSUMPTION | pilot size for idea 1 |
+| 10 | `thr.pilot_colleges` | 10 | colleges | ASSUMPTION | pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available) |
 | Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ASSUMPTION | at or under this: scale; calibrated on 2025, not validated |
 | 117 | `stuck.total` | 117 | registrations | DERIVED | stuck.waitlisted + stuck.interested |
 | 60 | `gate.lost` | 60 | people | DATA | people with a check-in record but no admitted + verified check-in |
@@ -263,21 +271,21 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | +206 | `idea.3.stretch` | 206.2500 | people | DERIVED | Student Referrals gross add (144.7 in the base) less overlap at the stretch assumptions |
 | Rs 34,000 | `bud.idea.3` | 34000 | Rs | DERIVED | plan line of Student Referrals |
 | 0.045 | `thr.ref_scale` | 0.0450 | ratio | ASSUMPTION | weekly referral registrations per earlier registrant: scale at or above this (the best 2025 week) |
-| Rs 337 | `ch.cr.cpa` | 337.1429 | Rs per attendee | DERIVED | ch.cr.spend / ch.cr.att |
-| 0 | `idea.4.base` | 0.0000 | people | DERIVED | per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch |
-| +92 | `idea.4.stretch` | 92.3077 | people | DERIVED | per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch at the stretch assumptions |
-| Rs 27,000 | `bud.idea.4` | 27000 | Rs | DERIVED | plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms |
-| Rs 15,000 | `plan.cr.spend` | 15000 | Rs | ASSUMPTION | plan allocation for Creator Partners (Proposal A section 3.4) |
-| Rs 12,000 | `plan.test_line` | 12000 | Rs | ASSUMPTION | test line paid per verified arrival (idea 4); counted as zero attendees in the base |
-| Rs 130 | `as.bounty_price` | 130 | Rs per verified arrival | ASSUMPTION | fixed price paid per verified arrival on the test line (= the scale line) |
-| Rs 250 | `rule.stop_line` | 250 | Rs per expected attendee | ASSUMPTION | over this on two Sundays running: stop; calibrated on 2025, not validated |
 | 3 | `thr.prompt_days` | 3 | days | ASSUMPTION | the prompt is sent this many days before the event |
 | 67.8% | `bm.sms_without` | 0.6780 | ratio | BENCHMARK | attendance without a text reminder, Cochrane review CD007458 (health appointments, 8 trials, 6,615 people): https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments |
 | 78.6% | `bm.sms_with` | 0.7860 | ratio | BENCHMARK | attendance with a text reminder, same Cochrane review |
-| +19 | `idea.5.base` | 19.1892 | people | DERIVED | show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) |
-| +90 | `idea.5.stretch` | 90.0325 | people | DERIVED | show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) at the stretch assumptions |
-| Rs 4,000 | `bud.idea.5` | 4000 | Rs | DERIVED | messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION |
+| +19 | `idea.4.base` | 19.1892 | people | DERIVED | show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) |
+| +90 | `idea.4.stretch` | 90.0325 | people | DERIVED | show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) at the stretch assumptions |
+| Rs 4,000 | `bud.idea.4` | 4000 | Rs | DERIVED | messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION |
 | 60% | `thr.reply_scale` | 0.6000 | ratio | ASSUMPTION | reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists) |
+| Rs 337 | `ch.cr.cpa` | 337.1429 | Rs per attendee | DERIVED | ch.cr.spend / ch.cr.att |
+| 0 | `idea.5.base` | 0.0000 | people | DERIVED | per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch |
+| +92 | `idea.5.stretch` | 92.3077 | people | DERIVED | per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch at the stretch assumptions |
+| Rs 27,000 | `bud.idea.5` | 27000 | Rs | DERIVED | plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms |
+| Rs 15,000 | `plan.cr.spend` | 15000 | Rs | ASSUMPTION | plan allocation for Creator Partners (Proposal A section 3.4) |
+| Rs 12,000 | `plan.test_line` | 12000 | Rs | ASSUMPTION | test line paid per verified arrival (idea 5); counted as zero attendees in the base |
+| Rs 130 | `as.bounty_price` | 130 | Rs per verified arrival | ASSUMPTION | fixed price paid per verified arrival on the test line (= the scale line) |
+| Rs 250 | `rule.stop_line` | 250 | Rs per expected attendee | ASSUMPTION | over this on two Sundays running: stop; calibrated on 2025, not validated |
 | Rs 72 | `ch.os.cpa` | 71.7949 | Rs per attendee | DERIVED | ch.os.spend / ch.os.att |
 | +42 | `idea.organic.base` | 41.7857 | people | DERIVED | Organic Search gross add (46.4) less overlap; a reallocation, not an idea |
 | +66 | `idea.organic.stretch` | 66.1607 | people | DERIVED | Organic Search at the stretch assumptions |
@@ -292,20 +300,18 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 348 | `idea.1.base_plain` | 348.4510 | people | DERIVED | idea.1.base without its sign |
 | 112 | `idea.2.base_plain` | 112.4796 | people | DERIVED | idea.2.base without its sign |
 | 130 | `idea.3.base_plain` | 130.2632 | people | DERIVED | idea.3.base without its sign |
-| 0 | `idea.4.base_plain` | 0.0000 | people | DERIVED | idea.4.base without its sign |
-| 19 | `idea.5.base_plain` | 19.1892 | people | DERIVED | idea.5.base without its sign |
+| 19 | `idea.4.base_plain` | 19.1892 | people | DERIVED | idea.4.base without its sign |
+| 0 | `idea.5.base_plain` | 0.0000 | people | DERIVED | idea.5.base without its sign |
 | 42 | `idea.organic.base_plain` | 41.7857 | people | DERIVED | idea.organic.base without its sign |
-| 2,468 | `idea.check_rounded` | 2468 | people | DERIVED | 2,050 - 233 + 348 + 112 + 130 + 0 + 19 + 42 from the rounded lines |
+| 2,468 | `idea.check_rounded` | 2468 | people | DERIVED | 2,050 - 233 + 348 + 112 + 130 + 19 + 0 + 42 from the rounded lines |
 | 1.0 | `idea.2.evidence` | 1.0000 | weight | ASSUMPTION | strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
 | 0.7 | `idea.1.evidence` | 0.7000 | weight | ASSUMPTION | strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
 | 0.4 | `idea.4.evidence` | 0.4000 | weight | ASSUMPTION | strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
 | 244 | `idea.1.score` | 243.6000 | points | DERIVED | idea.1.base (rounded) x idea.1.evidence |
 | 112 | `idea.2.score` | 112.0000 | points | DERIVED | idea.2.base (rounded) x idea.2.evidence |
 | 91 | `idea.3.score` | 91.0000 | points | DERIVED | idea.3.base (rounded) x idea.3.evidence |
-| 0 | `idea.4.score` | 0.0000 | points | DERIVED | idea.4.base (rounded) x idea.4.evidence |
-| 8 | `idea.5.score` | 7.6000 | points | DERIVED | idea.5.base (rounded) x idea.5.evidence |
-| 37 | `idea.4.score_stretch` | 36.8000 | points | DERIVED | idea.4.stretch (rounded) x idea.4.evidence |
-| 36 | `idea.5.score_stretch` | 36.0000 | points | DERIVED | idea.5.stretch (rounded) x idea.5.evidence |
+| 8 | `idea.4.score` | 7.6000 | points | DERIVED | idea.4.base (rounded) x idea.4.evidence |
+| 0 | `idea.5.score` | 0.0000 | points | DERIVED | idea.5.base (rounded) x idea.5.evidence |
 | 10% | `as.overlap_base` | 0.1000 | ratio | ASSUMPTION | share of added relationship-channel attendees removed as overlap (same student reached twice) |
 | 480 | `br.rsvp_pool` | 479.7288 | registrations | DERIVED | Paid Social confirmed before 3 March (406) + Creator confirmed scaled to the Rs 15,000 line (290 x 15,000 / 59,000) |
 | 13 points | `eng.bro_pooled_gap` | 0.1284 | ratio | DERIVED | eng.bro_yes - eng.bro_no, in points |
@@ -316,8 +322,8 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 4 points | `bm.pay_hi` | 0.0400 | ratio | BENCHMARK | upper end of the same range, PheedLoop Report #06 |
 | Rs 37,200 | `plan.other_lines` | 37200 | Rs | DERIVED | plan.test_line + plan.showup_ops + plan.reserve |
 | Rs 21,200 | `bud.outside_channels.2` | 21200 | Rs | DERIVED | part of the Rs 37,200 shown against idea 2 |
-| Rs 12,000 | `bud.outside_channels.4` | 12000 | Rs | DERIVED | part of the Rs 37,200 shown against idea 4 |
-| Rs 4,000 | `bud.outside_channels.5` | 4000 | Rs | DERIVED | part of the Rs 37,200 shown against idea 5 |
+| Rs 4,000 | `bud.outside_channels.4` | 4000 | Rs | DERIVED | part of the Rs 37,200 shown against idea 4 |
+| Rs 12,000 | `bud.outside_channels.5` | 12000 | Rs | DERIVED | part of the Rs 37,200 shown against idea 5 |
 
 ### Slide 3
 
