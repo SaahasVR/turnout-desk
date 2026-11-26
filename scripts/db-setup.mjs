@@ -85,6 +85,10 @@ async function loadSeed(client, log) {
   return counts;
 }
 
+/**
+ * @param {{ connectionString?: string, forceReseed?: boolean, log?: (...args: any[]) => void }} [options]
+ * @returns {Promise<{ reseeded: boolean, seedVersion: string }>}
+ */
 export async function runSetup({ connectionString, forceReseed = false, log = console.log } = {}) {
   const started = Date.now();
   const client = new pg.Client({ connectionString });

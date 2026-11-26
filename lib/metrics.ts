@@ -501,7 +501,8 @@ export async function getStopRule(scope: Scope, campaignId?: string | null): Pro
     const id = campaignId == null || campaignId === '' ? null : resolveCampaign(await campaignList(db), campaignId);
     const st = await db.query(
       `select campaign_id, campaign_name, status, latched, fired_on, first_fired_on, reopened_on, last_reading, last_reading_date, last_band,
-              today_value, today_spend, today_regs, today_show_rate, unspent_after_fire, spent_after_fire_to_as_of, latest_data_day
+              today_value, today_spend, today_regs, today_show_rate, unspent_after_fire, spent_after_fire_to_as_of, latest_data_day,
+              coalesce(sum(unspent_after_fire) over (), 0)::bigint as total_unspent
        from sem.stop_rule_status where ($1::text is null or campaign_id = $1) order by campaign_id`,
       [id],
     );
@@ -512,13 +513,13 @@ export async function getStopRule(scope: Scope, campaignId?: string | null): Pro
       [id],
     );
     const ln = (await db.query(`select sem.num('stop_line')::float8 stop_line, sem.num('scale_line')::float8 scale_line, sem.num('min_window_regs')::int min_window_regs, sem.num('window_days')::int window_days`)).rows[0];
-    const tot = await db.query('select coalesce(sum(unspent_after_fire), 0)::bigint v from sem.stop_rule_status where ($1::text is null or campaign_id = $1)', [id]);
+    const totalUnspent = st.rows.length ? Number(st.rows[0].total_unspent) : 0;
     const counts = await rowCounts(db, ['registrations', 'daily_rows', 'target_versions'], { readings: rd.rows.length, validReadings: rd.rows.filter((x) => x.is_valid).length });
     return {
-      status: st.rows.map((x) => camel<StopRuleStatus>(x)),
+      status: st.rows.map(({ total_unspent: _t, ...x }) => camel<StopRuleStatus>(x)),
       readings: rd.rows.map((x) => camel<StopRuleReading>(x)),
       lines: { ...camel<{ stopLine: number; scaleLine: number; minWindowRegs: number; windowDays: number }>(ln), kind: 'assumption', note: 'Calibrated on the 2025 season, not validated' },
-      totalUnspentAfterFire: Number(tot.rows[0].v),
+      totalUnspentAfterFire: totalUnspent,
       formula: 'cost per expected attendee = spend in the last 4 weeks / (registrations in the last 4 weeks x planned show-up rate)',
       meta: makeMeta(db, counts, [
         ...(id ? [`Campaign: ${st.rows[0]?.campaign_name ?? id}`] : ['All campaigns']),
@@ -1450,7 +1451,7 @@ export async function planTargets(scope: Scope, args: { budgetInr?: number | nul
       planShowRate: x.plan_show_rate == null ? null : n(x.plan_show_rate),
       baseRegistrations: n(a.base_regs), walkinsAssumed: n(a.walkins),
       formula: 'second-tranche line = base attendees + (budget - base budget) / cost per added attendee',
-      meta: makeMeta(db, { assumptions: 10 }, [
+      meta: makeMeta(db, { assumptions: Object.keys(a).length }, [
         `Plan budget Rs ${n(x.budget)}${b == null ? ' (from the assumptions table)' : ''}`,
         'Every figure here is a target or an assumption from the assumptions table, not measured data',
         'The base plan is not scaled down for budgets under the base budget',
