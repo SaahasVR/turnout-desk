@@ -1,6 +1,6 @@
 # Usher evaluation results: instant answers
 
-Run: 2026-11-26T18:08:59.696Z  Commit: 0a982f9  Data version at start: 224  Where: local test database
+Run: 2026-11-26T18:14:52.099Z  Commit: c70a2f8  Data version at start: 260  Where: local test database
 
 AI wording on: not run. The sandbox this was built in cannot reach the model API, so the AI column is empty rather than estimated.
 
@@ -63,7 +63,7 @@ Date matches the question: 40/40. Data copy matches: 40/40. Row counts present: 
 | F01 | follow-up | pass | Creator Partners, registrations: 350. Creator Partners, registrants who attended: 175. Creator Partners, net spend: Rs 59,000. |
 | F02 | follow-up | pass | Creator Partners is stopped. It was stopped on 2 March 2025, the second Sunday in a row with a weekly reading over the Rs 250 stop line (Rs 312, then Rs 336). I |
 | F03 | follow-up | pass | Cost per attendee: Creator Partners Rs 337 (Rs 59,000 / 175); College Partnerships Rs 81 (Rs 31,000 / 385). Creator Partners is 4.19 times College Partnerships. |
-| F04 | follow-up | pass | 60 confirmed registrants reached the gate and were not admitted: 30 denied and 30 left pending or unverified. All of them came through Campus Ambassadors. |
+| F04 | follow-up | pass | 60 confirmed registrants reached the gate and were not admitted: 30 denied and 30 left pending or unverified. All of them came through Campus Ambassadors. Acros |
 | N01 | cannot-answer | pass | I can't answer that from this data: it has no record of the college or institution of each person. The people and registration tables have no field for college, |
 | N02 | cannot-answer | pass | I can't answer that from this data: it has no record of gender and age (or date of birth) of each person. No gender, age or date-of-birth field is recorded for  |
 | N03 | cannot-answer | pass | I can't answer that from this data: it has no record of sponsorship deals or receipts (there is no sponsor or payment table in the attendee data). This product  |

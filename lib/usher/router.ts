@@ -101,6 +101,7 @@ const plain = (measure: string): string => PLAIN[measure] ?? (M.METRIC_CATALOG[m
 
 function resolveMeasure(key: string, scoped: boolean): { measure: string; eventType?: string } {
   if (key === 'attended') return { measure: scoped ? 'attended_registrations' : 'verified_attendees' };
+  if (key === 'both_days') return { measure: 'attendee_days' };
   if (key.startsWith('interactions:')) return { measure: 'interactions', eventType: key.split(':')[1] };
   return { measure: key };
 }
@@ -159,6 +160,7 @@ const kpi: Handler = async (args, env) => {
       const dir = info?.better === 'lower' ? 1 : -1;
       ids.sort((a, b) => dir * ((out.num(`campaign.${a}.${field}`) ?? Infinity * dir) - (out.num(`campaign.${b}.${field}`) ?? Infinity * dir)));
       out.say(`${cap(plain(measure))} by channel: ${ids.map((id) => `${env.name(id)} ${out.v(`campaign.${id}.${field}`)}`).join('; ')}.`);
+      if (['show_rate', 'show_rate_confirmed', 'cost_per_attendee'].includes(measure)) { await env.call('get_leak_ledger'); if (!eventStarted(env)) out.say('Nobody can have attended yet on this date, so these are not real show-up figures.'); }
       if (measure === 'show_rate') { await env.call('get_funnel'); out.say(`Across all channels: ${out.v('funnel.showRate')} (${out.v('funnel.attendeesRegistered')} of ${out.v('funnel.registrations')} registrations attended).`); }
       continue;
     }
@@ -181,6 +183,12 @@ const kpi: Handler = async (args, env) => {
           continue;
         }
         if (measure === 'show_rate') { out.say(out.has('funnel.showRate') && out.num('funnel.attendeesRegistered') ? `Show-up rate: ${out.v('funnel.showRate')} (${out.v('funnel.attendeesRegistered')} of ${out.v('funnel.registrations')} registrations attended).` : `Show-up rate: ${out.v('funnel.showRate')} (${out.v('funnel.attendeesRegistered')} of ${out.v('funnel.registrations')} registrations attended; nobody can have attended before the event).`); continue; }
+        if (item.measure === 'both_days') {
+          if (!out.num('funnel.verifiedAttendees')) { out.say('Nobody has attended yet on this date.'); continue; }
+          const b = await env.call('calculate', { expression: 'd - a', variables: { d: 'funnel.personDays', a: 'funnel.verifiedAttendees' }, label: 'Attended on both event days (attendee days less attendees; the event has two days)', unit: 'count' });
+          out.say(`${out.v((b.data as { factId: string }).factId)} people attended on both days: ${out.v('funnel.personDays')} attendee days less ${out.v('funnel.verifiedAttendees')} distinct attendees (the event ran for two days, so each extra attendee day is one person who came twice).`);
+          continue;
+        }
         if (measure === 'spend') { out.say(`Net marketing spend: ${out.v('funnel.spend')} (debits less vendor credits).`); continue; }
         if (measure === 'registrations') { out.say(`Registrations: ${out.v('funnel.registrations')} (external people, repeated rows counted once, any status).`); continue; }
         if (measure === 'identified_people') { out.say(`Identified people: ${out.v('funnel.identifiedPeople')} (external only; internal, staff and test accounts are left out).`); continue; }
@@ -222,9 +230,28 @@ const kpi: Handler = async (args, env) => {
       if (dimension === 'campaign' && scoped) rows = rows.filter((x) => item.campaignIds!.includes(String(x.key)));
       const shown = rows.slice(0, 16);
       const dimWord = dimension === 'campaign' ? 'channel' : dimension.replace(/_/g, ' ');
-      const rowLabel = (x: M.MeasureRow) => (dimension === 'day' || dimension === 'week' ? (dimension === 'week' ? 'week of ' : '') + longDate(String(x.key)) : dimension === 'month' ? String(x.label) : String(x.label).replace(/_/g, ' '));
+      const rowLabel = (x: M.MeasureRow) => (dimension === 'day' || dimension === 'week' ? (dimension === 'week' ? 'week of ' : '') + longDate(String(x.key)) : dimension === 'month' && /^\d{4}-\d{2}/.test(String(x.key)) ? longDate(String(x.key).slice(0, 7) + '-01').replace(/^1 /, '') : String(x.label).replace(/_/g, ' '));
       out.say(`${who}${cid ? plain(measure) : label} by ${dimWord}${rw}: ${shown.map((x) => `${rowLabel(x)} ${out.v(`${p}.${String(x.key ?? 'none')}`)}`).join('; ')}${rows.length > shown.length ? '; (more rows in the evidence card)' : ''}.`);
       if (!(dimension === 'campaign' && scoped)) out.say(`Total: ${out.v(`${p}.total`)}.`);
+      if (['verified_attendees', 'walk_in_attendees'].includes(measure) && ['day', 'week', 'month'].includes(dimension)) out.say('Each person is counted once, on the first day they were admitted; someone who came on both days appears only under the first.');
+    }
+  }
+  if (args.ratio && items.length === 2) {
+    const ids2 = items.map((i) => {
+      const scoped = !!i.campaignIds?.length;
+      const m = resolveMeasure(i.measure, scoped).measure;
+      if (M.METRIC_CATALOG[m]?.isRatio || (i.campaignIds?.length ?? 0) > 1) return null;
+      return scoped ? (CAMPAIGN_MAP[m] ? `campaign.${i.campaignIds![0]}.${CAMPAIGN_MAP[m]}` : null) : FUNNEL_MAP[m] ? `funnel.${FUNNEL_MAP[m]}` : null;
+    });
+    if (ids2[0] && ids2[1] && out.num(ids2[0]) && out.num(ids2[1]) != null && !ranged) {
+      const [a, b] = ids2 as string[];
+      const money = out.f(a)?.unit === 'inr' || out.f(b)?.unit === 'inr';
+      const [top, bottom] = money ? (out.f(a)?.unit === 'inr' ? [a, b] : [b, a]) : [b, a];
+      if (out.num(bottom)) {
+        const r = await env.call('calculate', { expression: 'x / y', variables: { x: top, y: bottom }, label: `${out.f(top)?.label} / ${out.f(bottom)?.label}`, unit: money ? 'inr_per_unit' : 'share' });
+        out.say(`One divided by the other: ${out.v((r.data as { factId: string }).factId)} (${out.v(top)} / ${out.v(bottom)}).`);
+        if (!money) out.caveat('These two counts come from different grains (platform events against people), so the ratio is indicative.');
+      }
     }
   }
   if (items.some((i) => ['session_to_start', 'start_to_registration', 'ctr', 'sessions', 'registration_starts', 'clicks', 'impressions'].includes(i.measure))) out.caveat('Sessions, starts, clicks and impressions are anonymous platform counts, not people; rates built on them are indicative.');
@@ -245,6 +272,14 @@ const rank: Handler = async (args, env) => {
   const info = M.METRIC_CATALOG[measure];
   if (!info || !info.dimensions.includes('campaign')) { out.say(`${info?.label ?? key} cannot be compared across channels.`); return; }
   if (!out.measures.includes(measure)) out.measures.push(measure);
+  if (['show_rate', 'show_rate_confirmed', 'cost_per_attendee', 'attended_registrations', 'verified_attendees'].includes(measure)) {
+    await env.call('get_leak_ledger');
+    if (!eventStarted(env)) {
+      out.say(`Nobody can have attended yet on this date, so channels cannot be ranked on ${plain(measure)}. The measure that exists before the event is cost per expected attendee, which uses the planned show-up rate.`);
+      await rank({ ...args, measure: 'cost_per_expected_attendee', direction: null }, env);
+      return;
+    }
+  }
   const ranged = !!(env.from || env.to);
   let fid: (id: string, part?: 'num' | 'den') => string;
   if (ranged) {
@@ -411,6 +446,7 @@ const stop: Handler = async (args, env) => {
     out.focus.push(...stoppedIds);
   }
   for (const id of ids) { stopLines(env, id, { why: !!args.why, nReadings: (args.nReadings as number) ?? null, savings: !!args.savings }); if (!out.focus.includes(id)) out.focus.push(id); }
+  if (out.focus.length) out.taskHint = `Review ${env.name(out.focus[0])} spend against the stop rule`;
   out.assume('The scale and stop lines are assumptions calibrated on the 2025 season, not validated.');
   const who = ids[0] ?? stoppedIds[0];
   out.suggest(who ? `Why is ${env.name(who)} ${out.has(`stop.${who}.firedOn`) ? 'stopped' : 'not stopped'}?` : 'How does the stop rule work?', 'In total, how much money would the stop rule have held back?', who ? `Create a task to review ${env.name(who)} spend.` : 'What should we scale, change or stop?');
@@ -448,7 +484,13 @@ const targets: Handler = async (args, env) => {
   const cite = () => { if (cited) return ''; cited = true; return ` (${since})`; };
   const started = (out.num('targets.daysToEvent') ?? 1) <= 0;
   if (t.has('goal')) out.say(`Visitor goal: ${out.v('targets.goalVisitors')}${cite()}.`);
-  if (t.has('regGoal')) out.say(`Registration goal: ${out.v('targets.goalRegs')}${cite()}; registrations to date: ${out.v('targets.registrations')} (${out.v('targets.attainment.registrations')} of the goal).`);
+  if (t.has('regGoal')) {
+    out.say(`Registration goal: ${out.v('targets.goalRegs')}${cite()}; registrations to date: ${out.v('targets.registrations')} (${out.v('targets.attainment.registrations')} of the goal).`);
+    if (!started && (out.num('targets.goalRegs') ?? 0) > (out.num('targets.registrations') ?? 0)) {
+      const gapCalc = await env.call('calculate', { expression: 'g - r', variables: { g: 'targets.goalRegs', r: 'targets.registrations' }, label: 'Registrations still needed to reach the goal', unit: 'count' });
+      out.say(`Still needed: ${out.v((gapCalc.data as { factId: string }).factId)} registrations, with ${out.v('targets.daysToEvent')} days to the event.`);
+    }
+  }
   if (t.has('attain')) {
     if (started) out.say(`Verified attendees: ${out.v('targets.verifiedAttendees')}, which is ${out.v('targets.attainment.visitors')} of the visitor goal of ${out.v('targets.goalVisitors')}${cite()}.`);
     else out.say(`Nobody has attended yet (the event starts on ${out.v('targets.event.startDay')}), so attainment against the visitor goal of ${out.v('targets.goalVisitors')}${cite()} cannot be measured on this date. Registrations to date: ${out.v('targets.registrations')}, which is ${out.v('targets.attainment.registrations')} of the registration goal.`);
@@ -462,6 +504,8 @@ const targets: Handler = async (args, env) => {
     out.say(`Projected attendees: ${out.v('targets.projectedAttendees')} = ${out.v('targets.registrations')} registrations to date x ${out.v('targets.planShowRate')} planned show-up rate; that is ${out.v('targets.projectedAttainment')} of the visitor goal${t.has('goal') || t.has('attain') ? '' : ` of ${out.v('targets.goalVisitors')}`}.`);
     out.assume('The projection uses the planned show-up rate (visitor goal / registration goal). It is a target-based projection, not a forecast of behaviour.');
   }
+  if (t.has('planRate')) out.say(`Planned show-up rate: ${out.v('targets.planShowRate')} = visitor goal ${out.v('targets.goalVisitors')} / registration goal ${out.v('targets.goalRegs')}${cite()}. It is a target, not observed behaviour.`);
+  if (t.has('event')) out.say(`The event runs from ${out.v('targets.event.startDay')} to ${out.v('targets.event.endDay')}. ${started ? 'On the date being viewed it has already started or finished.' : `That is ${out.v('targets.daysToEvent')} days after the date being viewed.`}`);
   if (t.has('versions')) {
     const n = [1, 2, 3].filter((i) => out.f(`targets.v${i}.name`));
     out.say(`Targets versions in force so far: ${n.map((i) => `"${out.v(`targets.v${i}.name`)}" from ${out.v(`targets.v${i}.effectiveDay`)} (visitor goal ${out.v(`targets.v${i}.goalVisitors`)}, registration goal ${out.v(`targets.v${i}.goalRegs`)}, budget ${out.v(`targets.v${i}.budget`)})`).join('; ')}.`);
@@ -511,7 +555,7 @@ const leak: Handler = async (args, env) => {
       else if (from.length) out.say(`By channel: ${from.map((id) => `${env.name(id)} ${out.v(`leak.${id}.confirmedAtGate`)}`).join('; ')}.`);
       out.focus.push(...from);
     }
-    out.caveat('These are confirmed registrants only; other people denied at the gate (not registered or not confirmed) are not in this count.');
+    if (!ids.length) { await env.call('get_exclusions'); out.say(`Across everyone at the gate, not only confirmed registrants, ${out.v('excl.checkins_denied')} check-ins were denied and ${out.v('excl.checkins_pending_unverified')} were left pending or unverified.`); }
     out.taskHint = 'Write the gate-desk plan for next edition';
   } else if (args.stuck) {
     const s = await env.call('calculate', { expression: 'w + i', variables: { w: 'leak.total.waitlisted', i: 'leak.total.interested' }, label: 'Registrations still waitlisted or only interested', unit: 'count' });
@@ -590,21 +634,35 @@ const why: Handler = async (args, env) => {
   for (const id of ids) {
     const n = env.name(id);
     const c = `campaign.${id}`;
-    out.say(`${n}: evidence for a problem`);
-    const stopped = out.has(`stop.${id}.firedOn`);
-    if (stopped) out.say(`- Stopped by the stop rule on ${out.v(`stop.${id}.firedOn`)}; latest weekly reading ${out.v(`stop.${id}.lastReading`)} against a stop line of ${out.v('stop.line.stop')}.`);
-    else if (out.has(`stop.${id}.lastReading`)) out.say(`- Stop rule: not stopped; latest weekly reading ${out.v(`stop.${id}.lastReading`)} on ${out.v(`stop.${id}.lastReadingDate`)} (scale line ${out.v('stop.line.scale')}, stop line ${out.v('stop.line.stop')}).`);
-    out.say(`- Cost per expected attendee to date: ${out.v(`${c}.costPerExpectedAttendee`)} (uses the planned show-up rate, the same for every channel).`);
+    const good: string[] = [];
+    const bad: string[] = [];
+    const stopLine = out.num('stop.line.stop') ?? Infinity;
+    const scaleLine = out.num('stop.line.scale') ?? 0;
+    const lastR = out.num(`stop.${id}.lastReading`);
+    if (out.has(`stop.${id}.firedOn`)) bad.push(`Stopped by the stop rule on ${out.v(`stop.${id}.firedOn`)}; latest weekly reading ${out.v(`stop.${id}.lastReading`)} against a stop line of ${out.v('stop.line.stop')}.`);
+    else if (lastR != null) (lastR > stopLine ? bad : lastR <= scaleLine ? good : bad).push(`Stop rule: not stopped; latest weekly reading ${out.v(`stop.${id}.lastReading`)} on ${out.v(`stop.${id}.lastReadingDate`)} (scale line ${out.v('stop.line.scale')}, stop line ${out.v('stop.line.stop')})${lastR > stopLine ? ', over the stop line' : lastR <= scaleLine ? ', in the scale band' : ', in the change band: change one thing and read again'}.`);
+    const cmp = (mine: string, allId: string, lowerBetter: boolean, text: (m: string, a: string) => string) => {
+      const x = out.num(mine); const y = out.num(allId);
+      if (x == null || y == null) return;
+      ((lowerBetter ? x <= y : x >= y) ? good : bad).push(text(out.v(mine), out.v(allId)));
+    };
     if (started) {
-      out.say(`- Show-up: ${out.v(`${c}.showRate`)} of its ${out.v(`${c}.regs`)} registrations attended, against ${out.v('funnel.showRate')} across all channels.`);
-      out.say(`- Cost per attendee: ${out.v(`${c}.costPerAttendee`)}, against ${out.v('funnel.costPerAttributedAttendee')} across all channels.`);
-      out.say(`- Of its ${out.v(`leak.${id}.notAttended`)} registrants who did not attend, ${out.v(`leak.${id}.confirmedNoShow`)} had confirmed, ${out.v(`leak.${id}.cancelled`)} cancelled.`);
+      cmp(`${c}.showRate`, 'funnel.showRate', false, (m, a) => `Show-up: ${m} of its ${out.v(`${c}.regs`)} registrations attended, against ${a} across all channels.`);
+      cmp(`${c}.costPerAttendee`, 'funnel.costPerAttributedAttendee', true, (m, a) => `Cost per attendee: ${m}, against ${a} across all channels.`);
     }
-    out.say(`${n}: evidence against, and limits`);
-    out.say(`- Cost per registration: ${out.v(`${c}.costPerRegistration`)}, against ${out.v('funnel.costPerRegistration')} across all channels. On this measure alone the channel ${((out.num(`${c}.costPerRegistration`) ?? 0) > 1.25 * (out.num('funnel.costPerRegistration') ?? Infinity)) ? 'does stand out' : 'does not stand out much'}.`);
-    if (!started) out.say('- Attendance does not exist yet on this date, so real show-up for this channel is unknown; the reading relies on the planned show-up rate.');
+    cmp(`${c}.costPerRegistration`, 'funnel.costPerRegistration', true, (m, a) => `Cost per registration: ${m}, against ${a} across all channels.`);
+    out.say(`${n}, evidence that it is performing well:`);
+    for (const g of good) out.say(`- ${g}`);
+    if (!good.length) out.say('- None of the measures checked.');
+    out.say(`${n}, evidence that it is performing badly:`);
+    for (const g of bad) out.say(`- ${g}`);
+    if (!bad.length) out.say('- None of the measures checked.');
+    out.say('Limits:');
+    if (started) out.say(`- Of its ${out.v(`leak.${id}.notAttended`)} registrants who did not attend, ${out.v(`leak.${id}.confirmedNoShow`)} had confirmed and ${out.v(`leak.${id}.cancelled`)} cancelled; the data does not record why.`);
+    else out.say('- Attendance does not exist yet on this date, so real show-up for this channel is unknown; the stop rule relies on the planned show-up rate, the same for every channel.');
     out.say('- This is association from one season with no hold-out group. Who registers differs by channel, so the data cannot prove the channel itself caused the result.');
     out.focus.push(id);
+    out.taskHint = `Review ${n} spend and decide whether to scale, change or stop it`;
   }
   out.assume('Cost per expected attendee uses the planned show-up rate (a target), not observed behaviour.');
   out.suggest('What should we scale, change or stop?', ids[0] ? `Create a task to review ${env.name(ids[0])} spend.` : 'Which channel is worst at turning registrations into attendees?', 'In total, how much money would the stop rule have held back?');
@@ -629,7 +687,8 @@ const whatif: Handler = async (args, env) => {
     try { r = await env.call('simulate_reallocation', { to, amount_inr: amount, ...(from ? { from } : {}) }); } catch (e) { if (e instanceof ValidationError) { out.say(e.message); return; } throw e; }
     const p = (r.data as { factPrefix: string }).factPrefix;
     const d = r.data as M.ReallocationResult;
-    out.say(from ? `Estimate (assumption, not a forecast): moving ${out.v(`${p}.amount`)} from ${env.name(from)} to ${env.name(to)} changes expected attendees by about ${out.v(`${p}.net`)} net: ${out.v(`${p}.to.change`)} gained at ${env.name(to)}'s ${out.v(`${p}.to.costPerExpected`)} per expected attendee, ${out.v(`${p}.from.change`)} at ${env.name(from)}'s ${out.v(`${p}.from.costPerExpected`)}.` : `Estimate (assumption, not a forecast): ${out.v(`${p}.amount`)} of new money in ${env.name(to)} would add about ${out.v(`${p}.to.change`)} expected attendees, if it kept its cost of ${out.v(`${p}.to.costPerExpected`)} per expected attendee.`);
+    out.say(from ? `Estimate (assumption, not a forecast): moving ${out.v(`${p}.amount`)} from ${env.name(from)} to ${env.name(to)} gives a net change of about ${out.v(`${p}.net`)} expected attendees. ${env.name(to)} changes by about ${out.v(`${p}.to.change`)} (at ${out.v(`${p}.to.costPerExpected`)} per expected attendee); ${env.name(from)} by about ${out.v(`${p}.from.change`)} (at ${out.v(`${p}.from.costPerExpected`)}).` : `Estimate (assumption, not a forecast): ${out.v(`${p}.amount`)} of new money in ${env.name(to)} would add about ${out.v(`${p}.to.change`)} expected attendees, if it kept its cost of ${out.v(`${p}.to.costPerExpected`)} per expected attendee.`);
+    if (out.has(`stop.${to}.firedOn`)) out.say(`Evidence against: ${env.name(to)} is stopped by the stop rule (since ${out.v(`stop.${to}.firedOn`)}).`);
     for (const w of d.warnings) out.say(`Warning: ${w.replace(/\(Rs [\d,.]+\)/, '').trim()}`);
     for (const s of d.assumptions) out.assume(s);
     out.focus.push(to, ...(from ? [from] : []));
@@ -640,7 +699,8 @@ const whatif: Handler = async (args, env) => {
 
   if (!open.length) { out.say('No channel has a usable cost per expected attendee on this date, so I cannot rank where money should go.'); return; }
   const top = open.slice(0, 3);
-  out.say(`Recommendation: ${amount ? 'put the money into' : 'scale'} ${list(top.slice(0, 2).map(env.name))}${stopped.length || over.length ? `, and put none of it into ${list([...stopped, ...over].map(env.name))}` : ''}. This is a recommendation; the evidence is below.`);
+  const avoid = [...stopped, ...over];
+  out.say(`Recommendation: ${amount ? 'put the money into' : 'scale'} ${list(top.slice(0, 2).map(env.name))}${avoid.length ? (amount ? `, and put none of it into ${list(avoid.map(env.name))}` : `; keep ${list(avoid.map(env.name))} stopped`) : ''}. This is a recommendation; the evidence is below.`);
   out.say(`Evidence, cost per expected attendee to date (lowest first, channels not stopped): ${open.map((id) => `${env.name(id)} ${out.v(`campaign.${id}.costPerExpectedAttendee`)}`).join('; ')}.`);
   for (const id of stopped) out.say(`Evidence against ${env.name(id)}: stopped by the stop rule on ${out.v(`stop.${id}.firedOn`)}; latest weekly reading ${out.v(`stop.${id}.lastReading`)} against a stop line of ${out.v('stop.line.stop')}.`);
   for (const id of over) out.say(`Evidence against ${env.name(id)}: latest weekly reading ${out.v(`stop.${id}.lastReading`)} is over the stop line of ${out.v('stop.line.stop')} (one more Sunday over it and it stops).`);
@@ -725,6 +785,48 @@ const define: Handler = async (args, env) => {
   out.suggest('What did each attendee cost us?', 'Show me the show-up rate for every channel.', 'What data do you have?');
 };
 
+const summary: Handler = async (args, env) => {
+  const { out } = env;
+  const ids = (args.campaignIds as string[]) ?? [];
+  await env.call('get_leak_ledger');
+  const started = eventStarted(env);
+  if (!ids.length) {
+    await env.call('get_funnel');
+    await env.call('get_targets_and_pace');
+    out.say(`Registrations: ${out.v('funnel.registrations')} (${out.v('targets.attainment.registrations')} of the goal of ${out.v('targets.goalRegs')}); confirmed ${out.v('funnel.confirmed')}.`);
+    if (started) out.say(`Verified attendees: ${out.v('funnel.verifiedAttendees')} (${out.v('targets.attainment.visitors')} of the visitor goal of ${out.v('targets.goalVisitors')}); show-up rate ${out.v('funnel.showRate')}.`);
+    else out.say(`Nobody can have attended yet. Projected attendees: ${out.v('targets.projectedAttendees')} (registrations x planned show-up rate; a projection, not observed).`);
+    out.say(`Net spend: ${out.v('funnel.spend')} of a budget of ${out.v('targets.budget')} (${out.v('targets.usedShare')} used); cost per registration ${out.v('funnel.costPerRegistration')}${started ? `; cost per verified attendee ${out.v('funnel.costPerVerifiedAttendee')}` : ''}.`);
+    await env.call('get_stop_rule');
+    const stopped = env.campaigns.map((c) => c.campaignId).filter((id) => out.has(`stop.${id}.firedOn`));
+    out.say(stopped.length ? `Stopped by the stop rule: ${stopped.map((id) => `${env.name(id)} (since ${out.v(`stop.${id}.firedOn`)})`).join('; ')}.` : 'No channel is stopped by the stop rule.');
+    out.suggest('What should we scale, change or stop?', 'Where did we lose the registrants who never attended?', 'Show me the show-up rate for every channel.');
+    return;
+  }
+  await env.call('get_campaign_metrics');
+  await env.call('get_stop_rule');
+  for (const id of ids) {
+    const c = `campaign.${id}`;
+    out.say(`${env.name(id)}: ${out.v(`${c}.regs`)} registrations for ${out.v(`${c}.spend`)} net spend (${out.v(`${c}.costPerRegistration`)} per registration).`);
+    if (started) out.say(`${out.v(`${c}.attended`)} of them attended (show-up ${out.v(`${c}.showRate`)}), so ${out.v(`${c}.costPerAttendee`)} per attendee.`);
+    else out.say(`Nobody can have attended yet; cost per expected attendee is ${out.v(`${c}.costPerExpectedAttendee`)} (uses the planned show-up rate).`);
+    out.say(out.has(`stop.${id}.firedOn`) ? `Stop rule: stopped on ${out.v(`stop.${id}.firedOn`)}.` : out.has(`stop.${id}.lastReading`) ? `Stop rule: not stopped; latest weekly reading ${out.v(`stop.${id}.lastReading`)} against a stop line of ${out.v('stop.line.stop')}.` : 'Stop rule: no reading that counts yet.');
+    out.focus.push(id);
+  }
+  out.measures.push('cost_per_attendee');
+  out.taskHint = `Review ${env.name(ids[0])} spend and decide whether to scale, change or stop it`;
+  out.suggest(`Why is ${env.name(ids[0])} where it is?`, `Where did ${env.name(ids[0])} lose its registrants?`, 'What should we scale, change or stop?');
+};
+
+const owner: Handler = async (args, env) => {
+  const { out } = env;
+  await env.call('get_campaign_metrics');
+  const ids = ((args.campaignIds as string[]) ?? []).length ? (args.campaignIds as string[]) : env.campaigns.map((c) => c.campaignId);
+  for (const id of ids) out.say(`${env.name(id)}: owner ${out.has(`campaign.${id}.owner`) ? out.v(`campaign.${id}.owner`) : 'not set'}; status set by the team: ${out.v(`campaign.${id}.status`)}; decision tag: ${out.v(`campaign.${id}.decisionTag`)}.`);
+  out.focus.push(...((args.campaignIds as string[]) ?? []));
+  out.suggest('List the open tasks.', 'Which channels are stopped today?', 'What should we scale, change or stop?');
+};
+
 const gap: Handler = async (args, env) => {
   const { out } = env;
   const g = KNOWN_GAPS.find((x) => x.key === args.key);
@@ -784,7 +886,7 @@ function describeEvidence(env: Env, ids: string[]): string {
 const task: Handler = async (args, env) => {
   const { out } = env;
   const title = String(args.title ?? '').trim();
-  if (!title) { out.say('What should the task say? For example: "Create a task for Meera Iyer to write the gate-desk plan, due 30 April 2025."'); return; }
+  if (!title) { out.outcome = 'not_understood'; out.say('What should the task say? Give me a title and, if you like, an owner and a due date.'); await env.call('describe_data'); return; }
   const campaignId = (args.campaignId as string | null) ?? null;
   const c = campaignId ? env.campaigns.find((x) => x.campaignId === campaignId) : null;
   const defaults: string[] = [];
@@ -854,4 +956,4 @@ const change: Handler = async (args, env) => {
   out.say('Shall I save it? Use Confirm or Decline below, or reply yes or no. The Original stays unchanged.');
 };
 
-export const HANDLERS: Record<string, Handler> = { kpi, rank, stop, release, targets, funnel, leak, quality, tasks, why, whatif, plan, counterfactual, define, gap, outOfRange, help, task, change };
+export const HANDLERS: Record<string, Handler> = { owner, summary, kpi, rank, stop, release, targets, funnel, leak, quality, tasks, why, whatif, plan, counterfactual, define, gap, outOfRange, help, task, change };

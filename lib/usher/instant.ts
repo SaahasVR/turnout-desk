@@ -6,7 +6,7 @@ import type { ChangePayload, PlannedIntent, ToolResult, UsherContext } from './t
 import { addDays, longDate } from './format.ts';
 import { findGap } from './gaps.ts';
 import { ToolContext, runTool } from './tools.ts';
-import { ELLIPTICAL, OVERALL_WORDS, POOL_WORDS, REST_WORDS, findAmount, findDimension, findMeasures, idsIn, parseDates, splitClauses, stripCampaignTokens, tagCampaigns, userNumbers, wordOrNumber } from './parse.ts';
+import { ELLIPTICAL, OVERALL_WORDS, STRONG_OVERALL, POOL_WORDS, REST_WORDS, findAmount, findDimension, findMeasures, idsIn, parseDates, splitClauses, stripCampaignTokens, tagCampaigns, userNumbers, wordOrNumber } from './parse.ts';
 import type { CampaignLite, Dim } from './parse.ts';
 import { HANDLERS, Out } from './router.ts';
 import type { Draft, Env } from './router.ts';
@@ -15,20 +15,23 @@ const YES = /^\s*(yes|yep|yeah|yup|ok(ay)?|sure|confirm(ed)?|go ahead|do it|crea
 const NO = /^\s*(no|nope|nah|cancel|don'?t|do not|decline|never ?mind|discard|drop it|stop)\b/i;
 
 const CLAUSE_INTENTS: { key: string; re: RegExp }[] = [
-  { key: 'quality', re: /duplicat|de-?dup|\binternal\b|\bstaff\b|test (accounts?|people|users?)|\bexclu|\bclean(ing|ed)?\b|raw (rows|counts?)|data quality|\bnaive\b|how (do|did) you count|check-?in rows/i },
-  { key: 'release', re: /release test|\btranches?\b|second half|extra money|second (rs|₹)|checkpoints?\b|week[- ]?(4|6|four|six)\b|\b(four|six|4|6)[- ]week|clear(ed)? the bar/i },
+  { key: 'quality', re: /duplicat|de-?dup|\binternal\b|\bstaff\b|test (accounts?|people|users?)|\bexclu|\bclean(ing|ed)?\b|raw (rows|counts?)|data quality|\bnaive\b|how (do|did) you count|check-?in rows|why (is|are|isn't|aren't|does|do) .{0,60}\b(count|number|total|figure)s?\b.{0,30}\b(not|different|lower|higher|less|more)\b|\b(instead of|rather than|and not) \d/i },
+  { key: 'release', re: /release test|\btranches?\b|second half|extra money|second (rs|₹)|checkpoints?\b|week[- ]?(4|6|four|six)\b|\b(four|six|4|6)[- ]week (mark|point|checkpoint|test|gate|check)|clear(ed)? the bar/i },
   { key: 'stop', re: /stop rule|\bstopped\b|stop line|scale line|\bunspent\b|held back|hold(s)? back|\bfrozen\b|\bfreeze\b|\breadings?\b|\bfire[ds]?\b|over the line|\breopen(ed)?\b/i },
   { key: 'plan', re: /\bladder\b|base (case|plan|target)|\bstretch\b|plan budget|next (season|edition|year)('s)? (target|plan|goal|budget)|how many (attendees |people )?(could|can|should) we (get|aim|target|reach)/i },
   { key: 'leak', re: /\blos[et]\b|\blosing\b|\bleak|never attended|did(n't| not) (attend|show|turn|come)|no-?shows?|drop(ped|ping)?[- ]off|turned away|at the gate|\bdenied\b|refused entry|not admitted|\bstuck\b|\blimbo\b|not show(ing)? up|failed to (attend|show|turn)/i },
-  { key: 'targets', re: /\bgoals?\b|\btargets?\b|on track|\bpace\b|attainment|\bbudget\b|project(ed|ing|ions?)\b|\bforecast|left in\b|\bremaining\b|\bkitty\b|how far (did|have|are) we|\brunway\b|\bheadroom\b|(behind|ahead of) plan|how much is left|what'?s left/i },
+  { key: 'targets', re: /\bgoals?\b|\btargets?\b|on track|\bpace\b|attainment|\bbudget\b|project(ed|ing|ions?)\b|\bforecast|left in\b|\bremaining\b|\bkitty\b|how far (did|have|are) we|\brunway\b|\bheadroom\b|(behind|ahead of) plan|how much is left|what'?s left|plan(ned)? show|when is the (event|festival|fest)|event dates?|days? (until|to go|left|before the (event|festival|fest))|how long (until|to)|what (has |have )?changed|what'?s (new|different)/i },
   { key: 'funnel', re: /\bfunnel\b|conversion rates?|walk me through|step by step|stage by stage|each (stage|step)|bottleneck|biggest drop/i },
+  { key: 'owner', re: /who (owns|runs|manages|leads|is (the )?owner|is responsible)|\bowner of\b|whose (channel|campaign)/i },
+  { key: 'hindsight', re: /right call|did (it|that) (work|pay off)|in hindsight|how did (it|that) turn out|was (it|that) (right|correct|a good (call|idea|decision))/i },
   { key: 'tasks', re: /\btasks?\b|to-?dos?\b|action items?|\boverdue\b|who owns/i },
-  { key: 'why', re: /^why\b|\bwhy (is|are|did|does|do|has|have|was|were|not|isn't|aren't)\b|what('s| is| was) (wrong|driving|behind|going on)|diagnos|underperform|struggl|what happened|saturat|root cause|what caused/i },
+  { key: 'why', re: /worth (scaling|it|keeping|the money)|should we (scale|stop|keep|cut|pause|drop|continue|invest|double down)|^why\b|\bwhy (is|are|did|does|do|has|have|was|were|not|isn't|aren't)\b|what('s| is| was) (wrong|driving|behind|going on)|diagnos|underperform|struggl|what happened|saturat|root cause|what caused/i },
   { key: 'rank', re: /\bbest\b|\bworst\b|\btop\b|\bbottom\b|\brank|\bhighest\b|\blowest\b|\bmost\b|\bleast\b|cheapest|priciest|expensive|\bcompare[ds]?\b|\bversus\b|\bvs\b\.?|\bagainst\b|\bbetter\b|\bworse\b|which (channel|campaign)|weakest|strongest/i },
+  { key: 'summary', re: /\bperform(ed|ing|ance)?\b|how (is|are|did|was|were) .{0,40}\b(doing|do|go|going|fare|faring)\b|\bsummary\b|\bsummari[sz]e\b|\boverview\b|\bsnapshot\b|tell me about|how are we doing|where do we stand|give me the headline/i },
   { key: 'define', re: /what (does|do) .{0,40}\bmean\b|\bdefine\b|\bdefinition|how (is|are|do you|did you) .{0,60}(calculated|computed|defined|worked out|measured)|\bformula\b|what data\b|which fields|what (do|can) you (know|have|answer)/i },
 ];
 
-const WHATIF = /where (should|would|do|can|to) .{0,40}\b(go|put|spend|invest|allocat)|\brealloc|\b(move|shift|pull|take|redirect|put|add)\b[^?]{0,30}(rs\.?|₹|inr|\d[\d,.]*\s*(k\b|lakh)?)[^?]{0,60}\b(from|out of|to|into|in|on)\b[^?]{0,20}@@C|what (should|would) (we|you) (scale|prioriti[sz]e|cut|stop|do next|do with)|which (channel|campaign)s? (should|deserves?|to (scale|back|fund|cut|stop))|\brecommend|what (to|should we) (scale|prioriti[sz]e|stop|change)|scale,? change,? or stop|was that the right call/i;
+const WHATIF = /where (should|would|do|can|to) .{0,40}\b(go|put|spend|invest|allocat)|\brealloc|\b(move|shift|pull|take|redirect|put|add)\b[^?]{0,30}(rs\.?|₹|inr|\d[\d,.]*\s*(k\b|lakh)?)[^?]{0,60}\b(from|out of|to|into|in|on)\b[^?]{0,20}@@C|what (should|would) (we|you) (scale|prioriti[sz]e|cut|stop|do next|do with)|which (channel|campaign)s? (should|deserves?|to (scale|back|fund|cut|stop))|\brecommend|what (to|should we) (scale|prioriti[sz]e|stop|change)|scale,? change,? or stop/i;
 const COUNTERFACTUAL = /\bif\b.{0,80}@@(C\d+)@@.{0,80}\b(?:at|had|with|matched|match)\b.{0,30}@@(C\d+)@@(?:'s)?.{0,20}\b(rate|show)/i;
 const TASK = /\b(create|add|set up|make|open|log|raise|draft|put|file|write)\b[^.?!]{0,40}\b(task|to-?do|action item)\b|\b(make|turn) (that|this|it|those) (into )?an? (task|to-?do|action item)\b|^\s*task\b/i;
 const IMPERATIVE = /^\s*(?:please\s+|can you\s+|could you\s+|let'?s\s+|usher,?\s+)?(pause|stop|reopen|resume|restart|activate|mark|tag|flag|set|change|raise|lower|update|assign|increase|decrease|cut|give)\b/i;
@@ -36,6 +39,8 @@ const IMPERATIVE = /^\s*(?:please\s+|can you\s+|could you\s+|let'?s\s+|usher,?\s
 interface Group { intent: string; clauses: string[] }
 
 function clauseIntent(clause: string): string | null {
+  const dim = findDimension(clause);
+  if (dim && ['week', 'month', 'day'].includes(dim) && findMeasures(stripCampaignTokens(clause)).length && !/stop rule|stopped|release test|\breadings?\b|\bgoal|\bbudget\b/i.test(clause)) return 'kpi';
   for (const i of CLAUSE_INTENTS) if (i.re.test(clause)) return i.key;
   return findMeasures(stripCampaignTokens(clause)).length ? 'kpi' : null;
 }
@@ -50,7 +55,9 @@ function targetTopics(clauses: string[]): string[] {
     if (/\bleft\b|\bremaining\b|\bkitty\b|headroom|runway/i.test(c)) { t.add('budget'); t.add('used'); }
     if (/project|forecast/i.test(c)) t.add('projection');
     if (/on track|\bpace\b|behind plan|ahead of plan/i.test(c)) { t.add('regGoal'); t.add('projection'); }
-    if (/versions?\b|\bchanged?\b|\braised\b|\brevised\b|history/i.test(c)) t.add('versions');
+    if (/versions?\b|\bchanged?\b|\braised\b|\brevised\b|history|what'?s (new|different)/i.test(c)) t.add('versions');
+    if (/plan(ned)? show/i.test(c)) t.add('planRate');
+    if (/when is the|event dates?|days? (until|to go|left|before)|how long (until|to)/i.test(c)) t.add('event');
   }
   return [...t];
 }
@@ -84,7 +91,7 @@ function parseTask(dateText: string, tagged: string, campaigns: CampaignLite[], 
 function parseChange(t: string, original: string, scope: Scope, campaigns: CampaignLite[]): { intent: string; args: Record<string, unknown> } | null {
   const ids = idsIn(t);
   let m: RegExpExecArray | null;
-  const amount = findAmount(t);
+  const amount = findAmount(t) ?? userNumbers(t)[0] ?? null;
   if ((m = /\b(?:mark|set|move)\s+task\s+(?:number\s+|#)?(\d+)\s+(?:as\s+|to\s+)?(done|doing|todo|dropped)\b/i.exec(t))) return { intent: 'change', args: { payload: { kind: 'update_task', id: Number(m[1]), changes: { status: m[2].toLowerCase() } } satisfies ChangePayload } };
   if (/plan budget|next (season|edition|year)'?s? budget/i.test(t) && amount) return { intent: 'plan', args: { budget: amount, propose: true } };
   if ((m = /\b(stop line|scale line|minimum registrations)\b/i.exec(t)) && amount != null) {
@@ -120,7 +127,9 @@ function buildKpi(clauses: string[], inherited: string[]): Record<string, unknow
   for (const c of clauses) {
     const ms = findMeasures(stripCampaignTokens(c));
     const es = idsIn(c);
-    const ov = OVERALL_WORDS.test(c);
+    const strongAnywhere = clauses.some((x) => STRONG_OVERALL.test(x));
+    const namedEarlier = clauses.slice(0, clauses.indexOf(c)).some((x) => idsIn(x).length > 0);
+    const ov = STRONG_OVERALL.test(c) || (OVERALL_WORDS.test(c) && (strongAnywhere || !groupIds.length || (namedEarlier && !es.length)));
     const dim = findDimension(c);
     if (/@@C\d+@@\+@@C\d+@@/.test(c) && (POOL_WORDS.test(text))) pooled = es;
     const measures = ms.length ? ms : last;
@@ -131,13 +140,14 @@ function buildKpi(clauses: string[], inherited: string[]): Record<string, unknow
     for (const m of measures) {
       if (!ms.length && !dim && items.some((i) => i.measure === m && JSON.stringify(i.campaignIds) === JSON.stringify(scope))) continue;
       // "how many registrations ... and how do they split by status": the split replaces a bare repeat
-      items.push({ measure: m, campaignIds: scope, dimension: dim });
+      items.push({ measure: m, campaignIds: scope, dimension: dim, ...(ov && !es.length ? { overall: true } : {}) } as (typeof items)[number]);
     }
     if (ms.length) last = ms;
   }
   // a clause that only named channels after a measure with no channel: scope the earlier bare items too
-  if (groupIds.length && !clauses.some((c) => OVERALL_WORDS.test(c))) for (const i of items) if (!i.campaignIds && i.dimension !== 'campaign') i.campaignIds = groupIds;
-  return { items, pooled };
+  if (groupIds.length && !clauses.some((c) => STRONG_OVERALL.test(c))) for (const i of items) if (!i.campaignIds && i.dimension !== 'campaign' && !(i as { overall?: boolean }).overall) i.campaignIds = groupIds;
+  const ratio = /\bconversion\b|\bconvert|\bratio\b|\bper\b/i.test(text) && items.length === 2 && !items.some((i) => i.dimension);
+  return { items, pooled, ratio };
 }
 
 export interface InstantOptions { skipConfirm?: boolean }
@@ -154,6 +164,15 @@ export async function answerInstant(question: string, viewScope: Scope, context:
   if (context.pendingProposal && q.length < 60) {
     if (YES.test(q)) { draft.decision = 'confirm'; return draft; }
     if (NO.test(q)) { draft.decision = 'decline'; return draft; }
+  }
+
+  if (!context.pendingProposal && q.length < 40 && (YES.test(q) || NO.test(q)) && !/\?/.test(q) && q.split(/\s+/).length <= 5) {
+    out.outcome = 'not_understood';
+    out.say('There is nothing waiting for a yes or a no. Ask me to create a task or to change something first.');
+    out.suggest('Create a task to review Creator Partners spend.', 'Which channels are stopped today?', 'What should we scale, change or stop?');
+    draft.answer = out.lines.join('\n');
+    draft.plans = [];
+    return draft;
   }
 
   const dates = parseDates(q, viewScope.asOf);
@@ -197,6 +216,7 @@ export async function answerInstant(question: string, viewScope: Scope, context:
   draft.from = from;
   draft.to = to;
 
+  const twoMonths = !!from && !!to && from.slice(0, 7) !== to.slice(0, 7) && /\b(vs\.?|versus|against|compared? (to|with)|than)\b/i.test(t);
   const cache = new Map<string, ToolResult>();
   const env: Env = {
     scope, viewScope, ctx, out, campaigns, question: q, context, from, to, name,
@@ -256,6 +276,7 @@ export async function answerInstant(question: string, viewScope: Scope, context:
         case 'kpi': plans.push({ intent: 'kpi', args: buildKpi(g.clauses, multi ? [] : inherit([])) }); break;
         case 'rank': {
           const ms = findMeasures(stripCampaignTokens(text));
+          if (!own.length && ms.length && twoMonths && !/channel|campaign/i.test(text)) { plans.push({ intent: 'kpi', args: { items: ms.map((mm) => ({ measure: mm, campaignIds: null, dimension: 'month' })), pooled: null } }); break; }
           let rIds = own;
           const compareCue = /\bcompare[ds]?\b|\bversus\b|\bvs\b|\bagainst\b|\bthan\b/i.test(text);
           if (compareCue && rIds.length === 1 && last?.campaignIds?.length && /\b(that|it|this|those)\b/i.test(text)) rIds = [...last.campaignIds.filter((x) => x !== rIds[0]).slice(0, 1), ...rIds];
@@ -280,23 +301,35 @@ export async function answerInstant(question: string, viewScope: Scope, context:
         }
         case 'release': {
           const weeks: number[] = [];
-          if (/week[- ]?(4|four)\b|\b(4|four)[- ]week|first (half|checkpoint)/i.test(text)) weeks.push(4);
-          if (/week[- ]?(6|six)\b|\b(6|six)[- ]week|second (half|checkpoint)/i.test(text)) weeks.push(6);
+          if (/week[- ]?(4|four)\b|\b(4|four)[- ]week\b|first (half|checkpoint)/i.test(text)) weeks.push(4);
+          if (/week[- ]?(6|six)\b|\b(6|six)[- ]week\b|second (half|checkpoint)/i.test(text)) weeks.push(6);
           plans.push({ intent: 'release', args: { weeks, yesNo: /^\s*(did|does|do|has|have|is|are|was|were|will|would)\b|\bpass(ed|es)?\b|\bclear(ed)?\b/i.test(text) } });
           break;
         }
-        case 'plan': plans.push({ intent: 'plan', args: { budget: findAmount(text), propose: false } }); break;
+        case 'plan': plans.push({ intent: 'plan', args: { budget: findAmount(t), propose: false } }); break;
         case 'leak': plans.push({ intent: 'leak', args: { campaignIds: gIds, byChannel: findDimension(text) === 'campaign', gate: /\bgate\b|turned away|\bdenied\b|refused|not admitted|unverified/i.test(text), stuck: /wait-?list|only interested|\bstuck\b|\blimbo\b/i.test(text) && !/\blos[et]\b|never attended|no-?show/i.test(text) } }); break;
-        case 'targets': plans.push({ intent: 'targets', args: { topics: targetTopics(g.clauses) } }); break;
+        case 'targets': {
+          const topics = targetTopics(g.clauses);
+          plans.push({ intent: 'targets', args: { topics } });
+          if (/what (has |have )?changed|what'?s (new|different)/i.test(text) && (from || to)) plans.push({ intent: 'kpi', args: { items: [{ measure: 'spend', campaignIds: null, dimension: null }, { measure: 'registrations', campaignIds: null, dimension: null }], pooled: null } });
+          break;
+        }
         case 'funnel': plans.push({ intent: 'funnel', args: { bottleneck: /bottleneck|biggest drop|where .*\b(drop|lose)/i.test(text) } }); break;
         case 'quality': plans.push({ intent: 'quality', args: {} }); break;
+        case 'summary': plans.push({ intent: 'summary', args: { campaignIds: gIds } }); break;
+        case 'owner': plans.push({ intent: 'owner', args: { campaignIds: gIds } }); break;
+        case 'hindsight':
+          plans.push({ intent: 'rank', args: { measure: 'cost_per_attendee', campaignIds: [], pooled: null, direction: null } });
+          plans.push({ intent: 'kpi', args: { items: [{ measure: 'show_rate', campaignIds: null, dimension: 'campaign' }], pooled: null } });
+          break;
         case 'tasks': plans.push({ intent: 'tasks', args: { status: /\bdone\b|completed|finished/i.test(text) ? 'done' : /\bdoing\b|in progress/i.test(text) ? 'doing' : /\bdropped\b/i.test(text) ? 'dropped' : null, open: /\bopen\b|pending|outstanding|to-?do|still to do/i.test(text), overdue: /overdue|late\b/i.test(text), owner: parseOwner(dates.text, campaigns), campaignId: own[0] ?? null } }); break;
         case 'why': plans.push({ intent: 'why', args: { campaignIds: own.length ? own : inherit(ids) } }); break;
         case 'define': plans.push({ intent: 'define', args: { measures: findMeasures(stripCampaignTokens(text)) } }); break;
       }
     }
     // ---- follow-ups that carry no intent of their own ----
-    if (!plans.length && last?.plans?.length && (ids.length || dates.shiftDays || asOfOverride || from || to)) {
+    const shortFollowUp = ELLIPTICAL.test(q) || /^\s*(for|in|on|at|and)\b/i.test(q) || q.split(/\s+/).length <= 4;
+    if (!plans.length && last?.plans?.length && shortFollowUp && (ids.length || dates.shiftDays || asOfOverride || from || to)) {
       for (const p of last.plans) {
         const args = JSON.parse(JSON.stringify(p.args)) as Record<string, any>;
         if (ids.length) {
@@ -308,7 +341,7 @@ export async function answerInstant(question: string, viewScope: Scope, context:
           if (p.intent === 'kpi') args.pooled = null;
           if (p.intent === 'stop') args.list = false;
         }
-        if (['kpi', 'rank', 'stop', 'leak', 'why', 'counterfactual', 'whatif', 'targets', 'funnel', 'release'].includes(p.intent)) plans.push({ intent: p.intent, args });
+        if (['kpi', 'rank', 'stop', 'leak', 'why', 'counterfactual', 'whatif', 'targets', 'funnel', 'release', 'owner', 'summary'].includes(p.intent)) plans.push({ intent: p.intent, args });
       }
     }
     if (!plans.length && /^\s*why\b/i.test(q) && last) plans.push({ intent: 'why', args: { campaignIds: last.campaignIds ?? [] } });

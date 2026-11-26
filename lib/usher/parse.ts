@@ -156,7 +156,7 @@ export function findAmount(textWithDateTokens: string): number | null {
 export function splitClauses(text: string): string[] {
   const parts = text
     .replace(/\s+/g, ' ')
-    .split(/\s*(?:[,;?!]|\.(?=\s|$)|\band\b|\bplus\b|\bthen\b)\s*/i)
+    .split(/\s*(?:,(?!\d)|[;?!]|\.(?=\s|$)|\band\b|\bplus\b|\bthen\b)\s*/i)
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
   const INTRO = /^(out of|of the|of all|of everyone|for|among|amongst|with|in total|overall|as of|as at|if|given|since|from|during|in|on|at|by|before|after|today|right now|so far|now|altogether|there)\b/i;
@@ -198,7 +198,8 @@ const MEASURE_PATTERNS: MeasurePattern[] = [
   { key: 'sessions', re: /\bsessions?\b|landing[- ]page (?:visits?|traffic|views?)|site (?:visits?|traffic)|web traffic/i },
   { key: 'registration_starts', re: /registration starts?|started (?:a |the )?registration|form starts?/i },
   { key: 'walk_in_attendees', re: /walk-?ins?\b/i },
-  { key: 'attendee_days', re: /attendee[- ]days|person[- ]days|both days/i },
+  { key: 'both_days', re: /(?:on |for )?both days|came twice/i },
+  { key: 'attendee_days', re: /attendee[- ]days|person[- ]days/i },
   { key: 'interactions:brochure_download', re: /brochures?(?: downloads?)?/i },
   { key: 'interactions:nurture_email_opened', re: /(?:nurture )?emails? (?:were )?opened|opened (?:the |a )?(?:nurture )?emails?|email opens?/i },
   { key: 'interactions:nurture_email_clicked', re: /(?:nurture )?emails? (?:were )?clicked|email clicks?/i },
@@ -209,9 +210,9 @@ const MEASURE_PATTERNS: MeasurePattern[] = [
   { key: 'interactions', re: /interactions?|engagement/i },
   { key: 'spend', re: /\bspen[dt]\b|\bspending\b|\bburn(?:ed|t|ing)?\b|\bcost(?:s|ed)?\b|\boutlay\b|expenditure|money (?:went|gone|go|spent)|how much (?:money )?(?:went|goes|did we put)|\bpaid out\b|\bbill\b/i },
   { key: 'identified_people', re: /identif\w+|\bleads?\b|people (?:did )?we (?:know|find|found|capture)|contacts?\b|in the database/i },
-  { key: 'confirmed', re: /\bconfirm(?:ed|ations?)\b/i },
-  { key: 'cancelled', re: /\bcancel(?:led|lations?|ed)?\b/i },
-  { key: 'waitlisted', re: /\bwait-?list(?:ed)?\b/i },
+  { key: 'confirmed', re: /\bconfirm(?:ed|ations?)\b(?: (?:registrations?|registrants?|sign-?ups?))?/i },
+  { key: 'cancelled', re: /\bcancel(?:led|lations?|ed)?\b(?: (?:registrations?|registrants?|sign-?ups?))?/i },
+  { key: 'waitlisted', re: /\bwait-?list(?:ed)?\b(?: (?:registrations?|registrants?|sign-?ups?))?/i },
   { key: 'interested', re: /\b(?:only |still |just )?interested\b/i },
   { key: 'gate_records', re: /check-?in (?:records|rows|scans)|gate (?:records|scans)|\bscans\b/i },
   { key: 'attended', re: new RegExp(`\\b(?:${ATT})\\b|\\bvisitors?\\b`, 'i') },
@@ -239,7 +240,7 @@ export function findDimension(clause: string): Dim | null {
   if (/\bby status\b|status split|split by status|each status|per status|by registration status/i.test(clause)) return 'status';
   if (/\b(by|per|each|every) week\b|\bweekly\b|week[- ]by[- ]week|week on week|over time|\btrend/i.test(clause)) return 'week';
   if (/\b(by|per|each|every) month\b|\bmonthly\b|month[- ]by[- ]month/i.test(clause)) return 'month';
-  if (/\b(by|per|each|every) day\b|\bdaily\b|day[- ]by[- ]day/i.test(clause)) return 'day';
+  if (/\b(by|per|each|every|which|what) day\b|\bdaily\b|day[- ]by[- ]day|day[- ]wise|day (one|two|1|2)\b/i.test(clause)) return 'day';
   if (/\bby (?:type|event type|interaction type)\b/i.test(clause)) return 'event_type';
   if (/\bby platform\b/i.test(clause)) return 'platform';
   if (/\bby (?:result|outcome)\b/i.test(clause)) return 'result';
@@ -248,6 +249,7 @@ export function findDimension(clause: string): Dim | null {
 }
 
 export const OVERALL_WORDS = /\b(overall|in total|total|altogether|whole|all channels combined|across the board|entire|everything)\b/i;
+export const STRONG_OVERALL = /\b(overall|in total|altogether|across all|all channels|across the board|whole (?:season|campaign|festival))\b/i;
 export const POOL_WORDS = /\b(together|combined|pooled|jointly|between them|in total|share|went to|as a group|the pair|both)\b/i;
 export const REST_WORDS = /\b(the other|the others|other (?:five|four|three|six|channels|campaigns)|the rest|everything else|everyone else|remaining channels|all the others)\b/i;
 export const PRONOUN = /\b(it|its|that|those|them|they|their|these|this|there|the same|ones)\b/i;
