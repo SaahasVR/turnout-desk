@@ -25,7 +25,8 @@ function matchesValue(token: number, decimals: number, scale: number, percent: b
   const a = Math.abs(v);
   const t = Math.abs(token);
   const eq = (x: number) => Math.abs(roundTo(x, decimals) - t) < 1e-9;
-  if (scale !== 1) return eq(a / scale);
+  // "Rs 2.74 lakh" must both round correctly and sit within half a per cent of the fact: "Rs 3 lakh" is not 2,74,000
+  if (scale !== 1) return eq(a / scale) && Math.abs(t * scale - a) <= 0.005 * a;
   if (percent) return unitShare ? eq(a * 100) : eq(a);
   if (eq(a)) return true;
   if (unitShare && eq(a * 100)) return true; // "68.8 percentage points", "68.8 per cent"

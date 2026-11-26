@@ -230,7 +230,7 @@ export function validateChangePayload(p: unknown): ChangePayload {
     case 'set_assumption': {
       if (typeof x.key !== 'string' || !ASSUMPTION_KEYS_NUMERIC.includes(x.key)) throw new ValidationError(`Usher can change these settings only: ${ASSUMPTION_KEYS_NUMERIC.join(', ')}.`, 'key');
       if (typeof x.value !== 'number' || !Number.isFinite(x.value)) throw new ValidationError('The new value must be a number.', 'value');
-      return { kind: 'set_assumption', key: x.key, value: x.value, label: typeof x.label === 'string' ? x.label : undefined };
+      return { kind: 'set_assumption', key: x.key, value: x.value, ...(typeof x.label === 'string' ? { label: x.label.slice(0, 120) } : {}) };
     }
     case 'campaign_meta': {
       if (typeof x.campaignId !== 'string') throw new ValidationError('A campaign is needed.', 'campaignId');
@@ -242,12 +242,12 @@ export function validateChangePayload(p: unknown): ChangePayload {
       if (c.plannedBudgetInr !== undefined) { if (typeof c.plannedBudgetInr !== 'number' || c.plannedBudgetInr < 0) throw new ValidationError('plannedBudgetInr must be a number of rupees.', 'plannedBudgetInr'); changes.plannedBudgetInr = c.plannedBudgetInr; }
       if (c.notes !== undefined) { if (typeof c.notes !== 'string') throw new ValidationError('notes must be text.', 'notes'); changes.notes = c.notes; }
       if (!Object.keys(changes).length) throw new ValidationError('Nothing to change: give status, decisionTag, owner, plannedBudgetInr or notes.', 'changes');
-      return { kind: 'campaign_meta', campaignId: x.campaignId, campaignName: typeof x.campaignName === 'string' ? x.campaignName : undefined, changes };
+      return { kind: 'campaign_meta', campaignId: x.campaignId, ...(typeof x.campaignName === 'string' ? { campaignName: x.campaignName.slice(0, 80) } : {}), changes };
     }
     case 'reopen_channel': {
       if (typeof x.campaignId !== 'string') throw new ValidationError('A campaign is needed.', 'campaignId');
       if (typeof x.asOf !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(x.asOf)) throw new ValidationError('A date is needed.', 'asOf');
-      return { kind: 'reopen_channel', campaignId: x.campaignId, campaignName: typeof x.campaignName === 'string' ? x.campaignName : undefined, asOf: x.asOf, reason: typeof x.reason === 'string' ? x.reason.slice(0, 200) : null };
+      return { kind: 'reopen_channel', campaignId: x.campaignId, ...(typeof x.campaignName === 'string' ? { campaignName: x.campaignName.slice(0, 80) } : {}), asOf: x.asOf, reason: typeof x.reason === 'string' ? x.reason.slice(0, 200) : null };
     }
     case 'update_task': {
       if (typeof x.id !== 'number' || !Number.isInteger(x.id)) throw new ValidationError('A task number is needed.', 'id');
