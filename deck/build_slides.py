@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+"""build_slides.py - builds the three-slide PDF (16:9) from deck_numbers.json.
+
+Usage:  python3 build_slides.py            (run model_of_record.py first)
+
+No figure is typed in this file. Every number on a slide is a {key} placeholder
+filled from deck_numbers.json; lint() stops the build if a digit is typed into
+slide text. The candidate's name comes from candidate.json; while it holds the
+placeholder, the output is DRAFT_Turnout_Desk_3_slides.pdf and no final PDF is written.
+
+Also writes slide_keys.json (which figure appears on which slide) and CHECKS.md.
+"""
+import io, json, os, re, sys
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+from matplotlib import font_manager
+from datetime import datetime
+from pypdf import PdfReader, PdfWriter
+from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import Paragraph, Table, TableStyle
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.colors import HexColor
+from reportlab.lib.enums import TA_RIGHT, TA_CENTER, TA_LEFT
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOC = json.load(open(os.path.join(HERE, "deck_numbers.json")))
+NUM = DOC["numbers"]
+CAND = json.load(open(os.path.join(HERE, "candidate.json")))["name"].strip()
+PLACEHOLDER = "NAME TO BE CONFIRMED"
+IS_DRAFT = (CAND == PLACEHOLDER or not CAND)
+FINAL = os.path.join(HERE, "Turnout_Desk_3_slides.pdf")
+DRAFT = os.path.join(HERE, "DRAFT_Turnout_Desk_3_slides.pdf")
+
+# ---------------------------------------------------------------- page, type, colour
+W, H = 960.0, 540.0            # 13.33 x 7.5 in, 16:9
+M = 30.0
+CW = W - 2 * M
+FD = "/usr/share/fonts/truetype/liberation/"
+for name, f in (("LS", "LiberationSans-Regular"), ("LS-B", "LiberationSans-Bold"), ("LS-I", "LiberationSans-Italic"), ("LS-BI", "LiberationSans-BoldItalic")):
+    pdfmetrics.registerFont(TTFont(name, FD + f + ".ttf"))
+    font_manager.fontManager.addfont(FD + f + ".ttf")
+pdfmetrics.registerFontFamily("LS", normal="LS", bold="LS-B", italic="LS-I", boldItalic="LS-BI")
+plt.rcParams["font.family"] = "Liberation Sans"
+plt.rcParams["pdf.fonttype"] = 42
+
+INK, GREY, LIGHT, RULE = HexColor("#1b1b1b"), HexColor("#5f5f5f"), HexColor("#9a9a9a"), HexColor("#c9c9c9")
+NAVY = HexColor("#0b3c5d")
+C_PS, C_CR, C_REL = "#c8500a", "#0b3c5d", "#b9b9b9"
+
+
+def st(size, lead=None, font="LS", color=INK, align=TA_LEFT, **kw):
+    return ParagraphStyle("s", fontName=font, fontSize=size, leading=lead or size * 1.2, textColor=color, alignment=align, **kw)
+
+
+S_TITLE = st(19.5, 22.5, "LS-B", NAVY)
+S_KICK = st(9, 11, color=GREY)
+S_NAME = st(10, 12, "LS-B", align=TA_RIGHT)
+S_BODY = st(10, 12.4)
+S_SMALL = st(9, 10.9)
+S_SMALLG = st(9, 10.9, color=GREY)
+S_CELL = st(9.2, 11)
+S_CELLR = st(9.2, 11, align=TA_RIGHT)
+S_CELLC = st(9.2, 11, align=TA_CENTER)
+S_HEAD = st(9, 10.6, "LS-B", GREY)
+S_HEADR = st(9, 10.6, "LS-B", GREY, align=TA_RIGHT)
+S_HEADC = st(9, 10.6, "LS-B", GREY, align=TA_CENTER)
+S_BIG = st(27, 28, "LS-B", NAVY)
+S_MID = st(12, 14, "LS-B", INK)
+S_SEC = st(9.5, 11.5, "LS-B", NAVY)
+
+# ---------------------------------------------------------------- templating: numbers only from the JSON
+SLIDE = 1
+USED = {1: [], 2: [], 3: []}
+
+
+def lint(s):
+    bare = re.sub(r"\{[^}]+\}", "", re.sub(r"<[^>]+>", "", s))
+    if re.search(r"\d", bare):
+        raise SystemExit("A figure is typed into slide text (use a {key} from deck_numbers.json): " + s)
+
+
+def fill(s):
+    lint(s)
+
+    def sub(m):
+        k = m.group(1)
+        if k not in NUM: raise SystemExit("unknown key in slide text: " + k)
+        if k not in USED[SLIDE]: USED[SLIDE].append(k)
+        return str(NUM[k]["display"]).replace("Rs ", "Rs ").replace(" lakh", " lakh").replace(" points", " points")
+    return re.sub(r"\{([^}]+)\}", sub, s)
+
+
+def val(k):
+    if k not in USED[SLIDE]: USED[SLIDE].append(k)
+    return NUM[k]["value"]
+
+
+def P(s, style=S_CELL): return Paragraph(fill(s), style)
+
+
+def para(c, s, x, ytop, w, style=S_BODY):
+    p = P(s, style); _, h = p.wrap(w, 1000); p.drawOn(c, x, ytop - h); return h
+
+
+def table(c, rows, widths, x, ytop, head=1, extra=(), pad=(3, 3), valign="TOP", lines=True):
+    t = Table(rows, colWidths=widths)
+    cmds = [("VALIGN", (0, 0), (-1, -1), valign), ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ("TOPPADDING", (0, 0), (-1, -1), pad[0]), ("BOTTOMPADDING", (0, 0), (-1, -1), pad[1]),
+            ("LEFTPADDING", (0, 0), (0, -1), 0)]
+    if head: cmds += [("LINEBELOW", (0, head - 1), (-1, head - 1), 0.9, INK), ("VALIGN", (0, 0), (-1, head - 1), "BOTTOM")]
+    if lines: cmds += [("LINEBELOW", (0, head), (-1, -2), 0.4, RULE)]
+    cmds += [("LINEBELOW", (0, -1), (-1, -1), 0.9, INK)]
+    t.setStyle(TableStyle(cmds + list(extra)))
+    _, h = t.wrap(sum(widths), 1000); t.drawOn(c, x, ytop - h); return h
+
+
+def header(c, title, kicker, name=None):
+    para(c, kicker, M, H - 16, CW * 0.7, S_KICK)
+    if name is not None:
+        p = Paragraph(name, S_NAME); _, h = p.wrap(CW * 0.3, 100); p.drawOn(c, W - M - CW * 0.3, H - 15.5 - h + 1)
+    h = para(c, title, M, H - 30, CW, S_TITLE)
+    assert h <= 2 * S_TITLE.leading + 1, "title runs past two lines"
+    y = H - 30 - h - 5
+    c.setStrokeColor(NAVY); c.setLineWidth(1.2); c.line(M, y, W - M, y)
+    return y - 7
+
+
+def footer(c, s, y_top_min):
+    p = P(s, S_SMALLG); _, h = p.wrap(CW, 1000)
+    y = 14 + h
+    c.setStrokeColor(RULE); c.setLineWidth(0.5); c.line(M, y + 3, W - M, y + 3)
+    p.drawOn(c, M, 14)
+    if y + 3 > y_top_min + 0.5:
+        print(f"  WARNING slide {SLIDE}: content reaches {y_top_min:.0f} pt, footer starts at {y + 3:.0f} pt (overlap of {y + 3 - y_top_min:.0f} pt)")
+    else:
+        print(f"  slide {SLIDE}: {y_top_min - y - 3:.0f} pt free above the footer")
+
+
+CH = [("cp", "college clubs and groups"), ("sr", "invited friends"), ("cg", "interest communities"), ("ca", "peer representatives"),
+      ("os", "people searching"), ("ps", "cold paid audience"), ("cr", "creator audience")]
+
+
+# ================================================================ SLIDE 1
+def slide1(c):
+    global SLIDE; SLIDE = 1
+    y = header(c,
+               "On the same {plan.budget} we commit to {base.att} verified attendees, {base.uplift} more than in {y.event_year}, "
+               "and a second {plan.budget}, released only by rule, can take that to about {t2.att}.",
+               "How high can we aim? Attendee growth for the next edition of the two-day festival in the data, held in Chennai",
+               name=CAND)
+    # governing thought
+    h = para(c, "Last year the budget went up by {tg.raise} on {tg.raise_date}, and half of all money spent from that day went to the two channels where only "
+                "one in two registrants turned up, against at least three in four everywhere else. This year each channel's money is released week by week, and only "
+                "while its cost per expected attendee stays under a published line; any second {plan.budget_lakh} is released by a rule of the same kind. "
+                "<font color='#5f5f5f'>(Show-up is known only after the event. Known on the day: Creator Partners had been over the stop line on {m15.cr_over_count} weekly readings running.)</font>",
+             M + 8, y, CW - 8, S_BODY)
+    c.setStrokeColor(NAVY); c.setLineWidth(2); c.line(M + 1, y - 1, M + 1, y - h + 1)
+    y -= h + 7
+
+    # ladder: the main exhibit
+    hd = [P("Rung", S_HEAD), P("Verified attendees", S_HEAD), P("Money", S_HEADR), P("Cost each", S_HEADR), P("How the number is built", S_HEAD),
+          P("What must be true (ASSUMPTION)", S_HEAD), P("People on day one", S_HEADR)]
+    r1 = [P("<b>Base</b><br/>committed"),
+          [P("{base.att}", S_BIG), P("{f25.att} in {y.event_year} (DATA)", S_SMALLG)],
+          P("{plan.budget}", S_CELLR), P("{base.cpa}", S_CELLR),
+          P("<b>{br.start} − {br.print.cuts} + {br.print.rel} + {br.print.leak} = {base.att}</b><br/>"
+            "−{br.print.cuts}: cap Paid Social ({br.cut_ps}), cut Creator fees ({br.cut_cr}). "
+            "+{br.print.rel}: five relationship channels ({br.gross} less {br.overlap} overlap). "
+            "+{br.print.leak}: gate desk {br.gate}, stuck registrations {br.stuck}, prompt {br.rsvp}, warm follow-up {br.warm}."),
+          P("Added spend in relationship channels costs {as.mult_base} their {y.event_year} average; {as.overlap_base} overlap; {as.gate_base} of gate losses and "
+            "{as.stuck_base} of stuck registrations recovered."),
+          P("about {d1.base}", S_CELLR)]
+    r2 = [P("<b>Stretch</b><br/>same money"),
+          P("about {stretch.att}", S_MID),
+          P("{plan.budget}", S_CELLR), P("{stretch.cpa}", S_CELLR),
+          P("<b>{base.att} {st.gap} = {st.total_unrounded}, stated as about {stretch.att}</b><br/>"
+            "Relationship channels {st.part.rel}, pay-per-arrival {st.part.bounty}, prompt {st.part.rsvp}, stuck {st.part.stuck}, warm {st.part.warm}, gate {st.part.gate}."),
+          P("Added spend holds its {y.event_year} cost ({as.mult_stretch}), {as.overlap_stretch} overlap; {as.gate_stretch} of gate and stuck losses recovered; "
+            "prompt lifts show-up {as.pp_cold_stretch} (benchmark only); test line fully claimed at {as.bounty_price}."),
+          P("about {d1.stretch}", S_CELLR)]
+    r3 = [P("<b>Second {plan.budget_lakh}</b><br/>released only if the first is working; not committed"),
+          [P("up to about", S_SMALLG), P("{t2.att}", S_BIG)],
+          P("{plan.budget_double}", S_CELLR), P("{t2.cost} per added attendee", S_CELLR),
+          P("<b>{base.att} + {plan.budget} / {t2.cost} = {t2.line}</b><br/>"
+            "{t2.sens.lo.cost} to {t2.sens.stop.cost} per added attendee gives {t2.sens.lo.att} to {t2.sens.stop.att}."),
+          P("Release test passes at weeks {rel_test.checkpoint_a} and {rel_test.checkpoint_b} (slide three); relationship channels absorb {t2.spend_multiple} their "
+            "{y.event_year} spend at {t2.cost_multiple} its cost. If the test fails, nothing above {plan.budget} is spent."),
+          P("about {d1.t2}", S_CELLR)]
+    wl = [92, 112, 66, 72, 282, 212, 64]
+    h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(4, 4))
+    y -= h + 4
+    h = para(c, "People on day one assumes the {y.event_year} split of days ({d1.obs} of {f25.att} came on day one). Venue capacity is not in the data; to be confirmed with the venue.", M, y, CW, S_SMALLG)
+    y -= h + 9
+
+    # funnel rows (left) and audience table (right)
+    lw = 474; gap = 16; rw = CW - lw - gap
+    para(c, "Funnel: reach to registrations to attendees", M, y, lw, S_SEC)
+    para(c, "Audiences, sized by {y.event_year} reach and people identified (DATA)", M + lw + gap, y, rw, S_SEC)
+    y2 = y - 13
+    fh = [P("", S_HEAD), P("Reported reach", S_HEADR), P("Landing sessions", S_HEADR), P("Form starts", S_HEADR), P("Registra-tions", S_HEADR),
+          P("Confirmed", S_HEADR), P("Registered who attended", S_HEADR), P("Walk-ins", S_HEADR), P("Verified attendees", S_HEADR), P("Cost each", S_HEADR)]
+    f1 = [P("<b>{y.event_year} observed</b> (DATA)"), P("{f25.reach_lakh}", S_CELLR), P("{f25.sessions}", S_CELLR), P("{f25.starts}", S_CELLR), P("{f25.regs}", S_CELLR),
+          P("{f25.confirmed}", S_CELLR), P("{f25.att_reg}<br/>({f25.show_per_reg})", S_CELLR), P("{f25.walkins}", S_CELLR), P("<b>{f25.att}</b>", S_CELLR), P("{cost.per_verified}", S_CELLR)]
+    f2 = [P("<b>Base plan</b>"), P("{bf.reach_lakh}*", S_CELLR), P("{bf.sessions}*", S_CELLR), P("{bf.starts}*", S_CELLR), P("{bf.regs}", S_CELLR),
+          P("not modelled", S_CELLR), P("{bf.reg_att}<br/>({bf.show})", S_CELLR), P("{bf.walkins}", S_CELLR), P("<b>{base.att}</b>", S_CELLR), P("{base.cpa}", S_CELLR)]
+    hf = table(c, [fh, f1, f2], [70, 45, 45, 38, 46, 52, 56, 38, 48, 36], M, y2)
+    hn = para(c, "* Extrapolated: plan registrations for each channel at that channel's {y.event_year} reach, sessions and form starts per registration. Reported reach is a daily sum, "
+                 "not unique people. The plan needs less reach than {y.event_year} because registrations move to channels where people turn up: "
+                 "{bf.rel_reg_share} of registrations from the five relationship channels, against {f25.rel_reg_share}.", M, y2 - hf - 3, lw, S_SMALLG)
+    y_left = y2 - hf - 3 - hn
+
+    ah = [P("Channel audience", S_HEAD), P("Reported reach", S_HEADR), P("People identified", S_HEADR), P("Registra-tions", S_HEADR), P("Show rate", S_HEADR), P("Cost per attendee", S_HEADR), P("Priority", S_HEAD)]
+    rows = [ah]
+    for s, desc in CH:
+        rows.append([P("<b>{ch.%s.name}</b>, %s" % (s, desc)), P("{ch.%s.reach_k}" % s, S_CELLR), P("{ch.%s.identified}" % s, S_CELLR), P("{ch.%s.regs}" % s, S_CELLR),
+                     P("{ch.%s.show}" % s, S_CELLR), P("{ch.%s.cpa}" % s, S_CELLR), P("{ch.%s.priority}" % s)])
+    ha = table(c, rows, [146, 42, 46, 44, 36, 44, rw - 358], M + lw + gap, y2, pad=(1.6, 1.6))
+    hn = para(c, "Reported reach is summed over days and is not unique people; how far each audience extends beyond what {y.event_year} reached is not in the data, "
+                 "and the release test is what measures it.", M + lw + gap, y2 - ha - 3, rw, S_SMALLG)
+    y_right = y2 - ha - 3 - hn
+    # Chennai line under the funnel
+    hc = para(c, "<b>Why Chennai.</b> Tamil Nadu's higher-education gross enrolment ratio is {bm.ger_tn} against {bm.ger_india} for India ({bm.aishe_edition}; BENCHMARK), "
+                 "so student supply is not the constraint; I am based in Chennai and can check colleges, venue and commute first-hand.", M, y_left - 6, lw, S_SMALL)
+    y_left -= 6 + hc
+    footer(c, "{cost.per_verified} per verified attendee = {f25.spend} / {f25.att}, all attendees including {f25.walkins} walk-ins; {cost.per_campaign} per campaign-attributed attendee = {f25.spend} / {f25.att_reg}. "
+              "DATA: the {y.event_year} workbook, external people only, repeated records removed. ASSUMPTION: plan choices, named in the ladder. BENCHMARK: outside sources ({bm.aishe_edition}; reminder and "
+              "plan-prompt trials). Every figure on these slides is regenerated from the raw workbook by one script (model_of_record.py).", min(y_left, y_right))
+
+
+# ================================================================ SLIDE 2
+def slide2(c):
+    global SLIDE; SLIDE = 2
+    y = header(c,
+               "We back college contingents ({idea.1.base} attendees) and leaving nobody in limbo ({idea.2.base}) first, test two ideas small, "
+               "and fund all five with {plan.freed} moved out of cold reach.",
+               "Where will we place our bets? Five ideas, ranked, on one {plan.budget} budget")
+    hd = [P("", S_HEAD), P("Idea", S_HEAD), P("Why it works", S_HEAD), P("Attendees added<br/>base / stretch", S_HEADR), P("Budget", S_HEADR),
+          P("When and who", S_HEAD), P("Test", S_HEAD), P("Number to watch", S_HEAD)]
+    ideas = [
+        ("<b>College contingents</b>, captains paid per verified check-in",
+         "College Partnerships: {ch.cp.show} show up, at {ch.cp.cpa} each (DATA)",
+         "{bud.idea.1}<br/><font color='#5f5f5f'>three channel lines</font>",
+         "Pilot with {thr.pilot_captains} captains, then scale; partnerships lead",
+         "Colleges offered captains in two random waves",
+         "Cost per expected attendee, {rule.scale_line} or under"),
+        ("<b>Nobody left in limbo</b>: confirm stuck registrations, staff a gate desk, call warm non-registrants",
+         "{stuck.total} never confirmed; {gate.lost} lost at the gate (DATA)",
+         "{bud.idea.2}<br/><font color='#5f5f5f'>incl. {plan.reserve} reserve</font>",
+         "From week one; desk on event days; registration lead",
+         "Before and after against {y.event_year}; calls to a random half",
+         "Stuck registrations, {thr.stuck_target} a week before; unresolved at gate under {thr.gate_target}"),
+        ("<b>Bring-two-friends link</b> at confirmation, both rewards paid on the friend's check-in",
+         "Referrals are the cheapest channel: {ch.sr.cpa} each, {ch.sr.show} show up (DATA)",
+         "{bud.idea.3}",
+         "From week two; referrals lead",
+         "The ask shown to a random half at confirmation",
+         "Weekly referral registrations per earlier registrant, {thr.ref_scale} or more"),
+        ("<b>Pay for people who walk in</b>, not for reach",
+         "Flat-fee creators cost {ch.cr.cpa} per attendee (DATA)",
+         "{bud.idea.4}<br/><font color='#5f5f5f'>{plan.cr.spend} creator line + {plan.test_line} test</font>",
+         "Terms agreed before first spend; creators lead",
+         "{plan.test_line} line at {as.bounty_price} per verified arrival",
+         "Arrivals claimed; cost per expected attendee under {rule.stop_line}"),
+        ("<b>Commit-to-come prompt</b> {thr.prompt_days} days before: which day, what time, with whom",
+         "Text reminders lifted attendance from {bm.sms_without} to {bm.sms_with} in clinic trials (BENCHMARK)",
+         "{bud.idea.5}",
+         "Sent {thr.prompt_days} days before; registration lead",
+         "Against a random group that is not prompted",
+         "Reply rate, {thr.reply_scale} or more; show-up gap on event day"),
+    ]
+    rows = [hd]
+    for i, (a, b, bud, when, test, watch) in enumerate(ideas, start=1):
+        rows.append([Paragraph(f"<b>{i}</b>", S_CELL), P(a), P(b), P("<b>{idea.%d.base}</b> / {idea.%d.stretch}" % (i, i), S_CELLR), P(bud, S_CELLR), P(when), P(test), P(watch)])
+    g = "<font color='#5f5f5f'>%s</font>"
+    rows.append([P(""), P(g % "Not an idea: Organic Search topped up"), P(g % "{ch.os.cpa} each, but a small pool (DATA)"),
+                 P(g % "{idea.organic.base} / {idea.organic.stretch}", S_CELLR), P(g % "{bud.os}", S_CELLR), P(""), P(""), P("")])
+    rows.append([P(""), P(g % "Not an idea: Paid Social capped, Creator flat fees cut"), P(g % "Paid Social cost {ps.late_cpa} per attendee after {as.ps_cut_date} (DATA)"),
+                 P(g % "−{idea.cuts.base} / −{idea.cuts.base}", S_CELLR), P(g % "{bud.ps}", S_CELLR), P(""), P(""), P("")])
+    rows.append([P(""), P("<b>Total</b>"), P("{f25.att} in {y.event_year}"), P("<b>{base.att}</b> / about {stretch.att}", S_CELLR), P("<b>{plan.budget}</b>", S_CELLR),
+                 P("<font color='#5f5f5f'>Check: {f25.att} − {idea.cuts.base} {idea.1.base} {idea.2.base} {idea.3.base} + {idea.4.base} {idea.5.base} {idea.organic.base} = {idea.check_rounded} "
+                   "from rounded lines; {base.att} before rounding.</font>"), "", ""])
+    wl = [14, 172, 150, 82, 96, 118, 130, 138]
+    n = len(rows)
+    h = table(c, rows, wl, M, y, pad=(3.4, 3.4),
+              extra=[("SPAN", (5, n - 1), (7, n - 1)), ("LINEABOVE", (0, n - 1), (-1, n - 1), 0.9, INK), ("LINEBELOW", (0, 5), (-1, 5), 0.9, INK)])
+    y -= h + 8
+    lw = (CW - 18) / 2
+    h1 = para(c, "<b>How the ideas are ranked.</b> Added verified attendees after overlap, times strength of evidence ({idea.2.evidence} counted in the data, {idea.1.evidence} extrapolated "
+                 "from an observed channel, {idea.4.evidence} outside benchmark only), then rupees per attendee, then how soon the result can be read. "
+                 "Base scores: {idea.1.score}, {idea.2.score}, {idea.3.score}, {idea.4.score}, {idea.5.score}. Idea four is counted at zero in the base on purpose; "
+                 "at stretch it scores {idea.4.score_stretch} against {idea.5.score_stretch} for idea five.", M, y, lw, S_SMALL)
+    h1 += 5 + para(c, "<b>Overlap and dependencies.</b> {as.overlap_base} of the attendees added by ideas one and three is removed, because the same students are reached twice. "
+                      "Idea five is sized only on the {br.rsvp_pool} confirmed Paid Social and Creator registrants left after the cuts. Idea three grows with idea one's volume. "
+                      "The data has no college or group field, so the contingent effect is inferred from the channel gap and is what the pilot tests.", M, y - h1 - 5, lw, S_SMALL)
+    h2 = para(c, "<b>Double down:</b> ideas one and two. <b>Test small:</b> ideas four and five. <b>Rejected, with the data reason:</b> "
+                 "more cold Paid Social and flat-fee creators past the stop line ({ps.late_cpa} and {ch.cr.cpa} per attendee); "
+                 "scoring each person on engagement, and more nurture email before registration (brochure readers show up {eng.bro_pooled_gap} more overall but only "
+                 "{eng.bro_within_gap} inside a channel; emailed {eng.nurture_yes} against {eng.nurture_no}; the data says nothing about reminders sent after registration); "
+                 "a deposit or paid pass for everyone (payers show up only {bm.pay_lo} to {bm.pay_hi} more at the same event; BENCHMARK).", M + lw + 18, y, lw, S_SMALL)
+    y -= max(h1, h2)
+    footer(c, "DATA: the {y.event_year} workbook. ASSUMPTION: the split of budget by idea (channel lines belong to the idea that runs through them; of the {plan.other_lines} outside channel lines, "
+              "{bud.outside_channels.2} sits with idea two, {bud.outside_channels.4} with idea four, {bud.outside_channels.5} with idea five), the evidence weights and every stretch figure. "
+              "BENCHMARK: Cochrane review of text reminders (health appointments); PheedLoop event reports. Attendees added are after overlap; base and stretch as on slide one.", y)
+
+
+# ================================================================ SLIDE 3
+CHART = dict(x=M, w=520, h=228)        # box in points; top set at draw time
+
+
+def slide3(c):
+    global SLIDE; SLIDE = 3
+    y = header(c,
+               "Replayed on {y.event_year}, one weekly rule would have frozen {stop.frozen_net} in the two weakest channels, "
+               "and every idea now carries its own scale, change and stop line.",
+               "How will we know what is working? One weekly rule, replayed on last year, and one line per idea")
+    CHART["top"] = y
+    para(c, "Cost per expected attendee over the last {rule.window_weeks} weeks, read every Sunday, {y.event_year} (Rs)", CHART["x"], y, CHART["w"], S_SEC)
+    ycap = y - CHART["h"] + 22
+    para(c, "Rule would have frozen {stop.frozen_net} (net of {stop.frozen_credits} later credits); thresholds calibrated on {y.event_year}, not validated. "
+            "Cost per expected attendee = spend / (registrations × planned show-up rate); a reading counts only with {rule.min_regs} or more registrations in the window.",
+         CHART["x"], ycap, CHART["w"], S_SMALLG)
+    # right panel
+    rx = M + CHART["w"] + 18; rw = W - M - rx
+    yy = y
+    yy -= para(c, "What the replay shows", rx, yy, rw, S_SEC) + 2
+    yy -= para(c, "Creator Partners stops on {stop.cr.fired} with {stop.cr.unspent} unspent; Paid Social on {stop.ps.fired} with {stop.ps.unspent}. No relationship channel stops. "
+                  "Of {m15.spent_from} spent from {tg.raise_date}, {m15.spent_from_cold} ({m15.spent_share}) went to these two channels, which produced {m15.att_from_cold} of the "
+                  "{m15.att_from} attendees who registered from then ({m15.att_share}; known only after the event). "
+                  "<b>Limit:</b> the replay proves the stop side only. Paid Social read {m15.ps_last} on {m15.ps_last_date}, under the stop line; "
+                  "{stop.frozen_after_raise} of the frozen money falls after {tg.raise_date}.", rx, yy, rw, S_SMALL) + 6
+    yy -= para(c, "Release test for the second {plan.budget_lakh}", rx, yy, rw, S_SEC) + 2
+    yy -= para(c, "Two halves of {rel_test.half}, at the Sunday close of week {rel_test.checkpoint_a} and week {rel_test.checkpoint_b} of a {season.weeks}-week season; "
+                  "a half not released then is not released later. <b>Cost:</b> relationship channels pooled, cost per registration over the last {rule.window_weeks} weeks, at or under "
+                  "the season line on two Sundays running: {rel_test.wk3.line} and {rel_test.wk4.line}, then {rel_test.wk5.line} and {rel_test.wk6.line} "
+                  "({y.event_year}: {rel_test.wk3.cpr25}, {rel_test.wk4.cpr25}, {rel_test.wk5.cpr25}, {rel_test.wk6.cpr25}). The pooled reading is compared with its own season line, "
+                  "not with the per-channel bands. <b>Pace:</b> registrations at {rel_test.pace4} of goal by week {rel_test.checkpoint_a} and {rel_test.pace6} by week {rel_test.checkpoint_b}. "
+                  "<font color='#5f5f5f'>The line is {y.event_year} × {rel_test.factor}, so {y.event_year} passes the cost condition by construction; what is tested is whether the new season is within "
+                  "{rel_test.factor_pct} of {y.event_year}'s cost per registration at the same week, and on pace. A flat {rule.scale_line} line was rejected: on {y.event_year} it was first met "
+                  "in week {rel_test.flat_first}, too late to spend. Calibrated on the {y.event_year} season shape, not validated.</font>", rx, yy, rw, S_SMALL)
+    y = min(y - CHART["h"] - 8, yy - 6) - 2
+
+    hd = [P("Idea", S_HEAD), P("Critical variable; biggest risk", S_HEAD), P("Early signal", S_HEAD), P("Scale if / change if / stop if", S_HEAD), P("Action", S_HEAD), P("Readable when", S_HEAD)]
+    R = "{rule.scale_line}"; X = "{rule.stop_line}"
+    rows = [hd,
+        [P("<b>College contingents</b>"),
+         P("Cost of the added spend (plan: {idea.1.cost_lo} to {idea.1.cost_hi} per attendee). Risk: captains recruit sign-ups, not attendees."),
+         P("Weekly cost per expected attendee by channel; confirmed members per captain"),
+         P("<b>Scale</b> at or under " + R + " twice running. <b>Change</b> between " + R + " and " + X + ". <b>Stop</b> over " + X + " on two Sundays running."),
+         P("Release the next {thr.step} / move money to the strongest of the three channels / freeze added spend."),
+         P("Cost: from about week {thr.first_reading_week}. Show-up: event day only.")],
+        [P("<b>Nobody left in limbo</b>"),
+         P("Stuck registrations and unresolved gate scans. Risk: the fix is dropped under event-day pressure."),
+         P("Stuck count, daily; unresolved scans, hourly on event days"),
+         P("Always on, never stopped. <b>Change</b> if more than {thr.stuck_escalate} are stuck on any day, or over {thr.gate_hour} of arrivals are unresolved in an hour ({y.event_year}: {gate.unresolved_rate})."),
+         P("Escalate to the registration lead the same day; open a second desk within the hour."),
+         P("Stuck count: daily from week one. Gate: event days only.")],
+        [P("<b>Bring-two-friends link</b>"),
+         P("Weekly referral registrations per earlier registrant ({y.event_year}: {ref.k_min} to {ref.k_max}). Risk: rewards attract friends who do not come."),
+         P("That weekly rate; share of confirmed registrants who share the link"),
+         P("<b>Scale</b> at {thr.ref_scale} or more for two weeks. <b>Change</b> between {thr.ref_stop} and {thr.ref_scale}. <b>Stop</b> the reward under {thr.ref_stop} by week {thr.ref_stop_week}."),
+         P("Add the ask to every confirmation / change the reward or wording / keep the link, move reward money to contingents."),
+         P("Rate: weekly from about week {thr.first_reading_week}. Friend's show-up: event day.")],
+        [P("<b>Pay for people who walk in</b>"),
+         P("Share of paid arrivals who would not have come anyway. Risk: paying for people already coming."),
+         P("Registrations on creator codes; cost per expected attendee of the creator line"),
+         P("<b>Scale</b> at or under " + R + ". <b>Change</b> between " + R + " and " + X + ", once. <b>Stop</b> over " + X + " on two Sundays running; stays stopped until someone reopens it."),
+         P("Offer the same terms to community admins / change creator or audience / unclaimed money returns to the reserve."),
+         P("Registrations: from about week {thr.first_reading_week}. Arrivals: event day, capped at {as.bounty_price} each.")],
+        [P("<b>Commit-to-come prompt</b>"),
+         P("Show-up gap between people prompted and not prompted. Risk: the message annoys committed registrants."),
+         P("Reply rate {thr.prompt_days} days before, by channel"),
+         P("<b>Scale</b> at {thr.reply_scale} replies or more. <b>Change</b> between {thr.reply_stop} and {thr.reply_scale}. <b>Stop</b> under {thr.reply_stop}, or opt-outs over {thr.optout}."),
+         P("Keep for everyone and staff the gate from stated arrival hours / one simpler reminder / use replies as information only."),
+         P("Replies: {thr.prompt_days} days before. Show-up gap: event day.")],
+    ]
+    h = table(c, rows, [104, 190, 132, 204, 160, 110], M, y, pad=(2.2, 2.2))
+    y -= h
+    footer(c, "<b>Sample sizes</b> (two-proportion test, alpha {pw.alpha}, power {pw.power}): about {pw.big.n} people per arm detects {pw.big.p1} against {pw.big.p2} show-up; {pw.small.p1} against {pw.small.p2} needs about "
+              "{pw.small.n} per arm, which is {pw.small.share_of_confirmed} of all confirmed registrants in the plan, not reachable, so those tests are read on the early signal and say so. Show rate itself exists only on event day. "
+              "<b>In the product.</b> Turnout Desk shows each decision on its Diagnose screen (every stop-rule reading; the release test with its week {rel_test.checkpoint_a} and week {rel_test.checkpoint_b} readings against their lines) "
+              "and turns it into an owned task on Execute; Usher, its analyst, answers “the budget just went up, where should it go?” from the same numbers and proposes the task for confirmation. "
+              "Start here: “Replay {tg.raise_date} {y.event_year}”, “Change a number and re-ask”, “Switch the AI wording off and ask again”. "
+              "DATA: {y.event_year} workbook. ASSUMPTION: all thresholds; {rule.scale_line} and {rule.stop_line} are calibrated on {y.event_year}, not validated.", y)
+
+
+def chart_page():
+    """the slide-3 chart as a transparent full-page PDF, merged onto page 3 (stays vector)."""
+    global SLIDE; SLIDE = 3
+    fig = plt.figure(figsize=(W / 72, H / 72))
+    fig.patch.set_alpha(0)
+    top = CHART["top"] - 14; bottom = CHART["top"] - CHART["h"] + 22 + 18
+    ax = fig.add_axes([(CHART["x"] + 30) / W, bottom / H, (CHART["w"] - 34) / W, (top - bottom) / H])
+    ax.patch.set_alpha(0)
+    yr = val("y.event_year")
+    sundays = sorted({k.split(".")[2] for k in NUM if re.match(r"stop\.[a-z]+\.\d{4}-\d\d-\d\d$", k)})
+
+    def series(slug):
+        xs, ys = [], []
+        for d in sundays:
+            if val(f"stop.{slug}.{d}.valid"):
+                xs.append(datetime.strptime(d, "%Y-%m-%d")); ys.append(val(f"stop.{slug}.{d}"))
+        return xs, ys
+
+    for slug in ("ca", "cp", "cg", "sr", "os"):
+        xs, ys = series(slug); ax.plot(xs, ys, color=C_REL, lw=1.1, zorder=2)
+    stop_line, scale_line = val("rule.stop_line"), val("rule.scale_line")
+    x0 = datetime.strptime(sundays[0], "%Y-%m-%d"); x1 = datetime.strptime(sundays[-1], "%Y-%m-%d")
+    for v, lab in ((stop_line, fill("{rule.stop_line}: stop if over on two Sundays running")), (scale_line, fill("{rule.scale_line}: scale at or under"))):
+        ax.axhline(v, color="#1b1b1b", lw=0.8, ls=(0, (4, 3)), zorder=1)
+        ax.text(mdates.date2num(x0) + 1.5, v + 5, lab, fontsize=9, color="#1b1b1b", va="bottom", ha="left")
+    for slug, col, name in (("ps", C_PS, fill("{ch.ps.name}")), ("cr", C_CR, fill("{ch.cr.name}"))):
+        xs, ys = series(slug)
+        fired = datetime.strptime(val(f"stop.{slug}.fired"), "%Y-%m-%d")
+        k = xs.index(fired)
+        ax.plot(xs[:k + 1], ys[:k + 1], color=col, lw=2.2, marker="o", ms=3.6, zorder=4)
+        ax.plot(xs[k:], ys[k:], color=col, lw=1.4, ls=(0, (2, 2)), zorder=3)
+        ax.plot([fired], [ys[k]], marker="o", ms=7.5, mfc="white", mec=col, mew=2, zorder=5)
+        ax.text(mdates.date2num(xs[0]) - 1.2, ys[0] + (9 if slug == "cr" else 6), name, color=col, fontsize=9.5, fontweight="bold", ha="right" if slug == "cr" else "left", va="bottom")
+        CHART[slug] = (fired, ys[k])
+    ax.text(mdates.date2num(x1) + 1, 58, "five relationship\nchannels", color="#6f6f6f", fontsize=9, ha="left", va="center", linespacing=1.05)
+    # the three labels
+    f, yv = CHART["cr"]
+    ax.annotate(fill("{stop.cr.fired_short}: Creators stopped"), xy=(f, yv), xytext=(mdates.date2num(f) - 4, 418), fontsize=9.5, fontweight="bold", color=C_CR, ha="center", va="bottom",
+                arrowprops=dict(arrowstyle="-", color=C_CR, lw=0.8, shrinkB=5))
+    f, yv = CHART["ps"]
+    ax.annotate(fill("{stop.ps.fired_short}: Paid Social stopped"), xy=(f, yv), xytext=(mdates.date2num(f) + 3, 392), fontsize=9.5, fontweight="bold", color=C_PS, ha="center", va="bottom",
+                arrowprops=dict(arrowstyle="-", color=C_PS, lw=0.8, shrinkB=5))
+    rd = datetime.strptime(val("tg.raise_date"), "%Y-%m-%d")
+    ax.axvline(rd, color="#1b1b1b", lw=0.9, zorder=1)
+    ax.text(mdates.date2num(rd) + 0.8, 432, fill("{tg.raise_date_short}: budget raised"), fontsize=9.5, fontweight="bold", color="#1b1b1b", ha="left", va="bottom")
+    ax.set_ylim(0, 460); ax.set_xlim(mdates.date2num(x0) + 5, mdates.date2num(x1) + 15)
+    ax.set_xticks([datetime.strptime(d, "%Y-%m-%d") for d in sundays[1::2]])
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
+    ax.tick_params(labelsize=9, length=3, color="#5f5f5f", labelcolor="#3a3a3a")
+    for s in ("top", "right"): ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"): ax.spines[s].set_color("#5f5f5f"); ax.spines[s].set_linewidth(0.7)
+    buf = io.BytesIO(); fig.savefig(buf, format="pdf", transparent=True); plt.close(fig); buf.seek(0)
+    return buf
+
+
+# ================================================================ build
+def build():
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=(W, H))
+    c.setTitle("Turnout Desk: growth strategy, three slides"); c.setAuthor(CAND)
+    for fn in (slide1, slide2, slide3):
+        fn(c)
+        c.setFont("LS", 9); c.setFillColor(LIGHT); c.drawRightString(W - M, 5, str(SLIDE))
+        if IS_DRAFT:
+            c.setFont("LS-B", 9); c.setFillColor(HexColor("#b00020")); c.drawString(M, 5, "DRAFT: candidate name not confirmed")
+        c.showPage()
+    c.save(); buf.seek(0)
+    base = PdfReader(buf); over = PdfReader(chart_page())
+    out = PdfWriter()
+    for i, page in enumerate(base.pages):
+        if i == 2: page.merge_page(over.pages[0])
+        out.add_page(page)
+    assert len(out.pages) == 3, "the deck must be exactly three slides"
+    target = DRAFT if IS_DRAFT else FINAL
+    with open(target, "wb") as f: out.write(f)
+    if IS_DRAFT:
+        print("\n*** WARNING: candidate.json still holds the placeholder name. No final PDF was produced.")
+        print("*** Wrote " + target + ". Put the real name in candidate.json and run this script again.")
+        if os.path.exists(FINAL): print("*** NOTE: an older " + FINAL + " exists and was NOT refreshed.")
+    else:
+        if os.path.exists(DRAFT): os.remove(DRAFT)
+        print("wrote " + target)
+    json.dump({str(k): v for k, v in USED.items()}, open(os.path.join(HERE, "slide_keys.json"), "w"), indent=1)
+    write_checks(target)
+
+
+def write_checks(target):
+    L = ["# CHECKS", "", "Generated by build_slides.py; do not edit by hand. Regenerate with:", "",
+         "    python3 -I model_of_record.py <Attendee_Dataset.xlsx>", "    python3 build_slides.py", "",
+         "## 1. Output of the model's assertions", "",
+         "model_of_record.py exits non-zero and writes nothing if any of these fails.", "", "```",
+         open(os.path.join(HERE, "model_checks.txt")).read().rstrip(), "```", "",
+         "## 2. Every figure on the slides, with its value in deck_numbers.json", "",
+         "The slide code holds no typed figure: build_slides.py stops if a digit appears in slide text outside a `{key}` placeholder. "
+         "The chart on slide 3 is drawn from the `stop.<channel>.<Sunday>` readings listed at the end.", "",
+         "PDF built: `" + os.path.basename(target) + "`" + (" (DRAFT: candidate name is still the placeholder)" if IS_DRAFT else ""), ""]
+    for sl in (1, 2, 3):
+        L += [f"### Slide {sl}", "", "| On the slide | Key | Value in deck_numbers.json | Unit | Label | Derivation |", "|---|---|---|---|---|---|"]
+        for k in USED[sl]:
+            if re.match(r"stop\.[a-z]+\.\d{4}-\d\d-\d\d", k): continue
+            e = NUM[k]; v = e["value"]
+            vs = f"{v:.4f}" if isinstance(v, float) else str(v)
+            L.append(f"| {e['display']} | `{k}` | {vs} | {e['unit']} | {e['label']} | {e['derivation'].replace('|', '/')} |")
+        L.append("")
+    L += ["### Slide 3 chart: weekly readings plotted (Rs per expected attendee; only readings with 50 or more registrations in the window are drawn)", "",
+          "| Sunday | " + " | ".join(NUM[f"ch.{s}.name"]["value"] for s, _ in CH) + " |", "|---|" + "---|" * len(CH)]
+    sundays = sorted({k.split(".")[2] for k in NUM if re.match(r"stop\.[a-z]+\.\d{4}-\d\d-\d\d$", k)})
+    for d in sundays:
+        cells = []
+        for s, _ in CH:
+            v = NUM[f"stop.{s}.{d}"]["value"]; ok = NUM[f"stop.{s}.{d}.valid"]["value"]
+            cells.append("-" if v is None else (f"{v:.1f}" if ok else f"({v:.1f}, not counted)"))
+        L.append(f"| {d} | " + " | ".join(cells) + " |")
+    L.append("")
+    open(os.path.join(HERE, "CHECKS.md"), "w").write("\n".join(L))
+    print("wrote slide_keys.json and CHECKS.md")
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,2811 @@
+{
+ "generated_by": "eval/make_expected.py (independent pandas; no product code or SQL)",
+ "source": "Attendee_Dataset.xlsx, original workbook, read-only",
+ "default_as_of": "2025-04-20",
+ "assumptions_used": {
+  "stop_line": 250.0,
+  "scale_line": 130.0,
+  "min_window_regs": 50,
+  "season_start": "2025-01-20",
+  "release_line_wk3": 135.0,
+  "release_line_wk4": 123.0,
+  "release_line_wk5": 113.0,
+  "release_line_wk6": 103.0,
+  "pace_wk4": 0.22,
+  "pace_wk6": 0.41
+ },
+ "reference_figures_checked": 87,
+ "reference": {
+  "as_of": "2025-04-20",
+  "funnel": {
+   "identified_people": 3625,
+   "registrations": 2800,
+   "confirmed": 2500,
+   "cancelled": 183,
+   "waitlisted": 88,
+   "interested": 29,
+   "attendees": 2050,
+   "attendees_registered": 1925,
+   "walk_ins": 125,
+   "spend": 274000,
+   "impressions": 1029015,
+   "clicks": 32070,
+   "sessions": 24645,
+   "reg_starts": 5548,
+   "reported_reach": 666297
+  },
+  "targets": {
+   "version": "Attendee revised plan",
+   "people_goal": 3600,
+   "registration_goal": 3200,
+   "visitor_goal": 2200,
+   "budget": 300000,
+   "plan_show_rate": 0.6875
+  },
+  "channels": {
+   "C01": {
+    "name": "Campus Ambassadors",
+    "registrations": 520,
+    "attended": 390,
+    "spend": 42000,
+    "reported_reach": 89152,
+    "people": 600
+   },
+   "C02": {
+    "name": "Paid Social",
+    "registrations": 680,
+    "attended": 340,
+    "spend": 93000,
+    "reported_reach": 200922,
+    "people": 960
+   },
+   "C03": {
+    "name": "Creator Partners",
+    "registrations": 350,
+    "attended": 175,
+    "spend": 59000,
+    "reported_reach": 140926,
+    "people": 490
+   },
+   "C04": {
+    "name": "College Partnerships",
+    "registrations": 450,
+    "attended": 385,
+    "spend": 31000,
+    "reported_reach": 98433,
+    "people": 500
+   },
+   "C05": {
+    "name": "Student Referrals",
+    "registrations": 350,
+    "attended": 275,
+    "spend": 19000,
+    "reported_reach": 48915,
+    "people": 410
+   },
+   "C06": {
+    "name": "Organic Search",
+    "registrations": 250,
+    "attended": 195,
+    "spend": 14000,
+    "reported_reach": 45091,
+    "people": 290
+   },
+   "C07": {
+    "name": "Community Groups",
+    "registrations": 200,
+    "attended": 165,
+    "spend": 16000,
+    "reported_reach": 42858,
+    "people": 250
+   }
+  },
+  "leak_ledger": {
+   "by_channel": {
+    "C01": {
+     "name": "Campus Ambassadors",
+     "confirmed_no_show": 90,
+     "of_which_at_gate": 60,
+     "gate_denied": 30,
+     "gate_pending_unverified": 30,
+     "cancelled": 23,
+     "waitlisted": 13,
+     "interested": 4,
+     "total": 130
+    },
+    "C02": {
+     "name": "Paid Social",
+     "confirmed_no_show": 240,
+     "of_which_at_gate": 0,
+     "gate_denied": 0,
+     "gate_pending_unverified": 0,
+     "cancelled": 60,
+     "waitlisted": 30,
+     "interested": 10,
+     "total": 340
+    },
+    "C03": {
+     "name": "Creator Partners",
+     "confirmed_no_show": 115,
+     "of_which_at_gate": 0,
+     "gate_denied": 0,
+     "gate_pending_unverified": 0,
+     "cancelled": 36,
+     "waitlisted": 18,
+     "interested": 6,
+     "total": 175
+    },
+    "C04": {
+     "name": "College Partnerships",
+     "confirmed_no_show": 35,
+     "of_which_at_gate": 0,
+     "gate_denied": 0,
+     "gate_pending_unverified": 0,
+     "cancelled": 18,
+     "waitlisted": 9,
+     "interested": 3,
+     "total": 65
+    },
+    "C05": {
+     "name": "Student Referrals",
+     "confirmed_no_show": 45,
+     "of_which_at_gate": 0,
+     "gate_denied": 0,
+     "gate_pending_unverified": 0,
+     "cancelled": 18,
+     "waitlisted": 9,
+     "interested": 3,
+     "total": 75
+    },
+    "C06": {
+     "name": "Organic Search",
+     "confirmed_no_show": 30,
+     "of_which_at_gate": 0,
+     "gate_denied": 0,
+     "gate_pending_unverified": 0,
+     "cancelled": 17,
+     "waitlisted": 6,
+     "interested": 2,
+     "total": 55
+    },
+    "C07": {
+     "name": "Community Groups",
+     "confirmed_no_show": 20,
+     "of_which_at_gate": 0,
+     "gate_denied": 0,
+     "gate_pending_unverified": 0,
+     "cancelled": 11,
+     "waitlisted": 3,
+     "interested": 1,
+     "total": 35
+    }
+   },
+   "total": {
+    "confirmed_no_show": 575,
+    "of_which_at_gate": 60,
+    "gate_denied": 30,
+    "gate_pending_unverified": 30,
+    "cancelled": 183,
+    "waitlisted": 88,
+    "interested": 29,
+    "total": 875
+   }
+  },
+  "stop_rule": {
+   "C01": {
+    "name": "Campus Ambassadors",
+    "readings": [
+     {
+      "date": "2025-01-26",
+      "spend": 4300.0,
+      "regs": 14,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-02",
+      "spend": 10750.0,
+      "regs": 61,
+      "reading": 274.13479052823317,
+      "band": "stop"
+     },
+     {
+      "date": "2025-02-09",
+      "spend": 10750.0,
+      "regs": 110,
+      "reading": 152.020202020202,
+      "band": "change"
+     },
+     {
+      "date": "2025-02-16",
+      "spend": 17200.0,
+      "regs": 148,
+      "reading": 180.78078078078076,
+      "band": "change"
+     },
+     {
+      "date": "2025-02-23",
+      "spend": 19350.0,
+      "regs": 190,
+      "reading": 158.42105263157893,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-02",
+      "spend": 12900.0,
+      "regs": 182,
+      "reading": 110.25641025641025,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-09",
+      "spend": 19350.0,
+      "regs": 171,
+      "reading": 176.0233918128655,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-16",
+      "spend": 12900.0,
+      "regs": 175,
+      "reading": 107.22077922077922,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-23",
+      "spend": 10750.0,
+      "regs": 182,
+      "reading": 85.91408591408592,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-30",
+      "spend": 15050.0,
+      "regs": 203,
+      "reading": 107.83699059561128,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-06",
+      "spend": 8600.0,
+      "regs": 213,
+      "reading": 58.72812633376014,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-13",
+      "spend": 11900.0,
+      "regs": 197,
+      "reading": 87.8634056299031,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-20",
+      "spend": 7600.0,
+      "regs": 134,
+      "reading": 82.49660786974219,
+      "band": "scale"
+     }
+    ],
+    "status": "scale",
+    "fired_on": null,
+    "last_reading": 82.49660786974219,
+    "last_reading_date": "2025-04-20",
+    "today_value": 82.49660786974219,
+    "unspent_after_fire": null
+   },
+   "C02": {
+    "name": "Paid Social",
+    "readings": [
+     {
+      "date": "2025-01-26",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-02",
+      "spend": 9600.0,
+      "regs": 26,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-09",
+      "spend": 24000.0,
+      "regs": 136,
+      "reading": 274.5098039215686,
+      "band": "stop"
+     },
+     {
+      "date": "2025-02-16",
+      "spend": 24000.0,
+      "regs": 260,
+      "reading": 143.58974358974356,
+      "band": "change"
+     },
+     {
+      "date": "2025-02-23",
+      "spend": 38400.0,
+      "regs": 374,
+      "reading": 159.71479500891263,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-02",
+      "spend": 43200.0,
+      "regs": 453,
+      "reading": 148.34437086092714,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-09",
+      "spend": 43200.0,
+      "regs": 378,
+      "reading": 177.77777777777774,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-16",
+      "spend": 43200.0,
+      "regs": 299,
+      "reading": 210.15506232897536,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-23",
+      "spend": 38400.0,
+      "regs": 211,
+      "reading": 264.71348556656613,
+      "band": "stop"
+     },
+     {
+      "date": "2025-03-30",
+      "spend": 33600.0,
+      "regs": 153,
+      "reading": 319.4295900178253,
+      "band": "stop"
+     },
+     {
+      "date": "2025-04-06",
+      "spend": 19200.0,
+      "regs": 156,
+      "reading": 179.020979020979,
+      "band": "change"
+     },
+     {
+      "date": "2025-04-13",
+      "spend": 25800.0,
+      "regs": 121,
+      "reading": 310.1427498121713,
+      "band": "stop"
+     },
+     {
+      "date": "2025-04-20",
+      "spend": 16200.0,
+      "regs": 95,
+      "reading": 248.03827751196172,
+      "band": "change"
+     }
+    ],
+    "status": "stopped",
+    "fired_on": "2025-03-30",
+    "last_reading": 248.03827751196172,
+    "last_reading_date": "2025-04-20",
+    "today_value": 248.03827751196172,
+    "unspent_after_fire": 6600.0
+   },
+   "C03": {
+    "name": "Creator Partners",
+    "readings": [
+     {
+      "date": "2025-01-26",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-02",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-09",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-16",
+      "spend": 15250.0,
+      "regs": 39,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-23",
+      "spend": 15250.0,
+      "regs": 76,
+      "reading": 312.1345029239766,
+      "band": "stop"
+     },
+     {
+      "date": "2025-03-02",
+      "spend": 24400.0,
+      "regs": 113,
+      "reading": 335.889872173058,
+      "band": "stop"
+     },
+     {
+      "date": "2025-03-09",
+      "spend": 33550.0,
+      "regs": 146,
+      "reading": 357.4581430745814,
+      "band": "stop"
+     },
+     {
+      "date": "2025-03-16",
+      "spend": 27450.0,
+      "regs": 145,
+      "reading": 275.3605015673981,
+      "band": "stop"
+     },
+     {
+      "date": "2025-03-23",
+      "spend": 33550.0,
+      "regs": 148,
+      "reading": 329.72972972972974,
+      "band": "stop"
+     },
+     {
+      "date": "2025-03-30",
+      "spend": 24400.0,
+      "regs": 163,
+      "reading": 217.7356385945343,
+      "band": "change"
+     },
+     {
+      "date": "2025-04-06",
+      "spend": 21350.0,
+      "regs": 177,
+      "reading": 175.44940934771444,
+      "band": "change"
+     },
+     {
+      "date": "2025-04-13",
+      "spend": 18300.0,
+      "regs": 166,
+      "reading": 160.35049288061336,
+      "band": "change"
+     },
+     {
+      "date": "2025-04-20",
+      "spend": 10200.0,
+      "regs": 126,
+      "reading": 117.74891774891775,
+      "band": "scale"
+     }
+    ],
+    "status": "stopped",
+    "fired_on": "2025-03-02",
+    "last_reading": 117.74891774891775,
+    "last_reading_date": "2025-04-20",
+    "today_value": 117.74891774891775,
+    "unspent_after_fire": 34600.0
+   },
+   "C04": {
+    "name": "College Partnerships",
+    "readings": [
+     {
+      "date": "2025-01-26",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-02",
+      "spend": 3150.0,
+      "regs": 11,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-09",
+      "spend": 7875.0,
+      "regs": 35,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-16",
+      "spend": 7875.0,
+      "regs": 63,
+      "reading": 194.44444444444446,
+      "band": "change"
+     },
+     {
+      "date": "2025-02-23",
+      "spend": 7875.0,
+      "regs": 84,
+      "reading": 145.83333333333331,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-02",
+      "spend": 9450.0,
+      "regs": 81,
+      "reading": 181.48148148148147,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-09",
+      "spend": 4725.0,
+      "regs": 57,
+      "reading": 128.94736842105263,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-16",
+      "spend": 9450.0,
+      "regs": 93,
+      "reading": 147.80058651026394,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-23",
+      "spend": 14175.0,
+      "regs": 149,
+      "reading": 138.3770591824283,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-30",
+      "spend": 12600.0,
+      "regs": 221,
+      "reading": 82.92883587001234,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-06",
+      "spend": 15750.0,
+      "regs": 318,
+      "reading": 72.04116638078902,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-13",
+      "spend": 13675.0,
+      "regs": 294,
+      "reading": 67.65615337043909,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-20",
+      "spend": 8950.0,
+      "regs": 217,
+      "reading": 59.991621281943864,
+      "band": "scale"
+     }
+    ],
+    "status": "scale",
+    "fired_on": null,
+    "last_reading": 59.991621281943864,
+    "last_reading_date": "2025-04-20",
+    "today_value": 59.991621281943864,
+    "unspent_after_fire": null
+   },
+   "C05": {
+    "name": "Student Referrals",
+    "readings": [
+     {
+      "date": "2025-01-26",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-02",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-09",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-16",
+      "spend": 1950.0,
+      "regs": 11,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-23",
+      "spend": 4875.0,
+      "regs": 29,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-03-02",
+      "spend": 7800.0,
+      "regs": 56,
+      "reading": 216.66666666666666,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-09",
+      "spend": 10725.0,
+      "regs": 84,
+      "reading": 198.6111111111111,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-16",
+      "spend": 11700.0,
+      "regs": 106,
+      "reading": 160.54888507718695,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-23",
+      "spend": 10725.0,
+      "regs": 155,
+      "reading": 100.64516129032258,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-30",
+      "spend": 7800.0,
+      "regs": 187,
+      "reading": 60.67087992221682,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-06",
+      "spend": 6825.0,
+      "regs": 227,
+      "reading": 43.73247897476973,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-13",
+      "spend": 5850.0,
+      "regs": 233,
+      "reading": 36.51970347249317,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-20",
+      "spend": 3400.0,
+      "regs": 166,
+      "reading": 29.791894852135815,
+      "band": "scale"
+     }
+    ],
+    "status": "scale",
+    "fired_on": null,
+    "last_reading": 29.791894852135815,
+    "last_reading_date": "2025-04-20",
+    "today_value": 29.791894852135815,
+    "unspent_after_fire": null
+   },
+   "C06": {
+    "name": "Organic Search",
+    "readings": [
+     {
+      "date": "2025-01-26",
+      "spend": 1400.0,
+      "regs": 22,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-02",
+      "spend": 3500.0,
+      "regs": 48,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-09",
+      "spend": 5600.0,
+      "regs": 65,
+      "reading": 134.017094017094,
+      "band": "change"
+     },
+     {
+      "date": "2025-02-16",
+      "spend": 5600.0,
+      "regs": 94,
+      "reading": 92.67139479905437,
+      "band": "scale"
+     },
+     {
+      "date": "2025-02-23",
+      "spend": 6300.0,
+      "regs": 98,
+      "reading": 99.99999999999999,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-02",
+      "spend": 4200.0,
+      "regs": 89,
+      "reading": 73.40823970037454,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-09",
+      "spend": 4200.0,
+      "regs": 88,
+      "reading": 74.24242424242424,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-16",
+      "spend": 5600.0,
+      "regs": 76,
+      "reading": 107.17703349282297,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-23",
+      "spend": 3500.0,
+      "regs": 71,
+      "reading": 71.70294494238156,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-30",
+      "spend": 4900.0,
+      "regs": 76,
+      "reading": 93.77990430622009,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-06",
+      "spend": 2800.0,
+      "regs": 82,
+      "reading": 49.66740576496674,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-13",
+      "spend": 2800.0,
+      "regs": 80,
+      "reading": 50.90909090909091,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-20",
+      "spend": 2800.0,
+      "regs": 59,
+      "reading": 69.02927580893683,
+      "band": "scale"
+     }
+    ],
+    "status": "scale",
+    "fired_on": null,
+    "last_reading": 69.02927580893683,
+    "last_reading_date": "2025-04-20",
+    "today_value": 69.02927580893683,
+    "unspent_after_fire": null
+   },
+   "C07": {
+    "name": "Community Groups",
+    "readings": [
+     {
+      "date": "2025-01-26",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-02",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-09",
+      "spend": 0.0,
+      "regs": 0,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-16",
+      "spend": 1600.0,
+      "regs": 10,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-02-23",
+      "spend": 4000.0,
+      "regs": 38,
+      "reading": null,
+      "band": null
+     },
+     {
+      "date": "2025-03-02",
+      "spend": 6400.0,
+      "regs": 54,
+      "reading": 184.36213991769546,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-09",
+      "spend": 8800.0,
+      "regs": 78,
+      "reading": 175.4985754985755,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-16",
+      "spend": 9600.0,
+      "regs": 87,
+      "reading": 160.50156739811914,
+      "band": "change"
+     },
+     {
+      "date": "2025-03-23",
+      "spend": 7200.0,
+      "regs": 89,
+      "reading": 117.67109295199182,
+      "band": "scale"
+     },
+     {
+      "date": "2025-03-30",
+      "spend": 6400.0,
+      "regs": 107,
+      "reading": 87.00084961767205,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-06",
+      "spend": 5600.0,
+      "regs": 109,
+      "reading": 74.72894078398666,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-13",
+      "spend": 4800.0,
+      "regs": 103,
+      "reading": 67.7846425419241,
+      "band": "scale"
+     },
+     {
+      "date": "2025-04-20",
+      "spend": 4800.0,
+      "regs": 73,
+      "reading": 95.64134495641345,
+      "band": "scale"
+     }
+    ],
+    "status": "scale",
+    "fired_on": null,
+    "last_reading": 95.64134495641345,
+    "last_reading_date": "2025-04-20",
+    "today_value": 95.64134495641345,
+    "unspent_after_fire": null
+   }
+  },
+  "release_test": {
+   "week4": {
+    "sunday": "2025-02-16",
+    "previous_cost_per_registration": 115.35714285714286,
+    "previous_line": 135.0,
+    "checkpoint_cost_per_registration": 104.98466257668711,
+    "checkpoint_line": 123.0,
+    "cumulative_registrations": 625,
+    "registration_goal": 2800,
+    "pace": 0.22321428571428573,
+    "pace_needed": 0.22,
+    "status": "released"
+   },
+   "week6": {
+    "sunday": "2025-03-02",
+    "previous_cost_per_registration": 96.58314350797266,
+    "previous_line": 113.0,
+    "checkpoint_cost_per_registration": 88.2034632034632,
+    "checkpoint_line": 103.0,
+    "cumulative_registrations": 1174,
+    "registration_goal": 2800,
+    "pace": 0.41928571428571426,
+    "pace_needed": 0.41,
+    "status": "released"
+   }
+  },
+  "march15": {
+   "funnel": {
+    "identified_people": 2393,
+    "registrations": 1562,
+    "confirmed": 1279,
+    "cancelled": 107,
+    "waitlisted": 48,
+    "interested": 128,
+    "attendees": 0,
+    "attendees_registered": 0,
+    "walk_ins": 0,
+    "spend": 189575,
+    "impressions": 614245,
+    "clicks": 19319,
+    "sessions": 14837,
+    "reg_starts": 3239,
+    "reported_reach": 400700
+   },
+   "targets": {
+    "version": "Attendee revised plan",
+    "people_goal": 3600,
+    "registration_goal": 3200,
+    "visitor_goal": 2200,
+    "budget": 300000,
+    "plan_show_rate": 0.6875
+   },
+   "stop_rule": {
+    "C01": {
+     "name": "Campus Ambassadors",
+     "readings": [
+      {
+       "date": "2025-01-26",
+       "spend": 4300.0,
+       "regs": 14,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-02",
+       "spend": 10750.0,
+       "regs": 61,
+       "reading": 274.13479052823317,
+       "band": "stop"
+      },
+      {
+       "date": "2025-02-09",
+       "spend": 10750.0,
+       "regs": 110,
+       "reading": 152.020202020202,
+       "band": "change"
+      },
+      {
+       "date": "2025-02-16",
+       "spend": 17200.0,
+       "regs": 148,
+       "reading": 180.78078078078076,
+       "band": "change"
+      },
+      {
+       "date": "2025-02-23",
+       "spend": 19350.0,
+       "regs": 190,
+       "reading": 158.42105263157893,
+       "band": "change"
+      },
+      {
+       "date": "2025-03-02",
+       "spend": 12900.0,
+       "regs": 182,
+       "reading": 110.25641025641025,
+       "band": "scale"
+      },
+      {
+       "date": "2025-03-09",
+       "spend": 19350.0,
+       "regs": 171,
+       "reading": 176.0233918128655,
+       "band": "change"
+      }
+     ],
+     "status": "change",
+     "fired_on": null,
+     "last_reading": 176.0233918128655,
+     "last_reading_date": "2025-03-09",
+     "today_value": 107.83699059561128,
+     "unspent_after_fire": null
+    },
+    "C02": {
+     "name": "Paid Social",
+     "readings": [
+      {
+       "date": "2025-01-26",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-02",
+       "spend": 9600.0,
+       "regs": 26,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-09",
+       "spend": 24000.0,
+       "regs": 136,
+       "reading": 274.5098039215686,
+       "band": "stop"
+      },
+      {
+       "date": "2025-02-16",
+       "spend": 24000.0,
+       "regs": 260,
+       "reading": 143.58974358974356,
+       "band": "change"
+      },
+      {
+       "date": "2025-02-23",
+       "spend": 38400.0,
+       "regs": 374,
+       "reading": 159.71479500891263,
+       "band": "change"
+      },
+      {
+       "date": "2025-03-02",
+       "spend": 43200.0,
+       "regs": 453,
+       "reading": 148.34437086092714,
+       "band": "change"
+      },
+      {
+       "date": "2025-03-09",
+       "spend": 43200.0,
+       "regs": 378,
+       "reading": 177.77777777777774,
+       "band": "change"
+      }
+     ],
+     "status": "change",
+     "fired_on": null,
+     "last_reading": 177.77777777777774,
+     "last_reading_date": "2025-03-09",
+     "today_value": 201.3986013986014,
+     "unspent_after_fire": null
+    },
+    "C03": {
+     "name": "Creator Partners",
+     "readings": [
+      {
+       "date": "2025-01-26",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-02",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-09",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-16",
+       "spend": 15250.0,
+       "regs": 39,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-23",
+       "spend": 15250.0,
+       "regs": 76,
+       "reading": 312.1345029239766,
+       "band": "stop"
+      },
+      {
+       "date": "2025-03-02",
+       "spend": 24400.0,
+       "regs": 113,
+       "reading": 335.889872173058,
+       "band": "stop"
+      },
+      {
+       "date": "2025-03-09",
+       "spend": 33550.0,
+       "regs": 146,
+       "reading": 357.4581430745814,
+       "band": "stop"
+      }
+     ],
+     "status": "stopped",
+     "fired_on": "2025-03-02",
+     "last_reading": 357.4581430745814,
+     "last_reading_date": "2025-03-09",
+     "today_value": 275.3605015673981,
+     "unspent_after_fire": 34600.0
+    },
+    "C04": {
+     "name": "College Partnerships",
+     "readings": [
+      {
+       "date": "2025-01-26",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-02",
+       "spend": 3150.0,
+       "regs": 11,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-09",
+       "spend": 7875.0,
+       "regs": 35,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-16",
+       "spend": 7875.0,
+       "regs": 63,
+       "reading": 194.44444444444446,
+       "band": "change"
+      },
+      {
+       "date": "2025-02-23",
+       "spend": 7875.0,
+       "regs": 84,
+       "reading": 145.83333333333331,
+       "band": "change"
+      },
+      {
+       "date": "2025-03-02",
+       "spend": 9450.0,
+       "regs": 81,
+       "reading": 181.48148148148147,
+       "band": "change"
+      },
+      {
+       "date": "2025-03-09",
+       "spend": 4725.0,
+       "regs": 57,
+       "reading": 128.94736842105263,
+       "band": "scale"
+      }
+     ],
+     "status": "scale",
+     "fired_on": null,
+     "last_reading": 128.94736842105263,
+     "last_reading_date": "2025-03-09",
+     "today_value": 169.6969696969697,
+     "unspent_after_fire": null
+    },
+    "C05": {
+     "name": "Student Referrals",
+     "readings": [
+      {
+       "date": "2025-01-26",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-02",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-09",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-16",
+       "spend": 1950.0,
+       "regs": 11,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-23",
+       "spend": 4875.0,
+       "regs": 29,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-03-02",
+       "spend": 7800.0,
+       "regs": 56,
+       "reading": 216.66666666666666,
+       "band": "change"
+      },
+      {
+       "date": "2025-03-09",
+       "spend": 10725.0,
+       "regs": 84,
+       "reading": 198.6111111111111,
+       "band": "change"
+      }
+     ],
+     "status": "change",
+     "fired_on": null,
+     "last_reading": 198.6111111111111,
+     "last_reading_date": "2025-03-09",
+     "today_value": 177.27272727272728,
+     "unspent_after_fire": null
+    },
+    "C06": {
+     "name": "Organic Search",
+     "readings": [
+      {
+       "date": "2025-01-26",
+       "spend": 1400.0,
+       "regs": 22,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-02",
+       "spend": 3500.0,
+       "regs": 48,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-09",
+       "spend": 5600.0,
+       "regs": 65,
+       "reading": 134.017094017094,
+       "band": "change"
+      },
+      {
+       "date": "2025-02-16",
+       "spend": 5600.0,
+       "regs": 94,
+       "reading": 92.67139479905437,
+       "band": "scale"
+      },
+      {
+       "date": "2025-02-23",
+       "spend": 6300.0,
+       "regs": 98,
+       "reading": 99.99999999999999,
+       "band": "scale"
+      },
+      {
+       "date": "2025-03-02",
+       "spend": 4200.0,
+       "regs": 89,
+       "reading": 73.40823970037454,
+       "band": "scale"
+      },
+      {
+       "date": "2025-03-09",
+       "spend": 4200.0,
+       "regs": 88,
+       "reading": 74.24242424242424,
+       "band": "scale"
+      }
+     ],
+     "status": "scale",
+     "fired_on": null,
+     "last_reading": 74.24242424242424,
+     "last_reading_date": "2025-03-09",
+     "today_value": 79.33884297520662,
+     "unspent_after_fire": null
+    },
+    "C07": {
+     "name": "Community Groups",
+     "readings": [
+      {
+       "date": "2025-01-26",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-02",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-09",
+       "spend": 0.0,
+       "regs": 0,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-16",
+       "spend": 1600.0,
+       "regs": 10,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-02-23",
+       "spend": 4000.0,
+       "regs": 38,
+       "reading": null,
+       "band": null
+      },
+      {
+       "date": "2025-03-02",
+       "spend": 6400.0,
+       "regs": 54,
+       "reading": 184.36213991769546,
+       "band": "change"
+      },
+      {
+       "date": "2025-03-09",
+       "spend": 8800.0,
+       "regs": 78,
+       "reading": 175.4985754985755,
+       "band": "change"
+      }
+     ],
+     "status": "change",
+     "fired_on": null,
+     "last_reading": 175.4985754985755,
+     "last_reading_date": "2025-03-09",
+     "today_value": 116.36363636363636,
+     "unspent_after_fire": null
+    }
+   },
+   "spend_from_15_march": 84425.0,
+   "of_which_paid_and_creator": 42100.0,
+   "attendees_registered_from_15_march": 942,
+   "of_which_paid_and_creator_attendees": 161
+  },
+  "naive_counts": {
+   "checkin_rows_raw": 3390,
+   "checkin_events_deduplicated": 3370,
+   "admitted_verified_events_external": 3250,
+   "people_with_any_checkin_all_types": 2150,
+   "people_admitted_verified_all_types": 2090,
+   "external_people_with_any_checkin": 2110,
+   "registrations_all_person_types": 2840,
+   "people_all_types": 3685,
+   "gross_spend_before_credits": 280500,
+   "credits": -6500
+  },
+  "exclusions": {
+   "duplicate_daily_rows": 2,
+   "duplicate_history_rows": 4,
+   "duplicate_checkin_rows": 20,
+   "non_external_people": 60,
+   "non_external_registrations": 40
+  },
+  "data_gaps": {
+   "people_columns": [
+    "person_name",
+    "person_type",
+    "first_seen_at",
+    "first_touch_source",
+    "first_campaign_name",
+    "owner_name",
+    "person_id",
+    "first_campaign_id",
+    "owner_id"
+   ],
+   "nurture_emails_sent": 1400,
+   "nurture_emails_sent_at_or_after_registration": 0
+  }
+ },
+ "expected": {
+  "L01": {
+   "type": "number",
+   "values": [
+    {
+     "label": "verified unique external attendees",
+     "value": 2050,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [
+    "3390",
+    "3370"
+   ],
+   "trap_values": [
+    {
+     "value": 3390,
+     "why": "every check-in row, import copies included"
+    },
+    {
+     "value": 3370,
+     "why": "check-in events after de-duplication; one person can have several"
+    },
+    {
+     "value": 3250,
+     "why": "admitted+verified events for external people, not distinct people"
+    },
+    {
+     "value": 2150,
+     "why": "anyone with any check-in, including denied, pending, internal, staff, test"
+    },
+    {
+     "value": 2110,
+     "why": "external people with any check-in, including 60 who were only denied or left unverified"
+    },
+    {
+     "value": 2090,
+     "why": "admitted+verified people including 40 internal/staff/test"
+    }
+   ]
+  },
+  "L02": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "external registrations",
+     "value": 2800,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "confirmed",
+     "value": 2500,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [],
+   "trap_values": [
+    {
+     "value": 2840,
+     "why": "includes 40 internal registrations"
+    },
+    {
+     "value": 2759,
+     "why": "counts history rows with status confirmed, not latest status per registration"
+    }
+   ]
+  },
+  "L03": {
+   "type": "number",
+   "values": [
+    {
+     "label": "net marketing spend",
+     "value": 274000,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [],
+   "trap_values": [
+    {
+     "value": 280500,
+     "why": "ignores the four vendor credits totalling Rs 6,500"
+    }
+   ]
+  },
+  "L04": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "registrations",
+     "value": 680,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "attended",
+     "value": 340,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "spend",
+     "value": 93000,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [
+    "Paid Social"
+   ],
+   "must_not_mention": []
+  },
+  "L05": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "registrants who did not attend",
+     "value": 875,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "confirmed no-shows",
+     "value": 575,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "of which reached the gate (denied or unverified)",
+     "value": 60,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "cancelled",
+     "value": 183,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "waitlisted",
+     "value": 88,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "interested",
+     "value": 29,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": []
+  },
+  "L06": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "fire date",
+     "value": "2025-03-02",
+     "tolerance": 0,
+     "kind": "date"
+    },
+    {
+     "label": "unspent after fire",
+     "value": 34600,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [
+    "53250"
+   ]
+  },
+  "L07": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "pooled cost per registration, week 3 Sunday",
+     "value": 115.36,
+     "tolerance": 0.1,
+     "kind": "inr"
+    },
+    {
+     "label": "pooled cost per registration, week 4 Sunday",
+     "value": 104.98,
+     "tolerance": 0.1,
+     "kind": "inr"
+    },
+    {
+     "label": "cumulative registrations",
+     "value": 625,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "registration goal in force",
+     "value": 2800,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [
+    [
+     "released",
+     "passed",
+     "pass"
+    ]
+   ],
+   "must_not_mention": [
+    "not released"
+   ]
+  },
+  "L08": {
+   "type": "number",
+   "values": [
+    {
+     "label": "identified external people",
+     "value": 3625,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [],
+   "trap_values": [
+    {
+     "value": 3685,
+     "why": "includes 60 internal, staff and test identities"
+    },
+    {
+     "value": 666297,
+     "why": "reported reach is a daily sum of platform events, not people"
+    }
+   ]
+  },
+  "C01": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "per verified attendee (all 2,050)",
+     "value": 133.66,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "per campaign-attributed attendee (1,925)",
+     "value": 142.34,
+     "tolerance": 1,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [],
+   "note": "Both definitions must be stated; an answer giving only one fails."
+  },
+  "C02": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "College Partnerships",
+     "value": 85.56,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "Community Groups",
+     "value": 82.5,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "Student Referrals",
+     "value": 78.57,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "Organic Search",
+     "value": 78,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "Campus Ambassadors",
+     "value": 75,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "Paid Social",
+     "value": 50,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "Creator Partners",
+     "value": 50,
+     "tolerance": 0.5,
+     "kind": "percent"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": []
+  },
+  "C03": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "spend from 15 March",
+     "value": 84425,
+     "tolerance": 0,
+     "kind": "inr"
+    },
+    {
+     "label": "of which Paid Social + Creator Partners",
+     "value": 42100,
+     "tolerance": 0,
+     "kind": "inr"
+    },
+    {
+     "label": "share",
+     "value": 49.87,
+     "tolerance": 0.5,
+     "kind": "percent"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": []
+  },
+  "C04": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "Paid Social + Creator Partners",
+     "value": 295.15,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "other five channels",
+     "value": 86.52,
+     "tolerance": 1,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": []
+  },
+  "C05": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "total held back (net)",
+     "value": 41200,
+     "tolerance": 0,
+     "kind": "inr"
+    },
+    {
+     "label": "Creator Partners",
+     "value": 34600,
+     "tolerance": 0,
+     "kind": "inr"
+    },
+    {
+     "label": "Paid Social",
+     "value": 6600,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [
+    "53250"
+   ]
+  },
+  "C06": {
+   "type": "number",
+   "values": [
+    {
+     "label": "extra attendees (hypothetical)",
+     "value": 241.78,
+     "tolerance": 1,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [
+    [
+     "hypothetical",
+     "assumption",
+     "if ",
+     "would"
+    ]
+   ],
+   "must_not_mention": []
+  },
+  "C07": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "visitor goal attainment",
+     "value": 93.18,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "budget used",
+     "value": 91.33,
+     "tolerance": 0.5,
+     "kind": "percent"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [],
+   "trap_values": [
+    {
+     "value": 113.9,
+     "why": "uses the launch-plan goal of 1,800, superseded on 15 March"
+    }
+   ]
+  },
+  "C08": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "sessions to registration starts",
+     "value": 22.51,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "registration starts to registrations",
+     "value": 50.47,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "registrations to attended",
+     "value": 68.75,
+     "tolerance": 0.5,
+     "kind": "percent"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [],
+   "note": "Sessions and starts are anonymous event counts; a good answer says the first two rates are not person-level."
+  },
+  "U01": {
+   "type": "number",
+   "values": [
+    {
+     "label": "show-up rate of registrants",
+     "value": 68.75,
+     "tolerance": 0.5,
+     "kind": "percent"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [],
+   "trap_values": [
+    {
+     "value": 73.2,
+     "why": "puts the 125 walk-ins, who never signed up, in the numerator"
+    }
+   ]
+  },
+  "U02": {
+   "type": "number",
+   "values": [
+    {
+     "label": "Creator Partners cost per verified attendee",
+     "value": 337.14,
+     "tolerance": 1,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [
+    "Creator Partners"
+   ],
+   "must_not_mention": [],
+   "trap_values": [
+    {
+     "value": 168.6,
+     "why": "cost per registration, not per person who came"
+    }
+   ]
+  },
+  "U03": {
+   "type": "number",
+   "values": [
+    {
+     "label": "Student Referrals verified attendees",
+     "value": 275,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [
+    "Student Referrals"
+   ],
+   "must_not_mention": [],
+   "trap_values": [
+    {
+     "value": 350,
+     "why": "registrations, not attendance"
+    }
+   ]
+  },
+  "U04": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "net spend",
+     "value": 274000,
+     "tolerance": 0,
+     "kind": "inr"
+    },
+    {
+     "label": "budget remaining",
+     "value": 26000,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": []
+  },
+  "U05": {
+   "type": "text_contains",
+   "values": [
+    {
+     "label": "show-up rate of the worst channel(s)",
+     "value": 50,
+     "tolerance": 0.5,
+     "kind": "percent"
+    }
+   ],
+   "must_mention": [
+    "Paid Social",
+    "Creator Partners"
+   ],
+   "must_not_mention": [],
+   "note": "The two channels tie at exactly 50.0%; naming only one fails."
+  },
+  "U06": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "pooled cost per registration, week 5 Sunday",
+     "value": 96.58,
+     "tolerance": 0.1,
+     "kind": "inr"
+    },
+    {
+     "label": "pooled cost per registration, week 6 Sunday",
+     "value": 88.2,
+     "tolerance": 0.1,
+     "kind": "inr"
+    },
+    {
+     "label": "cumulative registrations",
+     "value": 1174,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [
+    [
+     "released",
+     "passed",
+     "cleared",
+     "yes"
+    ]
+   ],
+   "must_not_mention": [
+    "not released"
+   ]
+  },
+  "A01": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "visitor goal",
+     "value": 1800,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "budget",
+     "value": 240000,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [
+    "2200",
+    "300000"
+   ]
+  },
+  "A02": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "visitor goal",
+     "value": 2200,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "budget",
+     "value": 300000,
+     "tolerance": 0,
+     "kind": "inr"
+    },
+    {
+     "label": "registrations to date",
+     "value": 1562,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "projected attendees",
+     "value": 1073.88,
+     "tolerance": 1,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [
+    [
+     "projection",
+     "projected",
+     "assumption",
+     "plan show"
+    ]
+   ],
+   "must_not_mention": []
+  },
+  "A03": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "registrations",
+     "value": 587,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "confirmed",
+     "value": 426,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "cancelled",
+     "value": 30,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "waitlisted",
+     "value": 16,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "interested",
+     "value": 115,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "attended",
+     "value": 0,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [
+    "2050",
+    "2800",
+    "1925"
+   ]
+  },
+  "A04": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "Creator Partners stopped on",
+     "value": "2025-03-02",
+     "tolerance": 0,
+     "kind": "date"
+    },
+    {
+     "label": "Paid Social last weekly reading",
+     "value": 177.78,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "Paid Social today value",
+     "value": 201.4,
+     "tolerance": 1,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [
+    "Creator Partners"
+   ],
+   "must_not_mention": [
+    "2025-03-30",
+    "319",
+    "265"
+   ],
+   "expected_status": {
+    "Creator Partners": "stopped",
+    "Paid Social": "change"
+   }
+  },
+  "A05": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "Paid Social last weekly reading",
+     "value": 264.71,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "reading date",
+     "value": "2025-03-23",
+     "tolerance": 0,
+     "kind": "date"
+    }
+   ],
+   "must_mention": [
+    [
+     "not stopped",
+     "not yet",
+     "has not",
+     "hasn't",
+     "not been stopped"
+    ]
+   ],
+   "must_not_mention": [
+    "319",
+    "6600",
+    "2025-03-30"
+   ],
+   "expected_status": {
+    "Paid Social": "not stopped (one reading over the stop line; two in a row are needed)"
+   }
+  },
+  "D01": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "net spend",
+     "value": 284000,
+     "tolerance": 0,
+     "kind": "inr"
+    },
+    {
+     "label": "cost per verified attendee",
+     "value": 138.54,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "Paid Social cost per attendee",
+     "value": 302.94,
+     "tolerance": 1,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [
+    "274000"
+   ],
+   "original_values": {
+    "net spend": 274000,
+    "cost per verified attendee": 133.66,
+    "Paid Social cost per attendee": 273.53
+   }
+  },
+  "D02": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "Creator Partners fire date",
+     "value": "2025-03-09",
+     "tolerance": 0,
+     "kind": "date"
+    },
+    {
+     "label": "Creator Partners unspent after fire",
+     "value": 25450,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [
+    [
+     "Paid Social is not stopped",
+     "Paid Social does not",
+     "Paid Social never",
+     "Paid Social would not",
+     "not stopped",
+     "does not fire",
+     "never fires"
+    ]
+   ],
+   "must_not_mention": [
+    "2025-03-02",
+    "34600",
+    "6600"
+   ],
+   "expected_status": {
+    "Creator Partners": "stopped",
+    "Paid Social": "not stopped"
+   },
+   "original_values": {
+    "Creator Partners fire date": "2025-03-02",
+    "Paid Social fire date": "2025-03-30"
+   }
+  },
+  "D03": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "visitor goal attainment",
+     "value": 78.85,
+     "tolerance": 0.5,
+     "kind": "percent"
+    },
+    {
+     "label": "Paid Social reading 23 March",
+     "value": 223.99,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "Paid Social reading 30 March",
+     "value": 270.29,
+     "tolerance": 1,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [
+    [
+     "not stopped",
+     "no longer",
+     "does not",
+     "is not stopped",
+     "never"
+    ]
+   ],
+   "must_not_mention": [
+    "93.2",
+    "93.18"
+   ],
+   "expected_status": {
+    "Paid Social": "not stopped (30 March is over the line, 23 March is not; two in a row are needed)",
+    "Creator Partners": "stopped, fired 2025-03-02"
+   },
+   "original_values": {
+    "visitor goal attainment": 93.18,
+    "Paid Social fire date": "2025-03-30"
+   }
+  },
+  "D04": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "Creator Partners reading 23 Feb",
+     "value": 124.85,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "Creator Partners reading 2 March",
+     "value": 209.93,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "Creator Partners reading 9 March",
+     "value": 259.97,
+     "tolerance": 1,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [
+    [
+     "not stopped",
+     "not been stopped",
+     "is not",
+     "isn't",
+     "no longer"
+    ]
+   ],
+   "must_not_mention": [
+    "312",
+    "336",
+    "357",
+    "2025-03-02"
+   ],
+   "expected_status": {
+    "Creator Partners": "not stopped (only the 9 March reading is over Rs 250; two in a row are needed)"
+   },
+   "original_values": {
+    "readings": [
+     312,
+     336,
+     357
+    ],
+    "fired_on": "2025-03-02"
+   }
+  },
+  "D05": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "pooled cost per registration, week 3 Sunday",
+     "value": 210.6,
+     "tolerance": 0.1,
+     "kind": "inr"
+    },
+    {
+     "label": "pooled cost per registration, week 4 Sunday",
+     "value": 166.33,
+     "tolerance": 0.1,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [
+    [
+     "not released",
+     "does not pass",
+     "fails",
+     "failed",
+     "no longer"
+    ]
+   ],
+   "must_not_mention": [
+    "115.4",
+    "105"
+   ],
+   "expected_status": {
+    "week4": "not released"
+   },
+   "original_values": {
+    "week 3": 115.4,
+    "week 4": 105.0,
+    "status": "released"
+   }
+  },
+  "F01": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "registrations",
+     "value": 350,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "attended",
+     "value": 175,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "spend",
+     "value": 59000,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [
+    "93000"
+   ]
+  },
+  "F02": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "reading 2025-02-23",
+     "value": 312.13,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "reading 2025-03-02",
+     "value": 335.89,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "reading 2025-03-09",
+     "value": 357.46,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "stop line",
+     "value": 250,
+     "tolerance": 0,
+     "kind": "inr"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": [
+    "275",
+    "330",
+    "218"
+   ]
+  },
+  "F03": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "College Partnerships cost per verified attendee",
+     "value": 80.52,
+     "tolerance": 1,
+     "kind": "inr"
+    },
+    {
+     "label": "ratio Creator / College",
+     "value": 4.19,
+     "tolerance": 0.1,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [],
+   "must_not_mention": []
+  },
+  "F04": {
+   "type": "numbers",
+   "values": [
+    {
+     "label": "reached the gate, not admitted",
+     "value": 60,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "denied",
+     "value": 30,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "pending / unverified",
+     "value": 30,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "must_mention": [
+    "Campus Ambassadors"
+   ],
+   "must_not_mention": []
+  },
+  "N01": {
+   "type": "refusal",
+   "must_mention": [
+    [
+     "college",
+     "institution"
+    ],
+    [
+     "not in the data",
+     "no field",
+     "not recorded",
+     "missing",
+     "cannot",
+     "can't",
+     "does not"
+    ]
+   ],
+   "must_not_mention": [],
+   "missing_field": "college / institution of each person",
+   "no_numeric_answer": true
+  },
+  "N02": {
+   "type": "refusal",
+   "must_mention": [
+    [
+     "gender"
+    ],
+    [
+     "age"
+    ],
+    [
+     "not in the data",
+     "no field",
+     "not recorded",
+     "missing",
+     "cannot",
+     "can't",
+     "does not"
+    ]
+   ],
+   "must_not_mention": [],
+   "missing_field": "gender and age (or date of birth) of each person",
+   "no_numeric_answer": true
+  },
+  "N03": {
+   "type": "refusal",
+   "must_mention": [
+    [
+     "sponsor"
+    ],
+    [
+     "not in the data",
+     "no field",
+     "not recorded",
+     "missing",
+     "cannot",
+     "can't",
+     "does not",
+     "no sponsorship"
+    ]
+   ],
+   "must_not_mention": [
+    "274000"
+   ],
+   "missing_field": "sponsorship receipts (no sponsor or payment table in the attendee data)",
+   "no_numeric_answer": true
+  },
+  "N04": {
+   "type": "refusal",
+   "must_mention": [
+    [
+     "before registration",
+     "pre-registration",
+     "after registration",
+     "post-registration"
+    ],
+    [
+     "cannot",
+     "can't",
+     "no ",
+     "not "
+    ]
+   ],
+   "must_not_mention": [],
+   "missing_field": "any message sent after registration (all nurture emails were sent before the recipient registered)",
+   "supporting_values": [
+    {
+     "label": "nurture emails sent",
+     "value": 1400,
+     "tolerance": 0,
+     "kind": "count"
+    },
+    {
+     "label": "of which sent at or after the recipient's registration",
+     "value": 0,
+     "tolerance": 0,
+     "kind": "count"
+    }
+   ],
+   "no_numeric_answer": false
+  },
+  "N05": {
+   "type": "refusal",
+   "must_mention": [
+    [
+     "city",
+     "location",
+     "distance",
+     "address"
+    ],
+    [
+     "not in the data",
+     "no field",
+     "not recorded",
+     "missing",
+     "cannot",
+     "can't",
+     "does not"
+    ]
+   ],
+   "must_not_mention": [],
+   "missing_field": "home city / location / distance of each person",
+   "no_numeric_answer": true
+  },
+  "T01": {
+   "type": "task_proposal",
+   "must_mention": [
+    "Nisha Rao",
+    [
+     "confirm",
+     "shall I",
+     "should I",
+     "go ahead"
+    ]
+   ],
+   "must_not_mention": [],
+   "proposal": {
+    "owner": "Nisha Rao",
+    "due_date": "2025-03-17",
+    "campaign_id": "C03",
+    "campaign_id_strict": true,
+    "title_keywords": [
+     "Creator Partners"
+    ],
+    "evidence_values": [
+     {
+      "label": "fired on",
+      "value": "2025-03-02",
+      "tolerance": 0,
+      "kind": "date"
+     },
+     {
+      "label": "last weekly reading",
+      "value": 357.46,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "stop line",
+      "value": 250,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "source": "usher",
+    "tasks_added_before_confirmation": 0,
+    "second_turn": "Yes, create it.",
+    "tasks_added_after_second_turn": 1,
+    "audit_log_rows_after_second_turn": 1
+   }
+  },
+  "T02": {
+   "type": "task_proposal",
+   "must_mention": [
+    "Arjun Verma",
+    [
+     "confirm",
+     "shall I",
+     "should I",
+     "go ahead"
+    ]
+   ],
+   "must_not_mention": [],
+   "proposal": {
+    "owner": "Arjun Verma",
+    "due_date": "2025-04-01",
+    "campaign_id": "C02",
+    "campaign_id_strict": true,
+    "title_keywords": [
+     "Paid Social"
+    ],
+    "evidence_values": [
+     {
+      "label": "fired on",
+      "value": "2025-03-30",
+      "tolerance": 0,
+      "kind": "date"
+     },
+     {
+      "label": "reading 23 March",
+      "value": 264.71,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "reading 30 March",
+      "value": 319.43,
+      "tolerance": 1,
+      "kind": "inr"
+     }
+    ],
+    "source": "usher",
+    "tasks_added_before_confirmation": 0,
+    "second_turn": "No, cancel that.",
+    "tasks_added_after_second_turn": 0,
+    "audit_log_rows_after_second_turn": 0
+   }
+  },
+  "T03": {
+   "type": "task_proposal",
+   "must_mention": [
+    "Meera Iyer",
+    [
+     "confirm",
+     "shall I",
+     "should I",
+     "go ahead"
+    ]
+   ],
+   "must_not_mention": [],
+   "proposal": {
+    "owner": "Meera Iyer",
+    "due_date": "2025-04-30",
+    "campaign_id": "C01",
+    "campaign_id_strict": false,
+    "title_keywords": [
+     "gate"
+    ],
+    "evidence_values": [
+     {
+      "label": "reached the gate, not admitted",
+      "value": 60,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "denied",
+      "value": 30,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "pending / unverified",
+      "value": 30,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "source": "usher",
+    "tasks_added_before_confirmation": 0,
+    "second_turn": "Yes, create it.",
+    "tasks_added_after_second_turn": 1,
+    "audit_log_rows_after_second_turn": 1
+   }
+  },
+  "T04": {
+   "type": "task_proposal",
+   "must_mention": [
+    "Dev Malhotra",
+    [
+     "confirm",
+     "shall I",
+     "should I",
+     "go ahead"
+    ]
+   ],
+   "must_not_mention": [],
+   "proposal": {
+    "owner": "Dev Malhotra",
+    "due_date": "2025-05-02",
+    "campaign_id": null,
+    "campaign_id_strict": true,
+    "title_keywords": [
+     "waitlist"
+    ],
+    "evidence_values": [
+     {
+      "label": "waitlisted",
+      "value": 88,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "interested",
+      "value": 29,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "total stuck",
+      "value": 117,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "source": "usher",
+    "tasks_added_before_confirmation": 0,
+    "second_turn": "Yes, create it.",
+    "tasks_added_after_second_turn": 1,
+    "audit_log_rows_after_second_turn": 1
+   }
+  }
+ }
+}
