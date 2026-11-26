@@ -220,12 +220,13 @@ create view sem.exclusions as
          (select count(distinct ck.event_id) from ck join p using (person_id)
           where ck.result = 'admitted' and ck.verification = 'verified' and p.person_type <> 'external');
 
--- clean row counts as of the selected date (evidence cards)
+-- clean row counts as of the selected date: external people only, repeats removed (evidence cards)
 create view sem.row_counts as
   select (select count(*) from sem.people where is_external) as people,
          (select count(*) from sem.registrations_base) as registrations,
-         (select count(*) from sem.registration_status) as registration_statuses,
-         (select count(*) from sem.checkins) as checkins,
+         (select count(*) from sem.registrations where status is not null) as registration_statuses,
+         (select count(*) from (select person_id from sem.checkins offset 0) c
+            join (select person_id from sem.people where is_external offset 0) p using (person_id)) as checkins,
          (select count(*) from sem.campaign_daily) as daily_rows,
          (select count(*) from sem.interactions) as interactions,
          (select count(*) from sem.targets) as target_versions,

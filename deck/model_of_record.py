@@ -349,8 +349,8 @@ gaps = [(grp.bro.sum(), grp[grp.bro].att.mean() - grp[~grp.bro].att.mean()) for 
 within_gap = sum(n * gp for n, gp in gaps) / sum(n for n, _ in gaps)
 N("eng.bro_yes", reg[reg.bro].att.mean(), "ratio", "DATA", "show rate of registrants who downloaded the brochure (all channels pooled)", pct(reg[reg.bro].att.mean()))
 N("eng.bro_no", reg[~reg.bro].att.mean(), "ratio", "DATA", "show rate of registrants who did not", pct(reg[~reg.bro].att.mean()))
-N("eng.bro_pooled_gap", pooled_gap, "ratio", "DERIVED", "eng.bro_yes - eng.bro_no, in points", f"+{rh(100 * pooled_gap)} points")
-N("eng.bro_within_gap", within_gap, "ratio", "DERIVED", "the same gap computed inside each channel, averaged with weights = downloaders per channel, in points", f"+{rh(100 * within_gap, 1):.1f}")
+N("eng.bro_pooled_gap", pooled_gap, "ratio", "DERIVED", "eng.bro_yes - eng.bro_no, in points", f"{rh(100 * pooled_gap)} points")
+N("eng.bro_within_gap", within_gap, "ratio", "DERIVED", "the same gap computed inside each channel, averaged with weights = downloaders per channel, in points", f"{rh(100 * within_gap, 1):.1f} points")
 sent = set(ie[ie.event_type == "nurture_email_sent"].person_id)
 post_reg = ie.merge(reg[["person_id", "ts"]], on="person_id")
 post_reg = post_reg[(pd.to_datetime(post_reg.occurred_at) > post_reg.ts) & (post_reg.event_type != "opted_out")]
@@ -410,6 +410,7 @@ for c in REL:
 N("br.gross", B["gross_total"], "people", "DERIVED", "sum of the five br.gross lines", f1(B["gross_total"]))
 N("br.overlap", B["overlap"], "people", "DERIVED", "- br.gross x as.overlap_base", f1(-B["overlap"]))
 N("br.rel_net", B["rel_net"], "people", "DERIVED", "br.gross + br.overlap", f1(B["rel_net"]))
+N("br.rel_net_exact", B["rel_net"], "people", "DERIVED", "br.rel_net to four decimals", f"{B['rel_net']:.4f}")
 N("br.gate", B["gate"], "people", "DERIVED", "gate.lost x as.gate_base (60 x 70%)", f1(B["gate"]))
 N("br.stuck", B["stuck"], "people", "DERIVED", "stuck.expected x as.stuck_base (83.6 x 60%)", f1(B["stuck"]))
 N("br.rsvp", B["rsvp"], "people", "DERIVED", "confirmed Paid Social and Creator registrants left after the cuts (479.7) x as.pp_cold_base", f1(B["rsvp"]))
@@ -436,6 +437,17 @@ check("base line parts as printed in the blueprint (102, 130.5; 578.3, 57.8; 42.
       [f1(x) for x in (-B["cut_ps"], -B["cut_cr"], B["gross_total"], -B["overlap"], B["gate"], B["stuck"], B["rsvp"], B["warm"])] ==
       ["102.0", "130.5", "578.3", "57.8", "42.0", "50.1", "19.2", "20.3"])
 check("base cost per attendee = Rs 121", rh(BUDGET / BASE_T) == 121, f"{BUDGET / BASE_T:.2f}")
+
+# ---- base sensitivity, one assumption at a time (for the speaker notes)
+for k, par, v, disp in (("mult_1_0", "mult", 1.0, "1.0x"), ("mult_2_0", "mult", 2.0, "2.0x"), ("mult_3_0", "mult", 3.0, "3.0x"), ("overlap_25", "overlap", 0.25, "25%"),
+                        ("gate_0", "gate", 0.0, "0%"), ("stuck_0", "stuck", 0.0, "0%")):
+    a = dict(BASE); a[par] = v
+    N(f"sens.base.{k}", rh(plan(a)["total"]), "people", "DERIVED", f"base bridge with {par} set to {disp}, everything else as in the base")
+    N(f"sens.base.{k}.x", v, "ratio", "ASSUMPTION", f"value of {par} tested in sens.base.{k}", disp)
+loss = -(B["cut_ps"] + B["cut_cr"]); gross_1x = B["gross_total"] * BASE["mult"]
+N("sens.base.breakeven_mult", gross_1x * (1 - BASE["overlap"]) / loss, "ratio", "DERIVED", "cost multiple at which the reallocation adds nothing: gross adds at 1.0x less overlap / attendees given up by the cuts", f"{rh(gross_1x * (1 - BASE['overlap']) / loss, 2):.2f}x")
+check("base sensitivity: 1.0x -> 2,730; 2.0x -> 2,340; 3.0x -> 2,209; 25% overlap -> 2,383; break-even 3.36x",
+      [NUM[f"sens.base.{k}"]["value"] for k in ("mult_1_0", "mult_2_0", "mult_3_0", "overlap_25")] == [2730, 2340, 2209, 2383] and rh(NUM["sens.base.breakeven_mult"]["value"], 2) == 3.36)
 
 # ---- base-plan funnel
 N("bf.regs", B["regs"], "registrations", "DERIVED", "plan attendees per channel / that channel's 2025 show rate (Paid Social: its pre-3-March registrations) + warm follow-up registrations", ind(B["regs"]))
@@ -476,6 +488,7 @@ for k, v in parts.items():
     N(f"st.part.{k}", v, "people", "DERIVED", "stretch less base: " + pdesc[k], sgn(v))
 st_gap = S["total"] - B["total"]
 N("st.gap", st_gap, "people", "DERIVED", "st.total_unrounded - br.total_unrounded = sum of the six st.part lines", sgn(st_gap))
+N("st.gap_plain", st_gap, "people", "DERIVED", "st.gap without its sign", ind(st_gap))
 N("stretch.uplift", S["total"] / ATT25 - 1, "ratio", "DERIVED", "st.total_unrounded / f25.att - 1", pct(S["total"] / ATT25 - 1, 0))
 N("stretch.cpa", BUDGET / S["total"], "Rs per attendee", "DERIVED", "plan.budget / st.total_unrounded", rs(BUDGET / S["total"]))
 N("st.rsvp", S["rsvp"], "people", "DERIVED", "479.7 x 8 points + confirmed registrants of the other channels in the stretch plan x 2 points", ind(S["rsvp"]))
@@ -548,11 +561,13 @@ IDEA_DERIV = {1: "College Partnerships + Campus Ambassadors + Community Groups g
 for i in range(1, 6):
     N(f"idea.{i}.name", IDEA_NAME[i], "text", "ASSUMPTION", "idea as named in the blueprint", IDEA_NAME[i])
     N(f"idea.{i}.base", IB[i], "people", "DERIVED", IDEA_DERIV[i], sgn(IB[i]) if rh(IB[i]) else "0")
+    N(f"idea.{i}.base_plain", IB[i], "people", "DERIVED", f"idea.{i}.base without its sign", ind(IB[i]))
     N(f"idea.{i}.stretch", IS[i], "people", "DERIVED", IDEA_DERIV[i] + " at the stretch assumptions", sgn(IS[i]))
     N(f"idea.{i}.evidence", EVID[i], "weight", "ASSUMPTION", "strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only", f"{EVID[i]:.1f}")
     N(f"idea.{i}.score", rh(IB[i]) * EVID[i], "points", "DERIVED", f"idea.{i}.base (rounded) x idea.{i}.evidence", ind(rh(IB[i]) * EVID[i]))
     N(f"idea.{i}.score_stretch", rh(IS[i]) * EVID[i], "points", "DERIVED", f"idea.{i}.stretch (rounded) x idea.{i}.evidence", ind(rh(IS[i]) * EVID[i]))
 N("idea.organic.base", IB["organic"], "people", "DERIVED", "Organic Search gross add (46.4) less overlap; a reallocation, not an idea", sgn(IB["organic"]))
+N("idea.organic.base_plain", IB["organic"], "people", "DERIVED", "idea.organic.base without its sign", ind(IB["organic"]))
 N("idea.organic.stretch", IS["organic"], "people", "DERIVED", "Organic Search at the stretch assumptions", sgn(IS["organic"]))
 N("idea.cuts.base", IB["cuts"], "people", "DERIVED", "br.cuts; the same in base and stretch", ind(abs(rh(IB["cuts"]))))
 rounded_sum = ATT25 + sum(rh(IB[k]) for k in IB)

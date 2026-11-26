@@ -2,7 +2,7 @@
  "meta": {
   "source_workbook": "Attendee_Dataset.xlsx",
   "script": "model_of_record.py",
-  "checks": "76 of 76 checks passed",
+  "checks": "77 of 77 checks passed",
   "note": "Every slide figure is read from this file. Labels: DATA, BENCHMARK, ASSUMPTION, DERIVED."
  },
  "numbers": {
@@ -1596,7 +1596,7 @@
    "unit": "ratio",
    "label": "DERIVED",
    "derivation": "eng.bro_yes - eng.bro_no, in points",
-   "display": "+13 points"
+   "display": "13 points"
   },
   "eng.bro_within_gap": {
    "key": "eng.bro_within_gap",
@@ -1604,7 +1604,7 @@
    "unit": "ratio",
    "label": "DERIVED",
    "derivation": "the same gap computed inside each channel, averaged with weights = downloaders per channel, in points",
-   "display": "+1.2"
+   "display": "1.2 points"
   },
   "eng.nurture_yes": {
    "key": "eng.nurture_yes",
@@ -1726,6 +1726,14 @@
    "derivation": "br.gross + br.overlap",
    "display": "520.5"
   },
+  "br.rel_net_exact": {
+   "key": "br.rel_net_exact",
+   "value": 520.4999090468106,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.rel_net to four decimals",
+   "display": "520.4999"
+  },
   "br.gate": {
    "key": "br.gate",
    "value": 42.0,
@@ -1837,6 +1845,110 @@
    "label": "DERIVED",
    "derivation": "plan.budget / base.att",
    "display": "Rs 121"
+  },
+  "sens.base.mult_1_0": {
+   "key": "sens.base.mult_1_0",
+   "value": 2730,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with mult set to 1.0x, everything else as in the base",
+   "display": "2,730"
+  },
+  "sens.base.mult_1_0.x": {
+   "key": "sens.base.mult_1_0.x",
+   "value": 1.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of mult tested in sens.base.mult_1_0",
+   "display": "1.0x"
+  },
+  "sens.base.mult_2_0": {
+   "key": "sens.base.mult_2_0",
+   "value": 2340,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with mult set to 2.0x, everything else as in the base",
+   "display": "2,340"
+  },
+  "sens.base.mult_2_0.x": {
+   "key": "sens.base.mult_2_0.x",
+   "value": 2.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of mult tested in sens.base.mult_2_0",
+   "display": "2.0x"
+  },
+  "sens.base.mult_3_0": {
+   "key": "sens.base.mult_3_0",
+   "value": 2209,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with mult set to 3.0x, everything else as in the base",
+   "display": "2,209"
+  },
+  "sens.base.mult_3_0.x": {
+   "key": "sens.base.mult_3_0.x",
+   "value": 3.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of mult tested in sens.base.mult_3_0",
+   "display": "3.0x"
+  },
+  "sens.base.overlap_25": {
+   "key": "sens.base.overlap_25",
+   "value": 2383,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with overlap set to 25%, everything else as in the base",
+   "display": "2,383"
+  },
+  "sens.base.overlap_25.x": {
+   "key": "sens.base.overlap_25.x",
+   "value": 0.25,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of overlap tested in sens.base.overlap_25",
+   "display": "25%"
+  },
+  "sens.base.gate_0": {
+   "key": "sens.base.gate_0",
+   "value": 2428,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with gate set to 0%, everything else as in the base",
+   "display": "2,428"
+  },
+  "sens.base.gate_0.x": {
+   "key": "sens.base.gate_0.x",
+   "value": 0.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of gate tested in sens.base.gate_0",
+   "display": "0%"
+  },
+  "sens.base.stuck_0": {
+   "key": "sens.base.stuck_0",
+   "value": 2420,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with stuck set to 0%, everything else as in the base",
+   "display": "2,420"
+  },
+  "sens.base.stuck_0.x": {
+   "key": "sens.base.stuck_0.x",
+   "value": 0.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of stuck tested in sens.base.stuck_0",
+   "display": "0%"
+  },
+  "sens.base.breakeven_mult": {
+   "key": "sens.base.breakeven_mult",
+   "value": 3.35794153306916,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "cost multiple at which the reallocation adds nothing: gross adds at 1.0x less overlap / attendees given up by the cuts",
+   "display": "3.36x"
   },
   "bf.regs": {
    "key": "bf.regs",
@@ -2054,6 +2166,14 @@
    "derivation": "st.total_unrounded - br.total_unrounded = sum of the six st.part lines",
    "display": "+524"
   },
+  "st.gap_plain": {
+   "key": "st.gap_plain",
+   "value": 524.1885114301185,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "st.gap without its sign",
+   "display": "524"
+  },
   "stretch.uplift": {
    "key": "stretch.uplift",
    "value": 0.46041398265128364,
@@ -2270,6 +2390,14 @@
    "derivation": "College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap",
    "display": "+348"
   },
+  "idea.1.base_plain": {
+   "key": "idea.1.base_plain",
+   "value": 348.45103686635946,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.1.base without its sign",
+   "display": "348"
+  },
   "idea.1.stretch": {
    "key": "idea.1.stretch",
    "value": 551.7141417050691,
@@ -2317,6 +2445,14 @@
    "label": "DERIVED",
    "derivation": "gate desk + stuck registrations confirmed + warm follow-up (42.0 + 50.1 + 20.3 in the base)",
    "display": "+112"
+  },
+  "idea.2.base_plain": {
+   "key": "idea.2.base_plain",
+   "value": 112.47956599210046,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.2.base without its sign",
+   "display": "112"
   },
   "idea.2.stretch": {
    "key": "idea.2.stretch",
@@ -2366,6 +2502,14 @@
    "derivation": "Student Referrals gross add (144.7 in the base) less overlap",
    "display": "+130"
   },
+  "idea.3.base_plain": {
+   "key": "idea.3.base_plain",
+   "value": 130.26315789473685,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.3.base without its sign",
+   "display": "130"
+  },
   "idea.3.stretch": {
    "key": "idea.3.stretch",
    "value": 206.25,
@@ -2412,6 +2556,14 @@
    "unit": "people",
    "label": "DERIVED",
    "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch",
+   "display": "0"
+  },
+  "idea.4.base_plain": {
+   "key": "idea.4.base_plain",
+   "value": 0.0,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.4.base without its sign",
    "display": "0"
   },
   "idea.4.stretch": {
@@ -2462,6 +2614,14 @@
    "derivation": "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch)",
    "display": "+19"
   },
+  "idea.5.base_plain": {
+   "key": "idea.5.base_plain",
+   "value": 19.18915254237288,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.5.base without its sign",
+   "display": "19"
+  },
   "idea.5.stretch": {
    "key": "idea.5.stretch",
    "value": 90.03253934382346,
@@ -2501,6 +2661,14 @@
    "label": "DERIVED",
    "derivation": "Organic Search gross add (46.4) less overlap; a reallocation, not an idea",
    "display": "+42"
+  },
+  "idea.organic.base_plain": {
+   "key": "idea.organic.base_plain",
+   "value": 41.78571428571429,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.organic.base without its sign",
+   "display": "42"
   },
   "idea.organic.stretch": {
    "key": "idea.organic.stretch",
@@ -5909,6 +6077,11 @@
    "name": "base cost per attendee = Rs 121",
    "passed": true,
    "detail": "121.46"
+  },
+  {
+   "name": "base sensitivity: 1.0x -> 2,730; 2.0x -> 2,340; 3.0x -> 2,209; 25% overlap -> 2,383; break-even 3.36x",
+   "passed": true,
+   "detail": ""
   },
   {
    "name": "base funnel: 3,013 registrations, 2,345 registered attendees, 77.8%",
