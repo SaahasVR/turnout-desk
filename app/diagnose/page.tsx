@@ -94,8 +94,7 @@ export default async function DiagnosePage({ searchParams }: { searchParams: Pro
                   {s.latched && s.spentAfterFireToAsOf != null ? `Spent after the stop, up to ${dayShort(view.asOf)}: ${inr(s.spentAfterFireToAsOf)}. ` : ''}
                   {s.latched && s.unspentAfterFire != null ? `With hindsight (all data to ${dayShort(s.latestDataDay)}): ${inr(s.unspentAfterFire)} was spent after the stop date and would not have been.` : ''}
                 </span>
-              </span>
-              <span>
+                <span className="status-action">
                 {s.latched ? (
                   live ? (
                     <ActionButton
@@ -114,6 +113,7 @@ export default async function DiagnosePage({ searchParams }: { searchParams: Pro
                     </Link>
                   )
                 ) : null}
+                </span>
               </span>
             </li>
           ))}

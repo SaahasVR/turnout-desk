@@ -327,7 +327,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
               <tbody>
                 {(doubled ?? plan).secondTrancheRange.map((r) => (
                   <tr key={r.key}>
-                    <th scope="row">{r.key === 'central' ? 'Central (used above)' : r.key === 'low' ? 'Lower cost' : r.key === 'mid' ? 'Higher cost' : 'At the stop line'}</th>
+                    <th scope="row">{r.key === 'central' ? 'Central (used above)' : r.key === 'low' ? 'Optimistic' : r.key === 'mid' ? 'Cautious' : 'Pessimistic'}</th>
                     <td className="num">{inr(r.costPerAddedAttendee)}</td>
                     <td className="num">{num(r.attendees)}</td>
                   </tr>

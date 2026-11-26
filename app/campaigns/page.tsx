@@ -126,10 +126,10 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
                     rowLabel={c.campaignName}
                     fields={[
                       { name: 'status', label: 'Status', type: 'select', value: c.status, options: CAMPAIGN_STATUSES.map((v) => ({ value: v, label: STATUS_WORDS[v] ?? v })) },
-                      { name: 'owner', label: 'Owner', type: 'text', value: c.owner, width: 14 },
-                      { name: 'plannedBudgetInr', label: 'Planned budget', type: 'int', value: c.plannedBudgetInr, min: 0, width: 10 },
+                      { name: 'owner', label: 'Owner', type: 'text', value: c.owner, width: 12 },
+                      { name: 'plannedBudgetInr', label: 'Planned budget', type: 'int', value: c.plannedBudgetInr, min: 0, width: 8 },
                       { name: 'decisionTag', label: 'Decision', type: 'select', value: c.decisionTag, options: DECISION_TAGS.map((v) => ({ value: v, label: TAG_WORDS[v] ?? v })) },
-                      { name: 'notes', label: 'Notes', type: 'text', value: c.notes, width: 22 },
+                      { name: 'notes', label: 'Notes', type: 'text', value: c.notes, width: 15 },
                     ]}
                   />
                 </tr>
