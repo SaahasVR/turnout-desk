@@ -1,0 +1,6435 @@
+{
+ "meta": {
+  "source_workbook": "Attendee_Dataset.xlsx",
+  "script": "model_of_record.py",
+  "checks": "83 of 83 checks passed",
+  "note": "Every slide figure is read from this file. Labels: DATA, BENCHMARK, ASSUMPTION, DERIVED."
+ },
+ "numbers": {
+  "y.event_year": {
+   "key": "y.event_year",
+   "value": 2025,
+   "unit": "year",
+   "label": "DATA",
+   "derivation": "Event sheet, event_starts_at",
+   "display": "2025"
+  },
+  "y.next_year": {
+   "key": "y.next_year",
+   "value": 2026,
+   "unit": "year",
+   "label": "ASSUMPTION",
+   "derivation": "the next edition is planned one year after the edition in the data",
+   "display": "2026"
+  },
+  "f25.reach": {
+   "key": "f25.reach",
+   "value": 666297,
+   "unit": "reach events",
+   "label": "DATA",
+   "derivation": "sum of reported_reach over de-duplicated Daily Marketing rows; summed over days, not unique people",
+   "display": "6,66,297"
+  },
+  "f25.reach_lakh": {
+   "key": "f25.reach_lakh",
+   "value": 6.66297,
+   "unit": "lakh reach events",
+   "label": "DERIVED",
+   "derivation": "f25.reach / 1,00,000",
+   "display": "6.66 lakh"
+  },
+  "f25.impressions": {
+   "key": "f25.impressions",
+   "value": 1029015,
+   "unit": "impressions",
+   "label": "DATA",
+   "derivation": "sum of impressions, Daily Marketing",
+   "display": "10,29,015"
+  },
+  "f25.clicks": {
+   "key": "f25.clicks",
+   "value": 32070,
+   "unit": "clicks",
+   "label": "DATA",
+   "derivation": "sum of clicks, Daily Marketing",
+   "display": "32,070"
+  },
+  "f25.sessions": {
+   "key": "f25.sessions",
+   "value": 24645,
+   "unit": "sessions",
+   "label": "DATA",
+   "derivation": "sum of landing_page_sessions, Daily Marketing",
+   "display": "24,645"
+  },
+  "f25.starts": {
+   "key": "f25.starts",
+   "value": 5548,
+   "unit": "registration starts",
+   "label": "DATA",
+   "derivation": "sum of registration_starts, Daily Marketing (anonymous counts)",
+   "display": "5,548"
+  },
+  "f25.identified": {
+   "key": "f25.identified",
+   "value": 3500,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "external people whose first touch is a campaign",
+   "display": "3,500"
+  },
+  "f25.identified_all": {
+   "key": "f25.identified_all",
+   "value": 3625,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "all external people incl. walk-ins",
+   "display": "3,625"
+  },
+  "f25.regs": {
+   "key": "f25.regs",
+   "value": 2800,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "external registrations, de-duplicated on registration_id",
+   "display": "2,800"
+  },
+  "f25.confirmed": {
+   "key": "f25.confirmed",
+   "value": 2500,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "registrations whose latest history status is confirmed",
+   "display": "2,500"
+  },
+  "f25.gate_arrivals": {
+   "key": "f25.gate_arrivals",
+   "value": 1985,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants with any check-in record",
+   "display": "1,985"
+  },
+  "f25.att_reg": {
+   "key": "f25.att_reg",
+   "value": 1925,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants with an admitted + verified check-in",
+   "display": "1,925"
+  },
+  "f25.walkins": {
+   "key": "f25.walkins",
+   "value": 125,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "admitted + verified external people with no registration",
+   "display": "125"
+  },
+  "f25.att": {
+   "key": "f25.att",
+   "value": 2050,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "unique external people with an admitted + verified check-in",
+   "display": "2,050"
+  },
+  "f25.show_per_reg": {
+   "key": "f25.show_per_reg",
+   "value": 0.6875,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "f25.att_reg / f25.regs",
+   "display": "68.8%"
+  },
+  "f25.sess_per_reach": {
+   "key": "f25.sess_per_reach",
+   "value": 0.03698800985146264,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "f25.sessions / f25.reach",
+   "display": "3.7%"
+  },
+  "f25.reg_per_start": {
+   "key": "f25.reg_per_start",
+   "value": 0.5046863734679163,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "f25.regs / f25.starts",
+   "display": "50.5%"
+  },
+  "f25.reg_per_sess": {
+   "key": "f25.reg_per_sess",
+   "value": 0.11361330898762427,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "f25.regs / f25.sessions",
+   "display": "11.4%"
+  },
+  "f25.spend": {
+   "key": "f25.spend",
+   "value": 274000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "sum of marketing_spend_inr, net of credits",
+   "display": "Rs 2,74,000"
+  },
+  "tg.budget_before": {
+   "key": "tg.budget_before",
+   "value": 240000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Targets row 1, marketing_budget_inr",
+   "display": "Rs 2,40,000"
+  },
+  "tg.budget_after": {
+   "key": "tg.budget_after",
+   "value": 300000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Targets row 2, marketing_budget_inr",
+   "display": "Rs 3,00,000"
+  },
+  "tg.raise": {
+   "key": "tg.raise",
+   "value": 60000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "tg.budget_after - tg.budget_before",
+   "display": "Rs 60,000"
+  },
+  "tg.raise_date": {
+   "key": "tg.raise_date",
+   "value": "2025-03-15",
+   "unit": "date",
+   "label": "DATA",
+   "derivation": "Targets row 2, effective_at",
+   "display": "15 March"
+  },
+  "tg.raise_date_short": {
+   "key": "tg.raise_date_short",
+   "value": "2025-03-15",
+   "unit": "date",
+   "label": "DATA",
+   "derivation": "Targets row 2, effective_at",
+   "display": "15 Mar"
+  },
+  "tg.visitor_goal": {
+   "key": "tg.visitor_goal",
+   "value": 2200,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "Targets row 2, unique_external_visitors_goal",
+   "display": "2,200"
+  },
+  "tg.reg_goal_before": {
+   "key": "tg.reg_goal_before",
+   "value": 2800,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Targets row 1, registration_goal",
+   "display": "2,800"
+  },
+  "tg.reg_goal_after": {
+   "key": "tg.reg_goal_after",
+   "value": 3200,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Targets row 2, registration_goal",
+   "display": "3,200"
+  },
+  "tg.show_before": {
+   "key": "tg.show_before",
+   "value": 0.6428571428571429,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "visitor goal / registration goal, Targets row 1 (1,800 / 2,800)",
+   "display": "64.3%"
+  },
+  "tg.show_after": {
+   "key": "tg.show_after",
+   "value": 0.6875,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "visitor goal / registration goal, Targets row 2 (2,200 / 3,200)",
+   "display": "68.75%"
+  },
+  "tg.goal_gap": {
+   "key": "tg.goal_gap",
+   "value": 150,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "tg.visitor_goal - f25.att",
+   "display": "150"
+  },
+  "ch.ca.name": {
+   "key": "ch.ca.name",
+   "value": "Campus Ambassadors",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, campaign_name",
+   "display": "Campus Ambassadors"
+  },
+  "ch.ca.audience": {
+   "key": "ch.ca.audience",
+   "value": "Students hearing about the event through peer representatives",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, target_audience",
+   "display": "Students hearing about the event through peer representatives"
+  },
+  "ch.ca.spend": {
+   "key": "ch.ca.spend",
+   "value": 42000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, Campus Ambassadors",
+   "display": "Rs 42,000"
+  },
+  "ch.ca.reach": {
+   "key": "ch.ca.reach",
+   "value": 89152,
+   "unit": "reach events",
+   "label": "DATA",
+   "derivation": "sum of reported_reach, Campus Ambassadors; summed over days, not unique people",
+   "display": "89,152"
+  },
+  "ch.ca.reach_k": {
+   "key": "ch.ca.reach_k",
+   "value": 89000,
+   "unit": "reach events",
+   "label": "DERIVED",
+   "derivation": "ch.ca.reach rounded to the nearest thousand",
+   "display": "89,000"
+  },
+  "ch.ca.sessions": {
+   "key": "ch.ca.sessions",
+   "value": 3685,
+   "unit": "sessions",
+   "label": "DATA",
+   "derivation": "sum of landing_page_sessions, Campus Ambassadors",
+   "display": "3,685"
+  },
+  "ch.ca.identified": {
+   "key": "ch.ca.identified",
+   "value": 600,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "external people whose first campaign is Campus Ambassadors",
+   "display": "600"
+  },
+  "ch.ca.regs": {
+   "key": "ch.ca.regs",
+   "value": 520,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "external registrations attributed to Campus Ambassadors",
+   "display": "520"
+  },
+  "ch.ca.confirmed": {
+   "key": "ch.ca.confirmed",
+   "value": 480,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status confirmed, Campus Ambassadors",
+   "display": "480"
+  },
+  "ch.ca.att": {
+   "key": "ch.ca.att",
+   "value": 390,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants of Campus Ambassadors with an admitted + verified check-in",
+   "display": "390"
+  },
+  "ch.ca.show": {
+   "key": "ch.ca.show",
+   "value": 0.75,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "ch.ca.att / ch.ca.regs",
+   "display": "75.0%"
+  },
+  "ch.ca.cpa": {
+   "key": "ch.ca.cpa",
+   "value": 107.6923076923077,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ch.ca.spend / ch.ca.att",
+   "display": "Rs 108"
+  },
+  "ch.ca.priority": {
+   "key": "ch.ca.priority",
+   "value": 1,
+   "unit": "rank",
+   "label": "ASSUMPTION",
+   "derivation": "priority set by cost per verified attendee and room to grow (judgement)",
+   "display": "1 grow"
+  },
+  "ch.cp.name": {
+   "key": "ch.cp.name",
+   "value": "College Partnerships",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, campaign_name",
+   "display": "College Partnerships"
+  },
+  "ch.cp.audience": {
+   "key": "ch.cp.audience",
+   "value": "College clubs and groups exploring participation together",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, target_audience",
+   "display": "College clubs and groups exploring participation together"
+  },
+  "ch.cp.spend": {
+   "key": "ch.cp.spend",
+   "value": 31000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, College Partnerships",
+   "display": "Rs 31,000"
+  },
+  "ch.cp.reach": {
+   "key": "ch.cp.reach",
+   "value": 98433,
+   "unit": "reach events",
+   "label": "DATA",
+   "derivation": "sum of reported_reach, College Partnerships; summed over days, not unique people",
+   "display": "98,433"
+  },
+  "ch.cp.reach_k": {
+   "key": "ch.cp.reach_k",
+   "value": 98000,
+   "unit": "reach events",
+   "label": "DERIVED",
+   "derivation": "ch.cp.reach rounded to the nearest thousand",
+   "display": "98,000"
+  },
+  "ch.cp.sessions": {
+   "key": "ch.cp.sessions",
+   "value": 5246,
+   "unit": "sessions",
+   "label": "DATA",
+   "derivation": "sum of landing_page_sessions, College Partnerships",
+   "display": "5,246"
+  },
+  "ch.cp.identified": {
+   "key": "ch.cp.identified",
+   "value": 500,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "external people whose first campaign is College Partnerships",
+   "display": "500"
+  },
+  "ch.cp.regs": {
+   "key": "ch.cp.regs",
+   "value": 450,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "external registrations attributed to College Partnerships",
+   "display": "450"
+  },
+  "ch.cp.confirmed": {
+   "key": "ch.cp.confirmed",
+   "value": 420,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status confirmed, College Partnerships",
+   "display": "420"
+  },
+  "ch.cp.att": {
+   "key": "ch.cp.att",
+   "value": 385,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants of College Partnerships with an admitted + verified check-in",
+   "display": "385"
+  },
+  "ch.cp.show": {
+   "key": "ch.cp.show",
+   "value": 0.8555555555555555,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "ch.cp.att / ch.cp.regs",
+   "display": "85.6%"
+  },
+  "ch.cp.cpa": {
+   "key": "ch.cp.cpa",
+   "value": 80.51948051948052,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ch.cp.spend / ch.cp.att",
+   "display": "Rs 81"
+  },
+  "ch.cp.priority": {
+   "key": "ch.cp.priority",
+   "value": 1,
+   "unit": "rank",
+   "label": "ASSUMPTION",
+   "derivation": "priority set by cost per verified attendee and room to grow (judgement)",
+   "display": "1 grow"
+  },
+  "ch.cg.name": {
+   "key": "ch.cg.name",
+   "value": "Community Groups",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, campaign_name",
+   "display": "Community Groups"
+  },
+  "ch.cg.audience": {
+   "key": "ch.cg.audience",
+   "value": "Members of student interest and community groups",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, target_audience",
+   "display": "Members of student interest and community groups"
+  },
+  "ch.cg.spend": {
+   "key": "ch.cg.spend",
+   "value": 16000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, Community Groups",
+   "display": "Rs 16,000"
+  },
+  "ch.cg.reach": {
+   "key": "ch.cg.reach",
+   "value": 42858,
+   "unit": "reach events",
+   "label": "DATA",
+   "derivation": "sum of reported_reach, Community Groups; summed over days, not unique people",
+   "display": "42,858"
+  },
+  "ch.cg.reach_k": {
+   "key": "ch.cg.reach_k",
+   "value": 43000,
+   "unit": "reach events",
+   "label": "DERIVED",
+   "derivation": "ch.cg.reach rounded to the nearest thousand",
+   "display": "43,000"
+  },
+  "ch.cg.sessions": {
+   "key": "ch.cg.sessions",
+   "value": 1898,
+   "unit": "sessions",
+   "label": "DATA",
+   "derivation": "sum of landing_page_sessions, Community Groups",
+   "display": "1,898"
+  },
+  "ch.cg.identified": {
+   "key": "ch.cg.identified",
+   "value": 250,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "external people whose first campaign is Community Groups",
+   "display": "250"
+  },
+  "ch.cg.regs": {
+   "key": "ch.cg.regs",
+   "value": 200,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "external registrations attributed to Community Groups",
+   "display": "200"
+  },
+  "ch.cg.confirmed": {
+   "key": "ch.cg.confirmed",
+   "value": 185,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status confirmed, Community Groups",
+   "display": "185"
+  },
+  "ch.cg.att": {
+   "key": "ch.cg.att",
+   "value": 165,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants of Community Groups with an admitted + verified check-in",
+   "display": "165"
+  },
+  "ch.cg.show": {
+   "key": "ch.cg.show",
+   "value": 0.825,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "ch.cg.att / ch.cg.regs",
+   "display": "82.5%"
+  },
+  "ch.cg.cpa": {
+   "key": "ch.cg.cpa",
+   "value": 96.96969696969697,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ch.cg.spend / ch.cg.att",
+   "display": "Rs 97"
+  },
+  "ch.cg.priority": {
+   "key": "ch.cg.priority",
+   "value": 1,
+   "unit": "rank",
+   "label": "ASSUMPTION",
+   "derivation": "priority set by cost per verified attendee and room to grow (judgement)",
+   "display": "1 grow"
+  },
+  "ch.sr.name": {
+   "key": "ch.sr.name",
+   "value": "Student Referrals",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, campaign_name",
+   "display": "Student Referrals"
+  },
+  "ch.sr.audience": {
+   "key": "ch.sr.audience",
+   "value": "Friends invited by already interested students",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, target_audience",
+   "display": "Friends invited by already interested students"
+  },
+  "ch.sr.spend": {
+   "key": "ch.sr.spend",
+   "value": 19000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, Student Referrals",
+   "display": "Rs 19,000"
+  },
+  "ch.sr.reach": {
+   "key": "ch.sr.reach",
+   "value": 48915,
+   "unit": "reach events",
+   "label": "DATA",
+   "derivation": "sum of reported_reach, Student Referrals; summed over days, not unique people",
+   "display": "48,915"
+  },
+  "ch.sr.reach_k": {
+   "key": "ch.sr.reach_k",
+   "value": 49000,
+   "unit": "reach events",
+   "label": "DERIVED",
+   "derivation": "ch.sr.reach rounded to the nearest thousand",
+   "display": "49,000"
+  },
+  "ch.sr.sessions": {
+   "key": "ch.sr.sessions",
+   "value": 2575,
+   "unit": "sessions",
+   "label": "DATA",
+   "derivation": "sum of landing_page_sessions, Student Referrals",
+   "display": "2,575"
+  },
+  "ch.sr.identified": {
+   "key": "ch.sr.identified",
+   "value": 410,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "external people whose first campaign is Student Referrals",
+   "display": "410"
+  },
+  "ch.sr.regs": {
+   "key": "ch.sr.regs",
+   "value": 350,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "external registrations attributed to Student Referrals",
+   "display": "350"
+  },
+  "ch.sr.confirmed": {
+   "key": "ch.sr.confirmed",
+   "value": 320,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status confirmed, Student Referrals",
+   "display": "320"
+  },
+  "ch.sr.att": {
+   "key": "ch.sr.att",
+   "value": 275,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants of Student Referrals with an admitted + verified check-in",
+   "display": "275"
+  },
+  "ch.sr.show": {
+   "key": "ch.sr.show",
+   "value": 0.7857142857142857,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "ch.sr.att / ch.sr.regs",
+   "display": "78.6%"
+  },
+  "ch.sr.cpa": {
+   "key": "ch.sr.cpa",
+   "value": 69.0909090909091,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ch.sr.spend / ch.sr.att",
+   "display": "Rs 69"
+  },
+  "ch.sr.priority": {
+   "key": "ch.sr.priority",
+   "value": 1,
+   "unit": "rank",
+   "label": "ASSUMPTION",
+   "derivation": "priority set by cost per verified attendee and room to grow (judgement)",
+   "display": "1 grow"
+  },
+  "ch.os.name": {
+   "key": "ch.os.name",
+   "value": "Organic Search",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, campaign_name",
+   "display": "Organic Search"
+  },
+  "ch.os.audience": {
+   "key": "ch.os.audience",
+   "value": "People actively searching for event information",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, target_audience",
+   "display": "People actively searching for event information"
+  },
+  "ch.os.spend": {
+   "key": "ch.os.spend",
+   "value": 14000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, Organic Search",
+   "display": "Rs 14,000"
+  },
+  "ch.os.reach": {
+   "key": "ch.os.reach",
+   "value": 45091,
+   "unit": "reach events",
+   "label": "DATA",
+   "derivation": "sum of reported_reach, Organic Search; summed over days, not unique people",
+   "display": "45,091"
+  },
+  "ch.os.reach_k": {
+   "key": "ch.os.reach_k",
+   "value": 45000,
+   "unit": "reach events",
+   "label": "DERIVED",
+   "derivation": "ch.os.reach rounded to the nearest thousand",
+   "display": "45,000"
+  },
+  "ch.os.sessions": {
+   "key": "ch.os.sessions",
+   "value": 1893,
+   "unit": "sessions",
+   "label": "DATA",
+   "derivation": "sum of landing_page_sessions, Organic Search",
+   "display": "1,893"
+  },
+  "ch.os.identified": {
+   "key": "ch.os.identified",
+   "value": 290,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "external people whose first campaign is Organic Search",
+   "display": "290"
+  },
+  "ch.os.regs": {
+   "key": "ch.os.regs",
+   "value": 250,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "external registrations attributed to Organic Search",
+   "display": "250"
+  },
+  "ch.os.confirmed": {
+   "key": "ch.os.confirmed",
+   "value": 225,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status confirmed, Organic Search",
+   "display": "225"
+  },
+  "ch.os.att": {
+   "key": "ch.os.att",
+   "value": 195,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants of Organic Search with an admitted + verified check-in",
+   "display": "195"
+  },
+  "ch.os.show": {
+   "key": "ch.os.show",
+   "value": 0.78,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "ch.os.att / ch.os.regs",
+   "display": "78.0%"
+  },
+  "ch.os.cpa": {
+   "key": "ch.os.cpa",
+   "value": 71.7948717948718,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ch.os.spend / ch.os.att",
+   "display": "Rs 72"
+  },
+  "ch.os.priority": {
+   "key": "ch.os.priority",
+   "value": 2,
+   "unit": "rank",
+   "label": "ASSUMPTION",
+   "derivation": "priority set by cost per verified attendee and room to grow (judgement)",
+   "display": "2 small pool"
+  },
+  "ch.ps.name": {
+   "key": "ch.ps.name",
+   "value": "Paid Social",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, campaign_name",
+   "display": "Paid Social"
+  },
+  "ch.ps.audience": {
+   "key": "ch.ps.audience",
+   "value": "Students discovering the event through paid social content",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, target_audience",
+   "display": "Students discovering the event through paid social content"
+  },
+  "ch.ps.spend": {
+   "key": "ch.ps.spend",
+   "value": 93000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, Paid Social",
+   "display": "Rs 93,000"
+  },
+  "ch.ps.reach": {
+   "key": "ch.ps.reach",
+   "value": 200922,
+   "unit": "reach events",
+   "label": "DATA",
+   "derivation": "sum of reported_reach, Paid Social; summed over days, not unique people",
+   "display": "2,00,922"
+  },
+  "ch.ps.reach_k": {
+   "key": "ch.ps.reach_k",
+   "value": 201000,
+   "unit": "reach events",
+   "label": "DERIVED",
+   "derivation": "ch.ps.reach rounded to the nearest thousand",
+   "display": "2,01,000"
+  },
+  "ch.ps.sessions": {
+   "key": "ch.ps.sessions",
+   "value": 5282,
+   "unit": "sessions",
+   "label": "DATA",
+   "derivation": "sum of landing_page_sessions, Paid Social",
+   "display": "5,282"
+  },
+  "ch.ps.identified": {
+   "key": "ch.ps.identified",
+   "value": 960,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "external people whose first campaign is Paid Social",
+   "display": "960"
+  },
+  "ch.ps.regs": {
+   "key": "ch.ps.regs",
+   "value": 680,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "external registrations attributed to Paid Social",
+   "display": "680"
+  },
+  "ch.ps.confirmed": {
+   "key": "ch.ps.confirmed",
+   "value": 580,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status confirmed, Paid Social",
+   "display": "580"
+  },
+  "ch.ps.att": {
+   "key": "ch.ps.att",
+   "value": 340,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants of Paid Social with an admitted + verified check-in",
+   "display": "340"
+  },
+  "ch.ps.show": {
+   "key": "ch.ps.show",
+   "value": 0.5,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "ch.ps.att / ch.ps.regs",
+   "display": "50.0%"
+  },
+  "ch.ps.cpa": {
+   "key": "ch.ps.cpa",
+   "value": 273.52941176470586,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ch.ps.spend / ch.ps.att",
+   "display": "Rs 274"
+  },
+  "ch.ps.priority": {
+   "key": "ch.ps.priority",
+   "value": 3,
+   "unit": "rank",
+   "label": "ASSUMPTION",
+   "derivation": "priority set by cost per verified attendee and room to grow (judgement)",
+   "display": "3 capped"
+  },
+  "ch.cr.name": {
+   "key": "ch.cr.name",
+   "value": "Creator Partners",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, campaign_name",
+   "display": "Creator Partners"
+  },
+  "ch.cr.audience": {
+   "key": "ch.cr.audience",
+   "value": "Students engaging with creator-led event content",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "Campaigns sheet, target_audience",
+   "display": "Students engaging with creator-led event content"
+  },
+  "ch.cr.spend": {
+   "key": "ch.cr.spend",
+   "value": 59000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, Creator Partners",
+   "display": "Rs 59,000"
+  },
+  "ch.cr.reach": {
+   "key": "ch.cr.reach",
+   "value": 140926,
+   "unit": "reach events",
+   "label": "DATA",
+   "derivation": "sum of reported_reach, Creator Partners; summed over days, not unique people",
+   "display": "1,40,926"
+  },
+  "ch.cr.reach_k": {
+   "key": "ch.cr.reach_k",
+   "value": 141000,
+   "unit": "reach events",
+   "label": "DERIVED",
+   "derivation": "ch.cr.reach rounded to the nearest thousand",
+   "display": "1,41,000"
+  },
+  "ch.cr.sessions": {
+   "key": "ch.cr.sessions",
+   "value": 4066,
+   "unit": "sessions",
+   "label": "DATA",
+   "derivation": "sum of landing_page_sessions, Creator Partners",
+   "display": "4,066"
+  },
+  "ch.cr.identified": {
+   "key": "ch.cr.identified",
+   "value": 490,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "external people whose first campaign is Creator Partners",
+   "display": "490"
+  },
+  "ch.cr.regs": {
+   "key": "ch.cr.regs",
+   "value": 350,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "external registrations attributed to Creator Partners",
+   "display": "350"
+  },
+  "ch.cr.confirmed": {
+   "key": "ch.cr.confirmed",
+   "value": 290,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status confirmed, Creator Partners",
+   "display": "290"
+  },
+  "ch.cr.att": {
+   "key": "ch.cr.att",
+   "value": 175,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "registrants of Creator Partners with an admitted + verified check-in",
+   "display": "175"
+  },
+  "ch.cr.show": {
+   "key": "ch.cr.show",
+   "value": 0.5,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "ch.cr.att / ch.cr.regs",
+   "display": "50.0%"
+  },
+  "ch.cr.cpa": {
+   "key": "ch.cr.cpa",
+   "value": 337.14285714285717,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ch.cr.spend / ch.cr.att",
+   "display": "Rs 337"
+  },
+  "ch.cr.priority": {
+   "key": "ch.cr.priority",
+   "value": 4,
+   "unit": "rank",
+   "label": "ASSUMPTION",
+   "derivation": "priority set by cost per verified attendee and room to grow (judgement)",
+   "display": "4 test only"
+  },
+  "rel.spend": {
+   "key": "rel.spend",
+   "value": 122000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, the five relationship channels (all except Paid Social and Creator Partners)",
+   "display": "Rs 1,22,000"
+  },
+  "rel.att": {
+   "key": "rel.att",
+   "value": 1410,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "verified attendees registered through the five relationship channels",
+   "display": "1,410"
+  },
+  "rel.cpa": {
+   "key": "rel.cpa",
+   "value": 86.52482269503547,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "rel.spend / rel.att",
+   "display": "Rs 86.5"
+  },
+  "rel.show": {
+   "key": "rel.show",
+   "value": 0.7966101694915254,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "rel.att / registrations of the five relationship channels",
+   "display": "79.7%"
+  },
+  "rel.show_min": {
+   "key": "rel.show_min",
+   "value": 0.75,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "lowest show rate among the five relationship channels (Campus Ambassadors)",
+   "display": "75.0%"
+  },
+  "cold.spend": {
+   "key": "cold.spend",
+   "value": 152000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend, Paid Social + Creator Partners",
+   "display": "Rs 1,52,000"
+  },
+  "cold.spend_share": {
+   "key": "cold.spend_share",
+   "value": 0.5547445255474452,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "cold.spend / f25.spend",
+   "display": "55.5%"
+  },
+  "cold.att": {
+   "key": "cold.att",
+   "value": 515,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "verified attendees registered through Paid Social + Creator Partners",
+   "display": "515"
+  },
+  "cold.att_share": {
+   "key": "cold.att_share",
+   "value": 0.25121951219512195,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "cold.att / f25.att",
+   "display": "25.1%"
+  },
+  "cold.cpa": {
+   "key": "cold.cpa",
+   "value": 295.1456310679612,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "cold.spend / cold.att",
+   "display": "Rs 295"
+  },
+  "cold.show": {
+   "key": "cold.show",
+   "value": 0.5,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "cold.att / registrations of the two channels",
+   "display": "50.0%"
+  },
+  "cost.per_verified": {
+   "key": "cost.per_verified",
+   "value": 133.65853658536585,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "f25.spend / f25.att (all verified attendees incl. walk-ins): 2,74,000 / 2,050",
+   "display": "Rs 134"
+  },
+  "cost.per_campaign": {
+   "key": "cost.per_campaign",
+   "value": 142.33766233766235,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "f25.spend / f25.att_reg (campaign-attributed attendees only): 2,74,000 / 1,925",
+   "display": "Rs 142"
+  },
+  "plan.budget": {
+   "key": "plan.budget",
+   "value": 300000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "committed budget for the next edition = the 2025 revised budget (Targets row 2)",
+   "display": "Rs 3,00,000"
+  },
+  "plan.budget_lakh": {
+   "key": "plan.budget_lakh",
+   "value": 3.0,
+   "unit": "Rs lakh",
+   "label": "DERIVED",
+   "derivation": "plan.budget / 1,00,000",
+   "display": "Rs 3 lakh"
+  },
+  "plan.budget_double": {
+   "key": "plan.budget_double",
+   "value": 600000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "2 x plan.budget",
+   "display": "Rs 6,00,000"
+  },
+  "plan.ca.spend": {
+   "key": "plan.ca.spend",
+   "value": 60000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "plan allocation for Campus Ambassadors (Proposal A section 3.4)",
+   "display": "Rs 60,000"
+  },
+  "plan.ca.change": {
+   "key": "plan.ca.change",
+   "value": 18000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.ca.spend - ch.ca.spend",
+   "display": "Rs 18,000"
+  },
+  "plan.cp.spend": {
+   "key": "plan.cp.spend",
+   "value": 56000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "plan allocation for College Partnerships (Proposal A section 3.4)",
+   "display": "Rs 56,000"
+  },
+  "plan.cp.change": {
+   "key": "plan.cp.change",
+   "value": 25000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.cp.spend - ch.cp.spend",
+   "display": "Rs 25,000"
+  },
+  "plan.cg.spend": {
+   "key": "plan.cg.spend",
+   "value": 26000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "plan allocation for Community Groups (Proposal A section 3.4)",
+   "display": "Rs 26,000"
+  },
+  "plan.cg.change": {
+   "key": "plan.cg.change",
+   "value": 10000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.cg.spend - ch.cg.spend",
+   "display": "Rs 10,000"
+  },
+  "plan.sr.spend": {
+   "key": "plan.sr.spend",
+   "value": 34000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "plan allocation for Student Referrals (Proposal A section 3.4)",
+   "display": "Rs 34,000"
+  },
+  "plan.sr.change": {
+   "key": "plan.sr.change",
+   "value": 15000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.sr.spend - ch.sr.spend",
+   "display": "Rs 15,000"
+  },
+  "plan.os.spend": {
+   "key": "plan.os.spend",
+   "value": 19000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "plan allocation for Organic Search (Proposal A section 3.4)",
+   "display": "Rs 19,000"
+  },
+  "plan.os.change": {
+   "key": "plan.os.change",
+   "value": 5000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.os.spend - ch.os.spend",
+   "display": "Rs 5,000"
+  },
+  "plan.ps.spend": {
+   "key": "plan.ps.spend",
+   "value": 52800,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "plan allocation for Paid Social (Proposal A section 3.4)",
+   "display": "Rs 52,800"
+  },
+  "plan.ps.change": {
+   "key": "plan.ps.change",
+   "value": -40200,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.ps.spend - ch.ps.spend",
+   "display": "Rs -40,200"
+  },
+  "plan.cr.spend": {
+   "key": "plan.cr.spend",
+   "value": 15000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "plan allocation for Creator Partners (Proposal A section 3.4)",
+   "display": "Rs 15,000"
+  },
+  "plan.cr.change": {
+   "key": "plan.cr.change",
+   "value": -44000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.cr.spend - ch.cr.spend",
+   "display": "Rs -44,000"
+  },
+  "plan.test_line": {
+   "key": "plan.test_line",
+   "value": 12000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "test line paid per verified arrival (idea 5); counted as zero attendees in the base",
+   "display": "Rs 12,000"
+  },
+  "plan.showup_ops": {
+   "key": "plan.showup_ops",
+   "value": 15000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "show-up operations: gate desk, rosters, follow-up, messaging",
+   "display": "Rs 15,000"
+  },
+  "plan.reserve": {
+   "key": "plan.reserve",
+   "value": 10200,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "reserve, unallocated at the start",
+   "display": "Rs 10,200"
+  },
+  "plan.channel_lines": {
+   "key": "plan.channel_lines",
+   "value": 262800,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "sum of the seven channel lines",
+   "display": "Rs 2,62,800"
+  },
+  "plan.other_lines": {
+   "key": "plan.other_lines",
+   "value": 37200,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.test_line + plan.showup_ops + plan.reserve",
+   "display": "Rs 37,200"
+  },
+  "plan.freed": {
+   "key": "plan.freed",
+   "value": 84200,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "2025 spend less plan spend in Paid Social and Creator Partners (40,200 + 44,000)",
+   "display": "Rs 84,200"
+  },
+  "as.mult_base": {
+   "key": "as.mult_base",
+   "value": 1.5,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "added relationship-channel spend costs 1.5 x the 2025 average per attendee (diminishing returns)",
+   "display": "1.5x"
+  },
+  "as.mult_stretch": {
+   "key": "as.mult_stretch",
+   "value": 1.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "stretch: added spend holds the 2025 average cost",
+   "display": "1.0x"
+  },
+  "as.overlap_base": {
+   "key": "as.overlap_base",
+   "value": 0.1,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "share of added relationship-channel attendees removed as overlap (same student reached twice)",
+   "display": "10%"
+  },
+  "as.overlap_stretch": {
+   "key": "as.overlap_stretch",
+   "value": 0.05,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "stretch overlap",
+   "display": "5%"
+  },
+  "as.gate_base": {
+   "key": "as.gate_base",
+   "value": 0.7,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "share of the gate losses a staffed desk recovers",
+   "display": "70%"
+  },
+  "as.gate_stretch": {
+   "key": "as.gate_stretch",
+   "value": 0.9,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "stretch gate recovery",
+   "display": "90%"
+  },
+  "as.stuck_base": {
+   "key": "as.stuck_base",
+   "value": 0.6,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "share of expected attendance realised from stuck registrations once confirmed",
+   "display": "60%"
+  },
+  "as.stuck_stretch": {
+   "key": "as.stuck_stretch",
+   "value": 0.9,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "stretch realisation on stuck registrations",
+   "display": "90%"
+  },
+  "as.pp_cold_base": {
+   "key": "as.pp_cold_base",
+   "value": 0.04,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "show-up lift from the 3-days-before prompt on Paid Social and Creator registrants (benchmark-anchored: Milkman et al. 2011, +4.0 points)",
+   "display": "4 points"
+  },
+  "as.pp_cold_stretch": {
+   "key": "as.pp_cold_stretch",
+   "value": 0.08,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "stretch lift on Paid Social and Creator registrants (benchmark only)",
+   "display": "8 points"
+  },
+  "as.pp_rel_stretch": {
+   "key": "as.pp_rel_stretch",
+   "value": 0.02,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "stretch lift on everyone else (benchmark only)",
+   "display": "2 points"
+  },
+  "as.warm_base": {
+   "key": "as.warm_base",
+   "value": 0.1,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "share of warm non-registrants who register after a personal follow-up",
+   "display": "10%"
+  },
+  "as.warm_stretch": {
+   "key": "as.warm_stretch",
+   "value": 0.2,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "stretch conversion of warm non-registrants",
+   "display": "20%"
+  },
+  "as.bounty_price": {
+   "key": "as.bounty_price",
+   "value": 130,
+   "unit": "Rs per verified arrival",
+   "label": "ASSUMPTION",
+   "derivation": "fixed price paid per verified arrival on the test line (= the scale line)",
+   "display": "Rs 130"
+  },
+  "as.ps_cut_date": {
+   "key": "as.ps_cut_date",
+   "value": "2025-03-03",
+   "unit": "date",
+   "label": "ASSUMPTION",
+   "derivation": "Paid Social is capped at what it had spent before this date in 2025",
+   "display": "3 March"
+  },
+  "ps.early_spend": {
+   "key": "ps.early_spend",
+   "value": 52800,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Paid Social net spend dated before as.ps_cut_date",
+   "display": "Rs 52,800"
+  },
+  "ps.early_att": {
+   "key": "ps.early_att",
+   "value": 238,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "attendees from Paid Social registrations dated before as.ps_cut_date",
+   "display": "238"
+  },
+  "ps.early_cpa": {
+   "key": "ps.early_cpa",
+   "value": 221.84873949579833,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ps.early_spend / ps.early_att",
+   "display": "Rs 222"
+  },
+  "ps.late_spend": {
+   "key": "ps.late_spend",
+   "value": 40200,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Paid Social net spend dated from as.ps_cut_date",
+   "display": "Rs 40,200"
+  },
+  "ps.late_att": {
+   "key": "ps.late_att",
+   "value": 102,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "attendees from Paid Social registrations dated from as.ps_cut_date",
+   "display": "102"
+  },
+  "ps.late_cpa": {
+   "key": "ps.late_cpa",
+   "value": 394.11764705882354,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "ps.late_spend / ps.late_att",
+   "display": "Rs 394"
+  },
+  "gate.lost": {
+   "key": "gate.lost",
+   "value": 60,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "people with a check-in record but no admitted + verified check-in",
+   "display": "60"
+  },
+  "gate.lost_denied": {
+   "key": "gate.lost_denied",
+   "value": 30,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "of gate.lost: denied and never admitted",
+   "display": "30"
+  },
+  "gate.lost_pending": {
+   "key": "gate.lost_pending",
+   "value": 30,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "of gate.lost: left pending and unverified",
+   "display": "30"
+  },
+  "gate.unresolved_rate": {
+   "key": "gate.unresolved_rate",
+   "value": 0.030226700251889168,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "gate.lost / f25.gate_arrivals (60 / 1,985)",
+   "display": "3.0%"
+  },
+  "gate.lost_channel": {
+   "key": "gate.lost_channel",
+   "value": "Campus Ambassadors",
+   "unit": "text",
+   "label": "DATA",
+   "derivation": "channels of the registrants lost at the gate",
+   "display": "Campus Ambassadors"
+  },
+  "stuck.waitlisted": {
+   "key": "stuck.waitlisted",
+   "value": 88,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status waitlisted",
+   "display": "88"
+  },
+  "stuck.interested": {
+   "key": "stuck.interested",
+   "value": 29,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status interested",
+   "display": "29"
+  },
+  "stuck.total": {
+   "key": "stuck.total",
+   "value": 117,
+   "unit": "registrations",
+   "label": "DERIVED",
+   "derivation": "stuck.waitlisted + stuck.interested",
+   "display": "117"
+  },
+  "stuck.attended": {
+   "key": "stuck.attended",
+   "value": 0,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "of the stuck registrations, how many attended",
+   "display": "0"
+  },
+  "stuck.expected": {
+   "key": "stuck.expected",
+   "value": 83.55693538365952,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "stuck registrations x their channel's show rate per confirmed registration",
+   "display": "83.6"
+  },
+  "warm.nonreg": {
+   "key": "warm.nonreg",
+   "value": 700,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "identified campaign people who never registered",
+   "display": "700"
+  },
+  "warm.pool": {
+   "key": "warm.pool",
+   "value": 293,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "non-registrants who started the form or took the brochure and did not opt out",
+   "display": "293"
+  },
+  "warm.show": {
+   "key": "warm.show",
+   "value": 0.6943824150820738,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "channel-weighted 2025 show rate per registration for the warm pool",
+   "display": "69.4%"
+  },
+  "ref.k_min": {
+   "key": "ref.k_min",
+   "value": 0.016817593790426907,
+   "unit": "ratio",
+   "label": "DATA",
+   "derivation": "lowest weekly value of referral registrations / prior registrants of other channels",
+   "display": "0.017"
+  },
+  "ref.k_max": {
+   "key": "ref.k_max",
+   "value": 0.04499664204163868,
+   "unit": "ratio",
+   "label": "DATA",
+   "derivation": "highest weekly value of referral registrations / prior registrants of other channels",
+   "display": "0.045"
+  },
+  "ref.k_season": {
+   "key": "ref.k_season",
+   "value": 0.14285714285714285,
+   "unit": "ratio",
+   "label": "DATA",
+   "derivation": "referral registrations / registrations of other channels, whole season (350 / 2,450)",
+   "display": "0.143"
+  },
+  "eng.bro_yes": {
+   "key": "eng.bro_yes",
+   "value": 0.7471647765176784,
+   "unit": "ratio",
+   "label": "DATA",
+   "derivation": "show rate of registrants who downloaded the brochure (all channels pooled)",
+   "display": "74.7%"
+  },
+  "eng.bro_no": {
+   "key": "eng.bro_no",
+   "value": 0.6187548039969254,
+   "unit": "ratio",
+   "label": "DATA",
+   "derivation": "show rate of registrants who did not",
+   "display": "61.9%"
+  },
+  "eng.bro_pooled_gap": {
+   "key": "eng.bro_pooled_gap",
+   "value": 0.12840997252075304,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "eng.bro_yes - eng.bro_no, in points",
+   "display": "13 points"
+  },
+  "eng.bro_within_gap": {
+   "key": "eng.bro_within_gap",
+   "value": 0.01199318357053908,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "the same gap computed inside each channel, averaged with weights = downloaders per channel, in points",
+   "display": "1.2 points"
+  },
+  "eng.nurture_yes": {
+   "key": "eng.nurture_yes",
+   "value": 0.69,
+   "unit": "ratio",
+   "label": "DATA",
+   "derivation": "show rate of registrants who had been sent the nurture email (always before registration)",
+   "display": "69.0%"
+  },
+  "eng.nurture_no": {
+   "key": "eng.nurture_no",
+   "value": 0.6866666666666666,
+   "unit": "ratio",
+   "label": "DATA",
+   "derivation": "show rate of registrants who had not",
+   "display": "68.7%"
+  },
+  "eng.post_reg_events": {
+   "key": "eng.post_reg_events",
+   "value": 0,
+   "unit": "events",
+   "label": "DATA",
+   "derivation": "engagement events (other than opt-outs) recorded after the person's registration: the data holds no reminder after registration",
+   "display": "0"
+  },
+  "br.start": {
+   "key": "br.start",
+   "value": 2050,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "f25.att",
+   "display": "2,050"
+  },
+  "br.cut_ps": {
+   "key": "br.cut_ps",
+   "value": -102.0,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "Paid Social capped at its pre-3-March spend: the attendees its later registrations produced are given up",
+   "display": "102.0"
+  },
+  "br.cut_cr": {
+   "key": "br.cut_cr",
+   "value": -130.50847457627117,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "Creator Partners cut by Rs 44,000 at its 2025 cost per attendee (44,000 / 337.1)",
+   "display": "130.5"
+  },
+  "br.cuts": {
+   "key": "br.cuts",
+   "value": -232.50847457627117,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.cut_ps + br.cut_cr",
+   "display": "-232.5"
+  },
+  "br.gross.ca": {
+   "key": "br.gross.ca",
+   "value": 111.42857142857142,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "added spend / (2025 cost per attendee x as.mult_base): 18000 / (107.7 x 1.5)",
+   "display": "111.4"
+  },
+  "br.gross.cp": {
+   "key": "br.gross.cp",
+   "value": 206.98924731182794,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "added spend / (2025 cost per attendee x as.mult_base): 25000 / (80.5 x 1.5)",
+   "display": "207.0"
+  },
+  "br.gross.cg": {
+   "key": "br.gross.cg",
+   "value": 68.75000000000001,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "added spend / (2025 cost per attendee x as.mult_base): 10000 / (97.0 x 1.5)",
+   "display": "68.8"
+  },
+  "br.gross.sr": {
+   "key": "br.gross.sr",
+   "value": 144.73684210526315,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "added spend / (2025 cost per attendee x as.mult_base): 15000 / (69.1 x 1.5)",
+   "display": "144.7"
+  },
+  "br.gross.os": {
+   "key": "br.gross.os",
+   "value": 46.42857142857143,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "added spend / (2025 cost per attendee x as.mult_base): 5000 / (71.8 x 1.5)",
+   "display": "46.4"
+  },
+  "br.gross": {
+   "key": "br.gross",
+   "value": 578.333232274234,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "sum of the five br.gross lines",
+   "display": "578.3"
+  },
+  "br.overlap": {
+   "key": "br.overlap",
+   "value": -57.8333232274234,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "- br.gross x as.overlap_base",
+   "display": "57.8"
+  },
+  "br.rel_net": {
+   "key": "br.rel_net",
+   "value": 520.4999090468106,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.gross + br.overlap",
+   "display": "520.5"
+  },
+  "br.rel_net_exact": {
+   "key": "br.rel_net_exact",
+   "value": 520.4999090468106,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.rel_net to four decimals",
+   "display": "520.4999"
+  },
+  "br.gate": {
+   "key": "br.gate",
+   "value": 42.0,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "gate.lost x as.gate_base (60 x 70%)",
+   "display": "42.0"
+  },
+  "br.stuck": {
+   "key": "br.stuck",
+   "value": 50.13416123019571,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "stuck.expected x as.stuck_base (83.6 x 60%)",
+   "display": "50.1"
+  },
+  "br.rsvp": {
+   "key": "br.rsvp",
+   "value": 19.18915254237288,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "confirmed Paid Social and Creator registrants left after the cuts (479.7) x as.pp_cold_base",
+   "display": "19.2"
+  },
+  "br.rsvp_pool": {
+   "key": "br.rsvp_pool",
+   "value": 479.728813559322,
+   "unit": "registrations",
+   "label": "DERIVED",
+   "derivation": "Paid Social confirmed before 3 March (406) + Creator confirmed scaled to the Rs 15,000 line (290 x 15,000 / 59,000)",
+   "display": "480"
+  },
+  "br.warm": {
+   "key": "br.warm",
+   "value": 20.345404761904764,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "warm.pool x as.warm_base x warm.show (293 x 10% x 69.4%)",
+   "display": "20.3"
+  },
+  "br.leakfix": {
+   "key": "br.leakfix",
+   "value": 131.66871853447336,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.gate + br.stuck + br.rsvp + br.warm",
+   "display": "131.7"
+  },
+  "br.total_unrounded": {
+   "key": "br.total_unrounded",
+   "value": 2469.660153005013,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.start + br.cuts + br.rel_net + br.leakfix, before rounding",
+   "display": "2,469.7"
+  },
+  "base.att": {
+   "key": "base.att",
+   "value": 2470,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.total_unrounded (2469.7) rounded to a whole person",
+   "display": "2,470"
+  },
+  "br.print.cuts": {
+   "key": "br.print.cuts",
+   "value": -233,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.cuts (-232.51) as printed",
+   "display": "233"
+  },
+  "br.print.rel": {
+   "key": "br.print.rel",
+   "value": 521,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.rel_net (520.4999) as printed; the three printed lines are rounded so that they add to base.att (largest-remainder rounding), which takes this line up from 520.50",
+   "display": "521"
+  },
+  "br.print.leak": {
+   "key": "br.print.leak",
+   "value": 132,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.leakfix (131.67) as printed",
+   "display": "132"
+  },
+  "base.uplift": {
+   "key": "base.uplift",
+   "value": 0.20471226975854284,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "br.total_unrounded / f25.att - 1",
+   "display": "20%"
+  },
+  "base.added": {
+   "key": "base.added",
+   "value": 420,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base.att - f25.att",
+   "display": "420"
+  },
+  "base.cpa": {
+   "key": "base.cpa",
+   "value": 121.4574898785425,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "plan.budget / base.att",
+   "display": "Rs 121"
+  },
+  "sens.base.mult_1_0": {
+   "key": "sens.base.mult_1_0",
+   "value": 2730,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with mult set to 1.0x, everything else as in the base",
+   "display": "2,730"
+  },
+  "sens.base.mult_1_0.x": {
+   "key": "sens.base.mult_1_0.x",
+   "value": 1.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of mult tested in sens.base.mult_1_0",
+   "display": "1.0x"
+  },
+  "sens.base.mult_2_0": {
+   "key": "sens.base.mult_2_0",
+   "value": 2340,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with mult set to 2.0x, everything else as in the base",
+   "display": "2,340"
+  },
+  "sens.base.mult_2_0.x": {
+   "key": "sens.base.mult_2_0.x",
+   "value": 2.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of mult tested in sens.base.mult_2_0",
+   "display": "2.0x"
+  },
+  "sens.base.mult_3_0": {
+   "key": "sens.base.mult_3_0",
+   "value": 2209,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with mult set to 3.0x, everything else as in the base",
+   "display": "2,209"
+  },
+  "sens.base.mult_3_0.x": {
+   "key": "sens.base.mult_3_0.x",
+   "value": 3.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of mult tested in sens.base.mult_3_0",
+   "display": "3.0x"
+  },
+  "sens.base.overlap_25": {
+   "key": "sens.base.overlap_25",
+   "value": 2383,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with overlap set to 25%, everything else as in the base",
+   "display": "2,383"
+  },
+  "sens.base.overlap_25.x": {
+   "key": "sens.base.overlap_25.x",
+   "value": 0.25,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of overlap tested in sens.base.overlap_25",
+   "display": "25%"
+  },
+  "sens.base.gate_0": {
+   "key": "sens.base.gate_0",
+   "value": 2428,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with gate set to 0%, everything else as in the base",
+   "display": "2,428"
+  },
+  "sens.base.gate_0.x": {
+   "key": "sens.base.gate_0.x",
+   "value": 0.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of gate tested in sens.base.gate_0",
+   "display": "0%"
+  },
+  "sens.base.stuck_0": {
+   "key": "sens.base.stuck_0",
+   "value": 2420,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base bridge with stuck set to 0%, everything else as in the base",
+   "display": "2,420"
+  },
+  "sens.base.stuck_0.x": {
+   "key": "sens.base.stuck_0.x",
+   "value": 0.0,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "value of stuck tested in sens.base.stuck_0",
+   "display": "0%"
+  },
+  "sens.base.breakeven_mult": {
+   "key": "sens.base.breakeven_mult",
+   "value": 3.35794153306916,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "cost multiple at which the reallocation adds nothing: gross adds at 1.0x less overlap / attendees given up by the cuts",
+   "display": "3.36x"
+  },
+  "bf.regs": {
+   "key": "bf.regs",
+   "value": 3013.100174301254,
+   "unit": "registrations",
+   "label": "DERIVED",
+   "derivation": "plan attendees per channel / that channel's 2025 show rate (Paid Social: its pre-3-March registrations) + warm follow-up registrations",
+   "display": "3,013"
+  },
+  "bf.confirmed": {
+   "key": "bf.confirmed",
+   "value": 2705.5514245222134,
+   "unit": "registrations",
+   "label": "DERIVED",
+   "derivation": "plan registrations per channel x that channel's 2025 confirmed share (excludes warm follow-up)",
+   "display": "2,706"
+  },
+  "bf.reg_att": {
+   "key": "bf.reg_att",
+   "value": 2344.660153005013,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "channel attendees + gate, stuck, prompt and warm follow-up lines",
+   "display": "2,345"
+  },
+  "bf.show": {
+   "key": "bf.show",
+   "value": 0.7781553939038041,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "bf.reg_att / bf.regs",
+   "display": "77.8%"
+  },
+  "bf.show_mix_only": {
+   "key": "bf.show_mix_only",
+   "value": 0.7416687798098871,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "channel attendees / channel registrations, before the leak fixes",
+   "display": "74.2%"
+  },
+  "bf.walkins": {
+   "key": "bf.walkins",
+   "value": 125,
+   "unit": "people",
+   "label": "ASSUMPTION",
+   "derivation": "walk-ins held at the 2025 count",
+   "display": "125"
+  },
+  "bf.plan_show": {
+   "key": "bf.plan_show",
+   "value": 0.8197809492200465,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "base.att / bf.regs (2,470 / 3,013): the next season's plan show rate, attendees incl. walk-ins per registration",
+   "display": "82.0%"
+  },
+  "bf.reach": {
+   "key": "bf.reach",
+   "value": 621267.5059245258,
+   "unit": "reach events",
+   "label": "DERIVED",
+   "derivation": "EXTRAPOLATED: plan registrations per channel x that channel's 2025 reach per registration",
+   "display": "6,21,000"
+  },
+  "bf.reach_lakh": {
+   "key": "bf.reach_lakh",
+   "value": 6.2126750592452575,
+   "unit": "lakh reach events",
+   "label": "DERIVED",
+   "derivation": "EXTRAPOLATED: bf.reach / 1,00,000",
+   "display": "6.21 lakh"
+  },
+  "bf.sessions": {
+   "key": "bf.sessions",
+   "value": 25874.519979329532,
+   "unit": "sessions",
+   "label": "DERIVED",
+   "derivation": "EXTRAPOLATED: plan registrations per channel x that channel's 2025 sessions per registration",
+   "display": "25,900"
+  },
+  "bf.starts": {
+   "key": "bf.starts",
+   "value": 5983.458666578485,
+   "unit": "registration starts",
+   "label": "DERIVED",
+   "derivation": "EXTRAPOLATED: plan registrations per channel x that channel's 2025 starts per registration",
+   "display": "6,000"
+  },
+  "bf.rel_reg_share": {
+   "key": "bf.rel_reg_share",
+   "value": 0.8096444072430325,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "share of channel registrations from the five relationship channels",
+   "display": "81%"
+  },
+  "f25.rel_reg_share": {
+   "key": "f25.rel_reg_share",
+   "value": 0.6321428571428571,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "2025 share of registrations from the five relationship channels",
+   "display": "63%"
+  },
+  "bf.rel_spend": {
+   "key": "bf.rel_spend",
+   "value": 195000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "sum of the five relationship-channel plan lines",
+   "display": "Rs 1,95,000"
+  },
+  "bf.rel_att": {
+   "key": "bf.rel_att",
+   "value": 1930.4999090468104,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rel.att + br.rel_net",
+   "display": "1,930"
+  },
+  "bf.rel_cpa": {
+   "key": "bf.rel_cpa",
+   "value": 101.01010576907086,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "bf.rel_spend / bf.rel_att",
+   "display": "Rs 101"
+  },
+  "bf.cost_ratio": {
+   "key": "bf.cost_ratio",
+   "value": 1.167411878150737,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "bf.rel_cpa / rel.cpa: the base plan's own planned cost against 2025",
+   "display": "1.17"
+  },
+  "bf.cost_ratio_pct": {
+   "key": "bf.cost_ratio_pct",
+   "value": 0.167411878150737,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "bf.cost_ratio - 1",
+   "display": "17%"
+  },
+  "st.total_unrounded": {
+   "key": "st.total_unrounded",
+   "value": 2993.8486644351315,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "the same bridge at the stretch assumptions",
+   "display": "2,993.8"
+  },
+  "stretch.att": {
+   "key": "stretch.att",
+   "value": 2990,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "st.total_unrounded (2993.8) rounded DOWN to the nearest ten and stated as 'about'",
+   "display": "2,990"
+  },
+  "st.part.rel": {
+   "key": "st.part.rel",
+   "value": 303.6249469439729,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "stretch less base: relationship channels at 1.0x cost and 5% overlap, against 1.5x and 10%",
+   "display": "+304"
+  },
+  "st.part.bounty": {
+   "key": "st.part.bounty",
+   "value": 92.3076923076923,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "stretch less base: Rs 12,000 test line fully claimed at Rs 130 per verified arrival (12,000 / 130)",
+   "display": "+92"
+  },
+  "st.part.rsvp": {
+   "key": "st.part.rsvp",
+   "value": 70.84338680145058,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "stretch less base: prompt lifts show-up 8 points (cold channels) and 2 points (others), against 4 and 0",
+   "display": "+71"
+  },
+  "st.part.stuck": {
+   "key": "st.part.stuck",
+   "value": 25.067080615097858,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "stretch less base: 90% against 60% realised on stuck registrations",
+   "display": "+25"
+  },
+  "st.part.warm": {
+   "key": "st.part.warm",
+   "value": 20.345404761904764,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "stretch less base: warm follow-up converts 20% against 10%",
+   "display": "+20"
+  },
+  "st.part.gate": {
+   "key": "st.part.gate",
+   "value": 12.0,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "stretch less base: 90% against 70% of gate losses recovered",
+   "display": "+12"
+  },
+  "st.gap": {
+   "key": "st.gap",
+   "value": 524.1885114301185,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "st.total_unrounded - br.total_unrounded = sum of the six st.part lines",
+   "display": "+524"
+  },
+  "st.gap_plain": {
+   "key": "st.gap_plain",
+   "value": 524.1885114301185,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "st.gap without its sign",
+   "display": "524"
+  },
+  "stretch.uplift": {
+   "key": "stretch.uplift",
+   "value": 0.46041398265128364,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "st.total_unrounded / f25.att - 1",
+   "display": "46%"
+  },
+  "stretch.cpa": {
+   "key": "stretch.cpa",
+   "value": 100.20546581522113,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "plan.budget / st.total_unrounded",
+   "display": "Rs 100"
+  },
+  "st.rsvp": {
+   "key": "st.rsvp",
+   "value": 90.03253934382346,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "479.7 x 8 points + confirmed registrants of the other channels in the stretch plan x 2 points",
+   "display": "90"
+  },
+  "st.bounty": {
+   "key": "st.bounty",
+   "value": 92.3076923076923,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "plan.test_line / as.bounty_price (12,000 / 130)",
+   "display": "92"
+  },
+  "t2.cost": {
+   "key": "t2.cost",
+   "value": 155,
+   "unit": "Rs per added attendee",
+   "label": "ASSUMPTION",
+   "derivation": "cost of an attendee bought with the second Rs 3 lakh: 1.8 x the relationship channels' 2025 average (rel.cpa), at about four times their 2025 spend; weakest evidence grade",
+   "display": "Rs 155"
+  },
+  "t2.cost_multiple": {
+   "key": "t2.cost_multiple",
+   "value": 1.7913934426229507,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "t2.cost / rel.cpa",
+   "display": "1.8x"
+  },
+  "t2.spend_multiple": {
+   "key": "t2.spend_multiple",
+   "value": 4.057377049180328,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "(bf.rel_spend + second Rs 3,00,000) / rel.spend",
+   "display": "about 4 times"
+  },
+  "t2.added": {
+   "key": "t2.added",
+   "value": 1935.483870967742,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "plan.budget / t2.cost (3,00,000 / 155)",
+   "display": "1,935"
+  },
+  "t2.line": {
+   "key": "t2.line",
+   "value": 4405.483870967742,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base.att + plan.budget / t2.cost = 2,470 + 3,00,000 / 155",
+   "display": "4,405"
+  },
+  "t2.att": {
+   "key": "t2.att",
+   "value": 4400,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "t2.line (4405.5) rounded to the nearest hundred and stated as 'up to about'",
+   "display": "4,400"
+  },
+  "t2.blended_cpa": {
+   "key": "t2.blended_cpa",
+   "value": 136.36363636363637,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "plan.budget_double / t2.att",
+   "display": "Rs 136"
+  },
+  "t2.sens.lo.cost": {
+   "key": "t2.sens.lo.cost",
+   "value": 144,
+   "unit": "Rs per added attendee",
+   "label": "DERIVED",
+   "derivation": "the base plan's own footing: 1.5 x rel.cpa / (1 - 10% overlap)",
+   "display": "Rs 144"
+  },
+  "t2.sens.lo.att": {
+   "key": "t2.sens.lo.att",
+   "value": 4550,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base.att + plan.budget / 144, to the nearest ten (4553)",
+   "display": "4,550"
+  },
+  "t2.sens.mid.cost": {
+   "key": "t2.sens.mid.cost",
+   "value": 155,
+   "unit": "Rs per added attendee",
+   "label": "ASSUMPTION",
+   "derivation": "t2.cost",
+   "display": "Rs 155"
+  },
+  "t2.sens.mid.att": {
+   "key": "t2.sens.mid.att",
+   "value": 4400,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "t2.att: base.att + plan.budget / 155 = 4405, stated to the nearest hundred as the headline (to the nearest ten it is 4410)",
+   "display": "4,400"
+  },
+  "t2.sens.hi.cost": {
+   "key": "t2.sens.hi.cost",
+   "value": 192,
+   "unit": "Rs per added attendee",
+   "label": "DERIVED",
+   "derivation": "twice the 2025 cost after 10% overlap: 2 x rel.cpa / 0.9",
+   "display": "Rs 192"
+  },
+  "t2.sens.hi.att": {
+   "key": "t2.sens.hi.att",
+   "value": 4030,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base.att + plan.budget / 192, to the nearest ten (4032)",
+   "display": "4,030"
+  },
+  "t2.sens.stop.cost": {
+   "key": "t2.sens.stop.cost",
+   "value": 250,
+   "unit": "Rs per added attendee",
+   "label": "ASSUMPTION",
+   "derivation": "the stop line",
+   "display": "Rs 250"
+  },
+  "t2.sens.stop.att": {
+   "key": "t2.sens.stop.att",
+   "value": 3670,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "base.att + plan.budget / 250, to the nearest ten (3670)",
+   "display": "3,670"
+  },
+  "d1.obs": {
+   "key": "d1.obs",
+   "value": 1430,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "unique verified external people admitted on day 1",
+   "display": "1,430"
+  },
+  "d1.obs_day2": {
+   "key": "d1.obs_day2",
+   "value": 1345,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "unique verified external people admitted on day 2",
+   "display": "1,345"
+  },
+  "d1.share": {
+   "key": "d1.share",
+   "value": 0.697560975609756,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "d1.obs / f25.att",
+   "display": "69.8%"
+  },
+  "d1.base": {
+   "key": "d1.base",
+   "value": 1720,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share, to the nearest ten (1723); assumes the 2025 day split",
+   "display": "1,720"
+  },
+  "d1.stretch": {
+   "key": "d1.stretch",
+   "value": 2090,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share, to the nearest ten (2088); assumes the 2025 day split",
+   "display": "2,090"
+  },
+  "d1.t2": {
+   "key": "d1.t2",
+   "value": 3070,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share, to the nearest ten (3073); assumes the 2025 day split",
+   "display": "3,070"
+  },
+  "pk.obs": {
+   "key": "pk.obs",
+   "value": 251,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "most first entries in one hour, 2025: 11:00 to 12:00 on 2025-04-12 (first verified admitted entry per external person per day, by hour)",
+   "display": "251"
+  },
+  "pk.share": {
+   "key": "pk.share",
+   "value": 0.17552447552447553,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "pk.obs / that day's first entries (251 / 1,430)",
+   "display": "17.6%"
+  },
+  "pk.base": {
+   "key": "pk.base",
+   "value": 300,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share x pk.share, to the nearest ten (302); assumes the 2025 day and hour pattern",
+   "display": "300"
+  },
+  "pk.stretch": {
+   "key": "pk.stretch",
+   "value": 370,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share x pk.share, to the nearest ten (367); assumes the 2025 day and hour pattern",
+   "display": "370"
+  },
+  "pk.t2": {
+   "key": "pk.t2",
+   "value": 540,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "rung total x d1.share x pk.share, to the nearest ten (539); assumes the 2025 day and hour pattern",
+   "display": "540"
+  },
+  "idea.1.name": {
+   "key": "idea.1.name",
+   "value": "College contingents, captains paid per verified check-in",
+   "unit": "text",
+   "label": "ASSUMPTION",
+   "derivation": "idea as named in the blueprint",
+   "display": "College contingents, captains paid per verified check-in"
+  },
+  "idea.1.base": {
+   "key": "idea.1.base",
+   "value": 348.45103686635946,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap",
+   "display": "+348"
+  },
+  "idea.1.base_plain": {
+   "key": "idea.1.base_plain",
+   "value": 348.45103686635946,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.1.base without its sign",
+   "display": "348"
+  },
+  "idea.1.stretch": {
+   "key": "idea.1.stretch",
+   "value": 551.7141417050691,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap at the stretch assumptions",
+   "display": "+552"
+  },
+  "idea.1.evidence": {
+   "key": "idea.1.evidence",
+   "value": 0.7,
+   "unit": "weight",
+   "label": "ASSUMPTION",
+   "derivation": "strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only",
+   "display": "0.7"
+  },
+  "idea.1.score": {
+   "key": "idea.1.score",
+   "value": 243.6,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.1.base (rounded) x idea.1.evidence",
+   "display": "244"
+  },
+  "idea.1.score_stretch": {
+   "key": "idea.1.score_stretch",
+   "value": 386.4,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.1.stretch (rounded) x idea.1.evidence",
+   "display": "386"
+  },
+  "idea.2.name": {
+   "key": "idea.2.name",
+   "value": "Nobody left in limbo",
+   "unit": "text",
+   "label": "ASSUMPTION",
+   "derivation": "idea as named in the blueprint",
+   "display": "Nobody left in limbo"
+  },
+  "idea.2.base": {
+   "key": "idea.2.base",
+   "value": 112.47956599210046,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "gate desk + stuck registrations confirmed + warm follow-up (42.0 + 50.1 + 20.3 in the base)",
+   "display": "+112"
+  },
+  "idea.2.base_plain": {
+   "key": "idea.2.base_plain",
+   "value": 112.47956599210046,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.2.base without its sign",
+   "display": "112"
+  },
+  "idea.2.stretch": {
+   "key": "idea.2.stretch",
+   "value": 169.8920513691031,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "gate desk + stuck registrations confirmed + warm follow-up (42.0 + 50.1 + 20.3 in the base) at the stretch assumptions",
+   "display": "+170"
+  },
+  "idea.2.evidence": {
+   "key": "idea.2.evidence",
+   "value": 1.0,
+   "unit": "weight",
+   "label": "ASSUMPTION",
+   "derivation": "strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only",
+   "display": "1.0"
+  },
+  "idea.2.score": {
+   "key": "idea.2.score",
+   "value": 112.0,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.2.base (rounded) x idea.2.evidence",
+   "display": "112"
+  },
+  "idea.2.score_stretch": {
+   "key": "idea.2.score_stretch",
+   "value": 170.0,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.2.stretch (rounded) x idea.2.evidence",
+   "display": "170"
+  },
+  "idea.3.name": {
+   "key": "idea.3.name",
+   "value": "Bring-two-friends link at confirmation",
+   "unit": "text",
+   "label": "ASSUMPTION",
+   "derivation": "idea as named in the blueprint",
+   "display": "Bring-two-friends link at confirmation"
+  },
+  "idea.3.base": {
+   "key": "idea.3.base",
+   "value": 130.26315789473685,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "Student Referrals gross add (144.7 in the base) less overlap",
+   "display": "+130"
+  },
+  "idea.3.base_plain": {
+   "key": "idea.3.base_plain",
+   "value": 130.26315789473685,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.3.base without its sign",
+   "display": "130"
+  },
+  "idea.3.stretch": {
+   "key": "idea.3.stretch",
+   "value": 206.25,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "Student Referrals gross add (144.7 in the base) less overlap at the stretch assumptions",
+   "display": "+206"
+  },
+  "idea.3.evidence": {
+   "key": "idea.3.evidence",
+   "value": 0.7,
+   "unit": "weight",
+   "label": "ASSUMPTION",
+   "derivation": "strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only",
+   "display": "0.7"
+  },
+  "idea.3.score": {
+   "key": "idea.3.score",
+   "value": 91.0,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.3.base (rounded) x idea.3.evidence",
+   "display": "91"
+  },
+  "idea.3.score_stretch": {
+   "key": "idea.3.score_stretch",
+   "value": 144.2,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.3.stretch (rounded) x idea.3.evidence",
+   "display": "144"
+  },
+  "idea.4.name": {
+   "key": "idea.4.name",
+   "value": "Commit-to-come prompt 3 days before",
+   "unit": "text",
+   "label": "ASSUMPTION",
+   "derivation": "idea as named in the blueprint",
+   "display": "Commit-to-come prompt 3 days before"
+  },
+  "idea.4.base": {
+   "key": "idea.4.base",
+   "value": 19.18915254237288,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch)",
+   "display": "+19"
+  },
+  "idea.4.base_plain": {
+   "key": "idea.4.base_plain",
+   "value": 19.18915254237288,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.4.base without its sign",
+   "display": "19"
+  },
+  "idea.4.stretch": {
+   "key": "idea.4.stretch",
+   "value": 90.03253934382346,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) at the stretch assumptions",
+   "display": "+90"
+  },
+  "idea.4.evidence": {
+   "key": "idea.4.evidence",
+   "value": 0.4,
+   "unit": "weight",
+   "label": "ASSUMPTION",
+   "derivation": "strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only",
+   "display": "0.4"
+  },
+  "idea.4.score": {
+   "key": "idea.4.score",
+   "value": 7.6000000000000005,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.4.base (rounded) x idea.4.evidence",
+   "display": "8"
+  },
+  "idea.4.score_stretch": {
+   "key": "idea.4.score_stretch",
+   "value": 36.0,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.4.stretch (rounded) x idea.4.evidence",
+   "display": "36"
+  },
+  "idea.5.name": {
+   "key": "idea.5.name",
+   "value": "Pay for people who walk in, not for reach",
+   "unit": "text",
+   "label": "ASSUMPTION",
+   "derivation": "idea as named in the blueprint",
+   "display": "Pay for people who walk in, not for reach"
+  },
+  "idea.5.base": {
+   "key": "idea.5.base",
+   "value": 0.0,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch",
+   "display": "0"
+  },
+  "idea.5.base_plain": {
+   "key": "idea.5.base_plain",
+   "value": 0.0,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.5.base without its sign",
+   "display": "0"
+  },
+  "idea.5.stretch": {
+   "key": "idea.5.stretch",
+   "value": 92.3076923076923,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch at the stretch assumptions",
+   "display": "+92"
+  },
+  "idea.5.evidence": {
+   "key": "idea.5.evidence",
+   "value": 0.4,
+   "unit": "weight",
+   "label": "ASSUMPTION",
+   "derivation": "strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only",
+   "display": "0.4"
+  },
+  "idea.5.score": {
+   "key": "idea.5.score",
+   "value": 0.0,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.5.base (rounded) x idea.5.evidence",
+   "display": "0"
+  },
+  "idea.5.score_stretch": {
+   "key": "idea.5.score_stretch",
+   "value": 36.800000000000004,
+   "unit": "points",
+   "label": "DERIVED",
+   "derivation": "idea.5.stretch (rounded) x idea.5.evidence",
+   "display": "37"
+  },
+  "idea.organic.base": {
+   "key": "idea.organic.base",
+   "value": 41.78571428571429,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "Organic Search gross add (46.4) less overlap; a reallocation, not an idea",
+   "display": "+42"
+  },
+  "idea.organic.base_plain": {
+   "key": "idea.organic.base_plain",
+   "value": 41.78571428571429,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "idea.organic.base without its sign",
+   "display": "42"
+  },
+  "idea.organic.stretch": {
+   "key": "idea.organic.stretch",
+   "value": 66.16071428571428,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "Organic Search at the stretch assumptions",
+   "display": "+66"
+  },
+  "idea.cuts.base": {
+   "key": "idea.cuts.base",
+   "value": -232.50847457627117,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "br.cuts; the same in base and stretch",
+   "display": "233"
+  },
+  "idea.check_rounded": {
+   "key": "idea.check_rounded",
+   "value": 2468,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "2,050 - 233 + 348 + 112 + 130 + 19 + 0 + 42 from the rounded lines",
+   "display": "2,468"
+  },
+  "idea.five_base": {
+   "key": "idea.five_base",
+   "value": 610.3829132955697,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "sum of the five ideas' base contributions, unrounded",
+   "display": "+610"
+  },
+  "bud.idea2_ops": {
+   "key": "bud.idea2_ops",
+   "value": 11000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "show-up operations assigned to idea 2: gate desk, rosters, follow-up calls (plan.showup_ops less the idea 4 share)",
+   "display": "Rs 11,000"
+  },
+  "bud.idea.1": {
+   "key": "bud.idea.1",
+   "value": 142000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan lines of College Partnerships + Campus Ambassadors + Community Groups (56,000 + 60,000 + 26,000)",
+   "display": "Rs 1,42,000"
+  },
+  "bud.idea.2": {
+   "key": "bud.idea.2",
+   "value": 21200,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "bud.idea2_ops + plan.reserve (11,000 + 10,200); split of the show-up operations line is an ASSUMPTION",
+   "display": "Rs 21,200"
+  },
+  "bud.idea.3": {
+   "key": "bud.idea.3",
+   "value": 34000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan line of Student Referrals",
+   "display": "Rs 34,000"
+  },
+  "bud.idea.4": {
+   "key": "bud.idea.4",
+   "value": 4000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION",
+   "display": "Rs 4,000"
+  },
+  "bud.idea.5": {
+   "key": "bud.idea.5",
+   "value": 27000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms",
+   "display": "Rs 27,000"
+  },
+  "bud.ps": {
+   "key": "bud.ps",
+   "value": 52800,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "Paid Social capped; not an idea",
+   "display": "Rs 52,800"
+  },
+  "bud.os": {
+   "key": "bud.os",
+   "value": 19000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "Organic Search; a reallocation, not an idea",
+   "display": "Rs 19,000"
+  },
+  "bud.not_idea": {
+   "key": "bud.not_idea",
+   "value": 71800,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "bud.ps + bud.os",
+   "display": "Rs 71,800"
+  },
+  "bud.outside_channels.2": {
+   "key": "bud.outside_channels.2",
+   "value": 21200,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "part of the Rs 37,200 shown against idea 2",
+   "display": "Rs 21,200"
+  },
+  "bud.outside_channels.4": {
+   "key": "bud.outside_channels.4",
+   "value": 4000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "part of the Rs 37,200 shown against idea 4",
+   "display": "Rs 4,000"
+  },
+  "bud.outside_channels.5": {
+   "key": "bud.outside_channels.5",
+   "value": 12000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "part of the Rs 37,200 shown against idea 5",
+   "display": "Rs 12,000"
+  },
+  "bud.ideas_total": {
+   "key": "bud.ideas_total",
+   "value": 228200,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "sum of the five idea budgets",
+   "display": "Rs 2,28,200"
+  },
+  "idea.1.cost_lo": {
+   "key": "idea.1.cost_lo",
+   "value": 120.7792207792208,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "lowest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost)",
+   "display": "Rs 121"
+  },
+  "idea.1.cost_hi": {
+   "key": "idea.1.cost_hi",
+   "value": 161.53846153846155,
+   "unit": "Rs per attendee",
+   "label": "DERIVED",
+   "derivation": "highest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost)",
+   "display": "Rs 162"
+  },
+  "rule.scale_line": {
+   "key": "rule.scale_line",
+   "value": 130,
+   "unit": "Rs per expected attendee",
+   "label": "ASSUMPTION",
+   "derivation": "at or under this: scale; calibrated on 2025, not validated",
+   "display": "Rs 130"
+  },
+  "rule.stop_line": {
+   "key": "rule.stop_line",
+   "value": 250,
+   "unit": "Rs per expected attendee",
+   "label": "ASSUMPTION",
+   "derivation": "over this on two Sundays running: stop; calibrated on 2025, not validated",
+   "display": "Rs 250"
+  },
+  "rule.min_regs": {
+   "key": "rule.min_regs",
+   "value": 50,
+   "unit": "registrations",
+   "label": "ASSUMPTION",
+   "derivation": "a reading counts only if its window holds at least this many registrations",
+   "display": "50"
+  },
+  "rule.window_days": {
+   "key": "rule.window_days",
+   "value": 28,
+   "unit": "days",
+   "label": "ASSUMPTION",
+   "derivation": "window = the Sunday plus the 27 days before it",
+   "display": "28"
+  },
+  "rule.window_weeks": {
+   "key": "rule.window_weeks",
+   "value": 4,
+   "unit": "weeks",
+   "label": "DERIVED",
+   "derivation": "rule.window_days / 7",
+   "display": "4"
+  },
+  "rule.consecutive": {
+   "key": "rule.consecutive",
+   "value": 2,
+   "unit": "Sundays",
+   "label": "ASSUMPTION",
+   "derivation": "stop fires on this many consecutive valid Sunday readings strictly over the stop line",
+   "display": "2"
+  },
+  "season.first_spend": {
+   "key": "season.first_spend",
+   "value": "2025-01-20",
+   "unit": "date",
+   "label": "DATA",
+   "derivation": "earliest activity_date in Daily Marketing",
+   "display": "20 January"
+  },
+  "season.weeks": {
+   "key": "season.weeks",
+   "value": 12,
+   "unit": "weeks",
+   "label": "DATA",
+   "derivation": "Monday-to-Sunday weeks from first spend to the event weekend",
+   "display": "12"
+  },
+  "stop.ca.2025-01-26": {
+   "key": "stop.ca.2025-01-26",
+   "value": 477.77777777777777,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-01-26: net spend in window Rs 4300 / (14 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 478"
+  },
+  "stop.ca.2025-01-26.regs": {
+   "key": "stop.ca.2025-01-26.regs",
+   "value": 14,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-01-26",
+   "display": "14"
+  },
+  "stop.ca.2025-01-26.valid": {
+   "key": "stop.ca.2025-01-26.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.ca.2025-02-02": {
+   "key": "stop.ca.2025-02-02",
+   "value": 274.13479052823317,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-02-02: net spend in window Rs 10750 / (61 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 274"
+  },
+  "stop.ca.2025-02-02.regs": {
+   "key": "stop.ca.2025-02-02.regs",
+   "value": 61,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-02-02",
+   "display": "61"
+  },
+  "stop.ca.2025-02-02.valid": {
+   "key": "stop.ca.2025-02-02.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-02-09": {
+   "key": "stop.ca.2025-02-09",
+   "value": 152.020202020202,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-02-09: net spend in window Rs 10750 / (110 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 152"
+  },
+  "stop.ca.2025-02-09.regs": {
+   "key": "stop.ca.2025-02-09.regs",
+   "value": 110,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-02-09",
+   "display": "110"
+  },
+  "stop.ca.2025-02-09.valid": {
+   "key": "stop.ca.2025-02-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-02-16": {
+   "key": "stop.ca.2025-02-16",
+   "value": 180.78078078078076,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-02-16: net spend in window Rs 17200 / (148 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 181"
+  },
+  "stop.ca.2025-02-16.regs": {
+   "key": "stop.ca.2025-02-16.regs",
+   "value": 148,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-02-16",
+   "display": "148"
+  },
+  "stop.ca.2025-02-16.valid": {
+   "key": "stop.ca.2025-02-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-02-23": {
+   "key": "stop.ca.2025-02-23",
+   "value": 158.42105263157893,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-02-23: net spend in window Rs 19350 / (190 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 158"
+  },
+  "stop.ca.2025-02-23.regs": {
+   "key": "stop.ca.2025-02-23.regs",
+   "value": 190,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-02-23",
+   "display": "190"
+  },
+  "stop.ca.2025-02-23.valid": {
+   "key": "stop.ca.2025-02-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-03-02": {
+   "key": "stop.ca.2025-03-02",
+   "value": 110.25641025641025,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-03-02: net spend in window Rs 12900 / (182 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 110"
+  },
+  "stop.ca.2025-03-02.regs": {
+   "key": "stop.ca.2025-03-02.regs",
+   "value": 182,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-03-02",
+   "display": "182"
+  },
+  "stop.ca.2025-03-02.valid": {
+   "key": "stop.ca.2025-03-02.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-03-09": {
+   "key": "stop.ca.2025-03-09",
+   "value": 176.0233918128655,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-03-09: net spend in window Rs 19350 / (171 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 176"
+  },
+  "stop.ca.2025-03-09.regs": {
+   "key": "stop.ca.2025-03-09.regs",
+   "value": 171,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-03-09",
+   "display": "171"
+  },
+  "stop.ca.2025-03-09.valid": {
+   "key": "stop.ca.2025-03-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-03-16": {
+   "key": "stop.ca.2025-03-16",
+   "value": 107.22077922077922,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-03-16: net spend in window Rs 12900 / (175 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 107"
+  },
+  "stop.ca.2025-03-16.regs": {
+   "key": "stop.ca.2025-03-16.regs",
+   "value": 175,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-03-16",
+   "display": "175"
+  },
+  "stop.ca.2025-03-16.valid": {
+   "key": "stop.ca.2025-03-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-03-23": {
+   "key": "stop.ca.2025-03-23",
+   "value": 85.91408591408592,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-03-23: net spend in window Rs 10750 / (182 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 86"
+  },
+  "stop.ca.2025-03-23.regs": {
+   "key": "stop.ca.2025-03-23.regs",
+   "value": 182,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-03-23",
+   "display": "182"
+  },
+  "stop.ca.2025-03-23.valid": {
+   "key": "stop.ca.2025-03-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-03-30": {
+   "key": "stop.ca.2025-03-30",
+   "value": 107.83699059561128,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-03-30: net spend in window Rs 15050 / (203 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 108"
+  },
+  "stop.ca.2025-03-30.regs": {
+   "key": "stop.ca.2025-03-30.regs",
+   "value": 203,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-03-30",
+   "display": "203"
+  },
+  "stop.ca.2025-03-30.valid": {
+   "key": "stop.ca.2025-03-30.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-04-06": {
+   "key": "stop.ca.2025-04-06",
+   "value": 58.72812633376014,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-04-06: net spend in window Rs 8600 / (213 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 59"
+  },
+  "stop.ca.2025-04-06.regs": {
+   "key": "stop.ca.2025-04-06.regs",
+   "value": 213,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-04-06",
+   "display": "213"
+  },
+  "stop.ca.2025-04-06.valid": {
+   "key": "stop.ca.2025-04-06.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.2025-04-13": {
+   "key": "stop.ca.2025-04-13",
+   "value": 87.8634056299031,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors, Sunday 2025-04-13: net spend in window Rs 11900 / (197 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 88"
+  },
+  "stop.ca.2025-04-13.regs": {
+   "key": "stop.ca.2025-04-13.regs",
+   "value": 197,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Campus Ambassadors: registrations in the 28 days to 2025-04-13",
+   "display": "197"
+  },
+  "stop.ca.2025-04-13.valid": {
+   "key": "stop.ca.2025-04-13.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-01-26": {
+   "key": "stop.cp.2025-01-26",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-01-26: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.cp.2025-01-26.regs": {
+   "key": "stop.cp.2025-01-26.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-01-26",
+   "display": "0"
+  },
+  "stop.cp.2025-01-26.valid": {
+   "key": "stop.cp.2025-01-26.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cp.2025-02-02": {
+   "key": "stop.cp.2025-02-02",
+   "value": 445.45454545454544,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-02-02: net spend in window Rs 3150 / (11 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 445"
+  },
+  "stop.cp.2025-02-02.regs": {
+   "key": "stop.cp.2025-02-02.regs",
+   "value": 11,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-02-02",
+   "display": "11"
+  },
+  "stop.cp.2025-02-02.valid": {
+   "key": "stop.cp.2025-02-02.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cp.2025-02-09": {
+   "key": "stop.cp.2025-02-09",
+   "value": 350.0,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-02-09: net spend in window Rs 7875 / (35 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 350"
+  },
+  "stop.cp.2025-02-09.regs": {
+   "key": "stop.cp.2025-02-09.regs",
+   "value": 35,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-02-09",
+   "display": "35"
+  },
+  "stop.cp.2025-02-09.valid": {
+   "key": "stop.cp.2025-02-09.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cp.2025-02-16": {
+   "key": "stop.cp.2025-02-16",
+   "value": 194.44444444444446,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-02-16: net spend in window Rs 7875 / (63 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 194"
+  },
+  "stop.cp.2025-02-16.regs": {
+   "key": "stop.cp.2025-02-16.regs",
+   "value": 63,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-02-16",
+   "display": "63"
+  },
+  "stop.cp.2025-02-16.valid": {
+   "key": "stop.cp.2025-02-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-02-23": {
+   "key": "stop.cp.2025-02-23",
+   "value": 145.83333333333331,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-02-23: net spend in window Rs 7875 / (84 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 146"
+  },
+  "stop.cp.2025-02-23.regs": {
+   "key": "stop.cp.2025-02-23.regs",
+   "value": 84,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-02-23",
+   "display": "84"
+  },
+  "stop.cp.2025-02-23.valid": {
+   "key": "stop.cp.2025-02-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-03-02": {
+   "key": "stop.cp.2025-03-02",
+   "value": 181.48148148148147,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-03-02: net spend in window Rs 9450 / (81 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 181"
+  },
+  "stop.cp.2025-03-02.regs": {
+   "key": "stop.cp.2025-03-02.regs",
+   "value": 81,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-03-02",
+   "display": "81"
+  },
+  "stop.cp.2025-03-02.valid": {
+   "key": "stop.cp.2025-03-02.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-03-09": {
+   "key": "stop.cp.2025-03-09",
+   "value": 128.94736842105263,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-03-09: net spend in window Rs 4725 / (57 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 129"
+  },
+  "stop.cp.2025-03-09.regs": {
+   "key": "stop.cp.2025-03-09.regs",
+   "value": 57,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-03-09",
+   "display": "57"
+  },
+  "stop.cp.2025-03-09.valid": {
+   "key": "stop.cp.2025-03-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-03-16": {
+   "key": "stop.cp.2025-03-16",
+   "value": 147.80058651026394,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-03-16: net spend in window Rs 9450 / (93 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 148"
+  },
+  "stop.cp.2025-03-16.regs": {
+   "key": "stop.cp.2025-03-16.regs",
+   "value": 93,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-03-16",
+   "display": "93"
+  },
+  "stop.cp.2025-03-16.valid": {
+   "key": "stop.cp.2025-03-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-03-23": {
+   "key": "stop.cp.2025-03-23",
+   "value": 138.3770591824283,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-03-23: net spend in window Rs 14175 / (149 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 138"
+  },
+  "stop.cp.2025-03-23.regs": {
+   "key": "stop.cp.2025-03-23.regs",
+   "value": 149,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-03-23",
+   "display": "149"
+  },
+  "stop.cp.2025-03-23.valid": {
+   "key": "stop.cp.2025-03-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-03-30": {
+   "key": "stop.cp.2025-03-30",
+   "value": 82.92883587001234,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-03-30: net spend in window Rs 12600 / (221 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 83"
+  },
+  "stop.cp.2025-03-30.regs": {
+   "key": "stop.cp.2025-03-30.regs",
+   "value": 221,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-03-30",
+   "display": "221"
+  },
+  "stop.cp.2025-03-30.valid": {
+   "key": "stop.cp.2025-03-30.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-04-06": {
+   "key": "stop.cp.2025-04-06",
+   "value": 72.04116638078902,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-04-06: net spend in window Rs 15750 / (318 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 72"
+  },
+  "stop.cp.2025-04-06.regs": {
+   "key": "stop.cp.2025-04-06.regs",
+   "value": 318,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-04-06",
+   "display": "318"
+  },
+  "stop.cp.2025-04-06.valid": {
+   "key": "stop.cp.2025-04-06.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cp.2025-04-13": {
+   "key": "stop.cp.2025-04-13",
+   "value": 67.65615337043909,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships, Sunday 2025-04-13: net spend in window Rs 13675 / (294 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 68"
+  },
+  "stop.cp.2025-04-13.regs": {
+   "key": "stop.cp.2025-04-13.regs",
+   "value": 294,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships: registrations in the 28 days to 2025-04-13",
+   "display": "294"
+  },
+  "stop.cp.2025-04-13.valid": {
+   "key": "stop.cp.2025-04-13.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cg.2025-01-26": {
+   "key": "stop.cg.2025-01-26",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-01-26: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.cg.2025-01-26.regs": {
+   "key": "stop.cg.2025-01-26.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-01-26",
+   "display": "0"
+  },
+  "stop.cg.2025-01-26.valid": {
+   "key": "stop.cg.2025-01-26.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cg.2025-02-02": {
+   "key": "stop.cg.2025-02-02",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-02-02: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.cg.2025-02-02.regs": {
+   "key": "stop.cg.2025-02-02.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-02-02",
+   "display": "0"
+  },
+  "stop.cg.2025-02-02.valid": {
+   "key": "stop.cg.2025-02-02.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cg.2025-02-09": {
+   "key": "stop.cg.2025-02-09",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-02-09: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.cg.2025-02-09.regs": {
+   "key": "stop.cg.2025-02-09.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-02-09",
+   "display": "0"
+  },
+  "stop.cg.2025-02-09.valid": {
+   "key": "stop.cg.2025-02-09.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cg.2025-02-16": {
+   "key": "stop.cg.2025-02-16",
+   "value": 248.88888888888889,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-02-16: net spend in window Rs 1600 / (10 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 249"
+  },
+  "stop.cg.2025-02-16.regs": {
+   "key": "stop.cg.2025-02-16.regs",
+   "value": 10,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-02-16",
+   "display": "10"
+  },
+  "stop.cg.2025-02-16.valid": {
+   "key": "stop.cg.2025-02-16.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cg.2025-02-23": {
+   "key": "stop.cg.2025-02-23",
+   "value": 163.74269005847952,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-02-23: net spend in window Rs 4000 / (38 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 164"
+  },
+  "stop.cg.2025-02-23.regs": {
+   "key": "stop.cg.2025-02-23.regs",
+   "value": 38,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-02-23",
+   "display": "38"
+  },
+  "stop.cg.2025-02-23.valid": {
+   "key": "stop.cg.2025-02-23.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cg.2025-03-02": {
+   "key": "stop.cg.2025-03-02",
+   "value": 184.36213991769546,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-03-02: net spend in window Rs 6400 / (54 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 184"
+  },
+  "stop.cg.2025-03-02.regs": {
+   "key": "stop.cg.2025-03-02.regs",
+   "value": 54,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-03-02",
+   "display": "54"
+  },
+  "stop.cg.2025-03-02.valid": {
+   "key": "stop.cg.2025-03-02.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cg.2025-03-09": {
+   "key": "stop.cg.2025-03-09",
+   "value": 175.4985754985755,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-03-09: net spend in window Rs 8800 / (78 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 175"
+  },
+  "stop.cg.2025-03-09.regs": {
+   "key": "stop.cg.2025-03-09.regs",
+   "value": 78,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-03-09",
+   "display": "78"
+  },
+  "stop.cg.2025-03-09.valid": {
+   "key": "stop.cg.2025-03-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cg.2025-03-16": {
+   "key": "stop.cg.2025-03-16",
+   "value": 160.50156739811914,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-03-16: net spend in window Rs 9600 / (87 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 161"
+  },
+  "stop.cg.2025-03-16.regs": {
+   "key": "stop.cg.2025-03-16.regs",
+   "value": 87,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-03-16",
+   "display": "87"
+  },
+  "stop.cg.2025-03-16.valid": {
+   "key": "stop.cg.2025-03-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cg.2025-03-23": {
+   "key": "stop.cg.2025-03-23",
+   "value": 117.67109295199182,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-03-23: net spend in window Rs 7200 / (89 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 118"
+  },
+  "stop.cg.2025-03-23.regs": {
+   "key": "stop.cg.2025-03-23.regs",
+   "value": 89,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-03-23",
+   "display": "89"
+  },
+  "stop.cg.2025-03-23.valid": {
+   "key": "stop.cg.2025-03-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cg.2025-03-30": {
+   "key": "stop.cg.2025-03-30",
+   "value": 87.00084961767205,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-03-30: net spend in window Rs 6400 / (107 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 87"
+  },
+  "stop.cg.2025-03-30.regs": {
+   "key": "stop.cg.2025-03-30.regs",
+   "value": 107,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-03-30",
+   "display": "107"
+  },
+  "stop.cg.2025-03-30.valid": {
+   "key": "stop.cg.2025-03-30.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cg.2025-04-06": {
+   "key": "stop.cg.2025-04-06",
+   "value": 74.72894078398666,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-04-06: net spend in window Rs 5600 / (109 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 75"
+  },
+  "stop.cg.2025-04-06.regs": {
+   "key": "stop.cg.2025-04-06.regs",
+   "value": 109,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-04-06",
+   "display": "109"
+  },
+  "stop.cg.2025-04-06.valid": {
+   "key": "stop.cg.2025-04-06.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cg.2025-04-13": {
+   "key": "stop.cg.2025-04-13",
+   "value": 67.7846425419241,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups, Sunday 2025-04-13: net spend in window Rs 4800 / (103 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 68"
+  },
+  "stop.cg.2025-04-13.regs": {
+   "key": "stop.cg.2025-04-13.regs",
+   "value": 103,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Community Groups: registrations in the 28 days to 2025-04-13",
+   "display": "103"
+  },
+  "stop.cg.2025-04-13.valid": {
+   "key": "stop.cg.2025-04-13.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.sr.2025-01-26": {
+   "key": "stop.sr.2025-01-26",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-01-26: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.sr.2025-01-26.regs": {
+   "key": "stop.sr.2025-01-26.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-01-26",
+   "display": "0"
+  },
+  "stop.sr.2025-01-26.valid": {
+   "key": "stop.sr.2025-01-26.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.sr.2025-02-02": {
+   "key": "stop.sr.2025-02-02",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-02-02: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.sr.2025-02-02.regs": {
+   "key": "stop.sr.2025-02-02.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-02-02",
+   "display": "0"
+  },
+  "stop.sr.2025-02-02.valid": {
+   "key": "stop.sr.2025-02-02.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.sr.2025-02-09": {
+   "key": "stop.sr.2025-02-09",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-02-09: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.sr.2025-02-09.regs": {
+   "key": "stop.sr.2025-02-09.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-02-09",
+   "display": "0"
+  },
+  "stop.sr.2025-02-09.valid": {
+   "key": "stop.sr.2025-02-09.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.sr.2025-02-16": {
+   "key": "stop.sr.2025-02-16",
+   "value": 275.75757575757575,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-02-16: net spend in window Rs 1950 / (11 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 276"
+  },
+  "stop.sr.2025-02-16.regs": {
+   "key": "stop.sr.2025-02-16.regs",
+   "value": 11,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-02-16",
+   "display": "11"
+  },
+  "stop.sr.2025-02-16.valid": {
+   "key": "stop.sr.2025-02-16.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.sr.2025-02-23": {
+   "key": "stop.sr.2025-02-23",
+   "value": 261.4942528735632,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-02-23: net spend in window Rs 4875 / (29 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 261"
+  },
+  "stop.sr.2025-02-23.regs": {
+   "key": "stop.sr.2025-02-23.regs",
+   "value": 29,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-02-23",
+   "display": "29"
+  },
+  "stop.sr.2025-02-23.valid": {
+   "key": "stop.sr.2025-02-23.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.sr.2025-03-02": {
+   "key": "stop.sr.2025-03-02",
+   "value": 216.66666666666666,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-03-02: net spend in window Rs 7800 / (56 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 217"
+  },
+  "stop.sr.2025-03-02.regs": {
+   "key": "stop.sr.2025-03-02.regs",
+   "value": 56,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-03-02",
+   "display": "56"
+  },
+  "stop.sr.2025-03-02.valid": {
+   "key": "stop.sr.2025-03-02.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.sr.2025-03-09": {
+   "key": "stop.sr.2025-03-09",
+   "value": 198.6111111111111,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-03-09: net spend in window Rs 10725 / (84 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 199"
+  },
+  "stop.sr.2025-03-09.regs": {
+   "key": "stop.sr.2025-03-09.regs",
+   "value": 84,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-03-09",
+   "display": "84"
+  },
+  "stop.sr.2025-03-09.valid": {
+   "key": "stop.sr.2025-03-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.sr.2025-03-16": {
+   "key": "stop.sr.2025-03-16",
+   "value": 160.54888507718695,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-03-16: net spend in window Rs 11700 / (106 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 161"
+  },
+  "stop.sr.2025-03-16.regs": {
+   "key": "stop.sr.2025-03-16.regs",
+   "value": 106,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-03-16",
+   "display": "106"
+  },
+  "stop.sr.2025-03-16.valid": {
+   "key": "stop.sr.2025-03-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.sr.2025-03-23": {
+   "key": "stop.sr.2025-03-23",
+   "value": 100.64516129032258,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-03-23: net spend in window Rs 10725 / (155 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 101"
+  },
+  "stop.sr.2025-03-23.regs": {
+   "key": "stop.sr.2025-03-23.regs",
+   "value": 155,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-03-23",
+   "display": "155"
+  },
+  "stop.sr.2025-03-23.valid": {
+   "key": "stop.sr.2025-03-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.sr.2025-03-30": {
+   "key": "stop.sr.2025-03-30",
+   "value": 60.67087992221682,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-03-30: net spend in window Rs 7800 / (187 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 61"
+  },
+  "stop.sr.2025-03-30.regs": {
+   "key": "stop.sr.2025-03-30.regs",
+   "value": 187,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-03-30",
+   "display": "187"
+  },
+  "stop.sr.2025-03-30.valid": {
+   "key": "stop.sr.2025-03-30.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.sr.2025-04-06": {
+   "key": "stop.sr.2025-04-06",
+   "value": 43.73247897476973,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-04-06: net spend in window Rs 6825 / (227 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 44"
+  },
+  "stop.sr.2025-04-06.regs": {
+   "key": "stop.sr.2025-04-06.regs",
+   "value": 227,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-04-06",
+   "display": "227"
+  },
+  "stop.sr.2025-04-06.valid": {
+   "key": "stop.sr.2025-04-06.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.sr.2025-04-13": {
+   "key": "stop.sr.2025-04-13",
+   "value": 36.51970347249317,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals, Sunday 2025-04-13: net spend in window Rs 5850 / (233 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 37"
+  },
+  "stop.sr.2025-04-13.regs": {
+   "key": "stop.sr.2025-04-13.regs",
+   "value": 233,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Student Referrals: registrations in the 28 days to 2025-04-13",
+   "display": "233"
+  },
+  "stop.sr.2025-04-13.valid": {
+   "key": "stop.sr.2025-04-13.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-01-26": {
+   "key": "stop.os.2025-01-26",
+   "value": 98.98989898989898,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-01-26: net spend in window Rs 1400 / (22 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 99"
+  },
+  "stop.os.2025-01-26.regs": {
+   "key": "stop.os.2025-01-26.regs",
+   "value": 22,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-01-26",
+   "display": "22"
+  },
+  "stop.os.2025-01-26.valid": {
+   "key": "stop.os.2025-01-26.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.os.2025-02-02": {
+   "key": "stop.os.2025-02-02",
+   "value": 113.42592592592591,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-02-02: net spend in window Rs 3500 / (48 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 113"
+  },
+  "stop.os.2025-02-02.regs": {
+   "key": "stop.os.2025-02-02.regs",
+   "value": 48,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-02-02",
+   "display": "48"
+  },
+  "stop.os.2025-02-02.valid": {
+   "key": "stop.os.2025-02-02.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.os.2025-02-09": {
+   "key": "stop.os.2025-02-09",
+   "value": 134.017094017094,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-02-09: net spend in window Rs 5600 / (65 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 134"
+  },
+  "stop.os.2025-02-09.regs": {
+   "key": "stop.os.2025-02-09.regs",
+   "value": 65,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-02-09",
+   "display": "65"
+  },
+  "stop.os.2025-02-09.valid": {
+   "key": "stop.os.2025-02-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-02-16": {
+   "key": "stop.os.2025-02-16",
+   "value": 92.67139479905437,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-02-16: net spend in window Rs 5600 / (94 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 93"
+  },
+  "stop.os.2025-02-16.regs": {
+   "key": "stop.os.2025-02-16.regs",
+   "value": 94,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-02-16",
+   "display": "94"
+  },
+  "stop.os.2025-02-16.valid": {
+   "key": "stop.os.2025-02-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-02-23": {
+   "key": "stop.os.2025-02-23",
+   "value": 99.99999999999999,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-02-23: net spend in window Rs 6300 / (98 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 100"
+  },
+  "stop.os.2025-02-23.regs": {
+   "key": "stop.os.2025-02-23.regs",
+   "value": 98,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-02-23",
+   "display": "98"
+  },
+  "stop.os.2025-02-23.valid": {
+   "key": "stop.os.2025-02-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-03-02": {
+   "key": "stop.os.2025-03-02",
+   "value": 73.40823970037454,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-03-02: net spend in window Rs 4200 / (89 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 73"
+  },
+  "stop.os.2025-03-02.regs": {
+   "key": "stop.os.2025-03-02.regs",
+   "value": 89,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-03-02",
+   "display": "89"
+  },
+  "stop.os.2025-03-02.valid": {
+   "key": "stop.os.2025-03-02.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-03-09": {
+   "key": "stop.os.2025-03-09",
+   "value": 74.24242424242424,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-03-09: net spend in window Rs 4200 / (88 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 74"
+  },
+  "stop.os.2025-03-09.regs": {
+   "key": "stop.os.2025-03-09.regs",
+   "value": 88,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-03-09",
+   "display": "88"
+  },
+  "stop.os.2025-03-09.valid": {
+   "key": "stop.os.2025-03-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-03-16": {
+   "key": "stop.os.2025-03-16",
+   "value": 107.17703349282297,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-03-16: net spend in window Rs 5600 / (76 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 107"
+  },
+  "stop.os.2025-03-16.regs": {
+   "key": "stop.os.2025-03-16.regs",
+   "value": 76,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-03-16",
+   "display": "76"
+  },
+  "stop.os.2025-03-16.valid": {
+   "key": "stop.os.2025-03-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-03-23": {
+   "key": "stop.os.2025-03-23",
+   "value": 71.70294494238156,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-03-23: net spend in window Rs 3500 / (71 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 72"
+  },
+  "stop.os.2025-03-23.regs": {
+   "key": "stop.os.2025-03-23.regs",
+   "value": 71,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-03-23",
+   "display": "71"
+  },
+  "stop.os.2025-03-23.valid": {
+   "key": "stop.os.2025-03-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-03-30": {
+   "key": "stop.os.2025-03-30",
+   "value": 93.77990430622009,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-03-30: net spend in window Rs 4900 / (76 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 94"
+  },
+  "stop.os.2025-03-30.regs": {
+   "key": "stop.os.2025-03-30.regs",
+   "value": 76,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-03-30",
+   "display": "76"
+  },
+  "stop.os.2025-03-30.valid": {
+   "key": "stop.os.2025-03-30.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-04-06": {
+   "key": "stop.os.2025-04-06",
+   "value": 49.66740576496674,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-04-06: net spend in window Rs 2800 / (82 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 50"
+  },
+  "stop.os.2025-04-06.regs": {
+   "key": "stop.os.2025-04-06.regs",
+   "value": 82,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-04-06",
+   "display": "82"
+  },
+  "stop.os.2025-04-06.valid": {
+   "key": "stop.os.2025-04-06.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.os.2025-04-13": {
+   "key": "stop.os.2025-04-13",
+   "value": 50.90909090909091,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search, Sunday 2025-04-13: net spend in window Rs 2800 / (80 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 51"
+  },
+  "stop.os.2025-04-13.regs": {
+   "key": "stop.os.2025-04-13.regs",
+   "value": 80,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Organic Search: registrations in the 28 days to 2025-04-13",
+   "display": "80"
+  },
+  "stop.os.2025-04-13.valid": {
+   "key": "stop.os.2025-04-13.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-01-26": {
+   "key": "stop.ps.2025-01-26",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-01-26: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.ps.2025-01-26.regs": {
+   "key": "stop.ps.2025-01-26.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-01-26",
+   "display": "0"
+  },
+  "stop.ps.2025-01-26.valid": {
+   "key": "stop.ps.2025-01-26.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.ps.2025-02-02": {
+   "key": "stop.ps.2025-02-02",
+   "value": 574.3589743589744,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-02-02: net spend in window Rs 9600 / (26 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 574"
+  },
+  "stop.ps.2025-02-02.regs": {
+   "key": "stop.ps.2025-02-02.regs",
+   "value": 26,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-02-02",
+   "display": "26"
+  },
+  "stop.ps.2025-02-02.valid": {
+   "key": "stop.ps.2025-02-02.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.ps.2025-02-09": {
+   "key": "stop.ps.2025-02-09",
+   "value": 274.5098039215686,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-02-09: net spend in window Rs 24000 / (136 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 275"
+  },
+  "stop.ps.2025-02-09.regs": {
+   "key": "stop.ps.2025-02-09.regs",
+   "value": 136,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-02-09",
+   "display": "136"
+  },
+  "stop.ps.2025-02-09.valid": {
+   "key": "stop.ps.2025-02-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-02-16": {
+   "key": "stop.ps.2025-02-16",
+   "value": 143.58974358974356,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-02-16: net spend in window Rs 24000 / (260 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 144"
+  },
+  "stop.ps.2025-02-16.regs": {
+   "key": "stop.ps.2025-02-16.regs",
+   "value": 260,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-02-16",
+   "display": "260"
+  },
+  "stop.ps.2025-02-16.valid": {
+   "key": "stop.ps.2025-02-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-02-23": {
+   "key": "stop.ps.2025-02-23",
+   "value": 159.71479500891263,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-02-23: net spend in window Rs 38400 / (374 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 160"
+  },
+  "stop.ps.2025-02-23.regs": {
+   "key": "stop.ps.2025-02-23.regs",
+   "value": 374,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-02-23",
+   "display": "374"
+  },
+  "stop.ps.2025-02-23.valid": {
+   "key": "stop.ps.2025-02-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-03-02": {
+   "key": "stop.ps.2025-03-02",
+   "value": 148.34437086092714,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-03-02: net spend in window Rs 43200 / (453 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 148"
+  },
+  "stop.ps.2025-03-02.regs": {
+   "key": "stop.ps.2025-03-02.regs",
+   "value": 453,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-03-02",
+   "display": "453"
+  },
+  "stop.ps.2025-03-02.valid": {
+   "key": "stop.ps.2025-03-02.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-03-09": {
+   "key": "stop.ps.2025-03-09",
+   "value": 177.77777777777774,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-03-09: net spend in window Rs 43200 / (378 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 178"
+  },
+  "stop.ps.2025-03-09.regs": {
+   "key": "stop.ps.2025-03-09.regs",
+   "value": 378,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-03-09",
+   "display": "378"
+  },
+  "stop.ps.2025-03-09.valid": {
+   "key": "stop.ps.2025-03-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-03-16": {
+   "key": "stop.ps.2025-03-16",
+   "value": 210.15506232897536,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-03-16: net spend in window Rs 43200 / (299 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 210"
+  },
+  "stop.ps.2025-03-16.regs": {
+   "key": "stop.ps.2025-03-16.regs",
+   "value": 299,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-03-16",
+   "display": "299"
+  },
+  "stop.ps.2025-03-16.valid": {
+   "key": "stop.ps.2025-03-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-03-23": {
+   "key": "stop.ps.2025-03-23",
+   "value": 264.71348556656613,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-03-23: net spend in window Rs 38400 / (211 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 265"
+  },
+  "stop.ps.2025-03-23.regs": {
+   "key": "stop.ps.2025-03-23.regs",
+   "value": 211,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-03-23",
+   "display": "211"
+  },
+  "stop.ps.2025-03-23.valid": {
+   "key": "stop.ps.2025-03-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-03-30": {
+   "key": "stop.ps.2025-03-30",
+   "value": 319.4295900178253,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-03-30: net spend in window Rs 33600 / (153 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 319"
+  },
+  "stop.ps.2025-03-30.regs": {
+   "key": "stop.ps.2025-03-30.regs",
+   "value": 153,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-03-30",
+   "display": "153"
+  },
+  "stop.ps.2025-03-30.valid": {
+   "key": "stop.ps.2025-03-30.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-04-06": {
+   "key": "stop.ps.2025-04-06",
+   "value": 179.020979020979,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-04-06: net spend in window Rs 19200 / (156 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 179"
+  },
+  "stop.ps.2025-04-06.regs": {
+   "key": "stop.ps.2025-04-06.regs",
+   "value": 156,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-04-06",
+   "display": "156"
+  },
+  "stop.ps.2025-04-06.valid": {
+   "key": "stop.ps.2025-04-06.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ps.2025-04-13": {
+   "key": "stop.ps.2025-04-13",
+   "value": 310.1427498121713,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social, Sunday 2025-04-13: net spend in window Rs 25800 / (121 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 310"
+  },
+  "stop.ps.2025-04-13.regs": {
+   "key": "stop.ps.2025-04-13.regs",
+   "value": 121,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Paid Social: registrations in the 28 days to 2025-04-13",
+   "display": "121"
+  },
+  "stop.ps.2025-04-13.valid": {
+   "key": "stop.ps.2025-04-13.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cr.2025-01-26": {
+   "key": "stop.cr.2025-01-26",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-01-26: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.cr.2025-01-26.regs": {
+   "key": "stop.cr.2025-01-26.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-01-26",
+   "display": "0"
+  },
+  "stop.cr.2025-01-26.valid": {
+   "key": "stop.cr.2025-01-26.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cr.2025-02-02": {
+   "key": "stop.cr.2025-02-02",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-02-02: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.cr.2025-02-02.regs": {
+   "key": "stop.cr.2025-02-02.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-02-02",
+   "display": "0"
+  },
+  "stop.cr.2025-02-02.valid": {
+   "key": "stop.cr.2025-02-02.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cr.2025-02-09": {
+   "key": "stop.cr.2025-02-09",
+   "value": null,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-02-09: net spend in window Rs 0 / (0 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "-"
+  },
+  "stop.cr.2025-02-09.regs": {
+   "key": "stop.cr.2025-02-09.regs",
+   "value": 0,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-02-09",
+   "display": "0"
+  },
+  "stop.cr.2025-02-09.valid": {
+   "key": "stop.cr.2025-02-09.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cr.2025-02-16": {
+   "key": "stop.cr.2025-02-16",
+   "value": 608.2621082621082,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-02-16: net spend in window Rs 15250 / (39 registrations x plan show rate 0.6429); does NOT count (under 50 registrations)",
+   "display": "Rs 608"
+  },
+  "stop.cr.2025-02-16.regs": {
+   "key": "stop.cr.2025-02-16.regs",
+   "value": 39,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-02-16",
+   "display": "39"
+  },
+  "stop.cr.2025-02-16.valid": {
+   "key": "stop.cr.2025-02-16.valid",
+   "value": 0,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "0"
+  },
+  "stop.cr.2025-02-23": {
+   "key": "stop.cr.2025-02-23",
+   "value": 312.1345029239766,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-02-23: net spend in window Rs 15250 / (76 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 312"
+  },
+  "stop.cr.2025-02-23.regs": {
+   "key": "stop.cr.2025-02-23.regs",
+   "value": 76,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-02-23",
+   "display": "76"
+  },
+  "stop.cr.2025-02-23.valid": {
+   "key": "stop.cr.2025-02-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cr.2025-03-02": {
+   "key": "stop.cr.2025-03-02",
+   "value": 335.889872173058,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-03-02: net spend in window Rs 24400 / (113 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 336"
+  },
+  "stop.cr.2025-03-02.regs": {
+   "key": "stop.cr.2025-03-02.regs",
+   "value": 113,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-03-02",
+   "display": "113"
+  },
+  "stop.cr.2025-03-02.valid": {
+   "key": "stop.cr.2025-03-02.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cr.2025-03-09": {
+   "key": "stop.cr.2025-03-09",
+   "value": 357.4581430745814,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-03-09: net spend in window Rs 33550 / (146 registrations x plan show rate 0.6429); counts",
+   "display": "Rs 357"
+  },
+  "stop.cr.2025-03-09.regs": {
+   "key": "stop.cr.2025-03-09.regs",
+   "value": 146,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-03-09",
+   "display": "146"
+  },
+  "stop.cr.2025-03-09.valid": {
+   "key": "stop.cr.2025-03-09.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cr.2025-03-16": {
+   "key": "stop.cr.2025-03-16",
+   "value": 275.3605015673981,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-03-16: net spend in window Rs 27450 / (145 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 275"
+  },
+  "stop.cr.2025-03-16.regs": {
+   "key": "stop.cr.2025-03-16.regs",
+   "value": 145,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-03-16",
+   "display": "145"
+  },
+  "stop.cr.2025-03-16.valid": {
+   "key": "stop.cr.2025-03-16.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cr.2025-03-23": {
+   "key": "stop.cr.2025-03-23",
+   "value": 329.72972972972974,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-03-23: net spend in window Rs 33550 / (148 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 330"
+  },
+  "stop.cr.2025-03-23.regs": {
+   "key": "stop.cr.2025-03-23.regs",
+   "value": 148,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-03-23",
+   "display": "148"
+  },
+  "stop.cr.2025-03-23.valid": {
+   "key": "stop.cr.2025-03-23.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cr.2025-03-30": {
+   "key": "stop.cr.2025-03-30",
+   "value": 217.7356385945343,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-03-30: net spend in window Rs 24400 / (163 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 218"
+  },
+  "stop.cr.2025-03-30.regs": {
+   "key": "stop.cr.2025-03-30.regs",
+   "value": 163,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-03-30",
+   "display": "163"
+  },
+  "stop.cr.2025-03-30.valid": {
+   "key": "stop.cr.2025-03-30.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cr.2025-04-06": {
+   "key": "stop.cr.2025-04-06",
+   "value": 175.44940934771444,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-04-06: net spend in window Rs 21350 / (177 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 175"
+  },
+  "stop.cr.2025-04-06.regs": {
+   "key": "stop.cr.2025-04-06.regs",
+   "value": 177,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-04-06",
+   "display": "177"
+  },
+  "stop.cr.2025-04-06.valid": {
+   "key": "stop.cr.2025-04-06.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.cr.2025-04-13": {
+   "key": "stop.cr.2025-04-13",
+   "value": 160.35049288061336,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners, Sunday 2025-04-13: net spend in window Rs 18300 / (166 registrations x plan show rate 0.6875); counts",
+   "display": "Rs 160"
+  },
+  "stop.cr.2025-04-13.regs": {
+   "key": "stop.cr.2025-04-13.regs",
+   "value": 166,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "Creator Partners: registrations in the 28 days to 2025-04-13",
+   "display": "166"
+  },
+  "stop.cr.2025-04-13.valid": {
+   "key": "stop.cr.2025-04-13.valid",
+   "value": 1,
+   "unit": "flag",
+   "label": "DERIVED",
+   "derivation": "1 if the window holds at least 50 registrations",
+   "display": "1"
+  },
+  "stop.ca.fired": {
+   "key": "stop.ca.fired",
+   "value": null,
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors: the rule never fires",
+   "display": "never"
+  },
+  "stop.ca.max_valid": {
+   "key": "stop.ca.max_valid",
+   "value": 274.13479052823317,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Campus Ambassadors: highest reading that counts",
+   "display": "Rs 274"
+  },
+  "stop.cp.fired": {
+   "key": "stop.cp.fired",
+   "value": null,
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "College Partnerships: the rule never fires",
+   "display": "never"
+  },
+  "stop.cp.max_valid": {
+   "key": "stop.cp.max_valid",
+   "value": 194.44444444444446,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "College Partnerships: highest reading that counts",
+   "display": "Rs 194"
+  },
+  "stop.cg.fired": {
+   "key": "stop.cg.fired",
+   "value": null,
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "Community Groups: the rule never fires",
+   "display": "never"
+  },
+  "stop.cg.max_valid": {
+   "key": "stop.cg.max_valid",
+   "value": 184.36213991769546,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Community Groups: highest reading that counts",
+   "display": "Rs 184"
+  },
+  "stop.sr.fired": {
+   "key": "stop.sr.fired",
+   "value": null,
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "Student Referrals: the rule never fires",
+   "display": "never"
+  },
+  "stop.sr.max_valid": {
+   "key": "stop.sr.max_valid",
+   "value": 216.66666666666666,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Student Referrals: highest reading that counts",
+   "display": "Rs 217"
+  },
+  "stop.os.fired": {
+   "key": "stop.os.fired",
+   "value": null,
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "Organic Search: the rule never fires",
+   "display": "never"
+  },
+  "stop.os.max_valid": {
+   "key": "stop.os.max_valid",
+   "value": 134.017094017094,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Organic Search: highest reading that counts",
+   "display": "Rs 134"
+  },
+  "stop.ps.fired": {
+   "key": "stop.ps.fired",
+   "value": "2025-03-30",
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "Paid Social: second of two consecutive valid Sunday readings strictly over Rs 250",
+   "display": "30 March"
+  },
+  "stop.ps.fired_short": {
+   "key": "stop.ps.fired_short",
+   "value": "2025-03-30",
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "stop.ps.fired",
+   "display": "30 Mar"
+  },
+  "stop.ps.unspent": {
+   "key": "stop.ps.unspent",
+   "value": 6600,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Paid Social: net ledger rows dated strictly after 2025-03-30, through 2025-04-18",
+   "display": "Rs 6,600"
+  },
+  "stop.ps.unspent_gross": {
+   "key": "stop.ps.unspent_gross",
+   "value": 9600,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Paid Social: debits dated strictly after 2025-03-30",
+   "display": "Rs 9,600"
+  },
+  "stop.ps.credits": {
+   "key": "stop.ps.credits",
+   "value": 3000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Paid Social: credits dated strictly after 2025-03-30",
+   "display": "Rs 3,000"
+  },
+  "stop.ps.unspent_after_raise": {
+   "key": "stop.ps.unspent_after_raise",
+   "value": 6600,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Paid Social: part of the unspent amount dated on or after 2025-03-15",
+   "display": "Rs 6,600"
+  },
+  "stop.ps.max_valid": {
+   "key": "stop.ps.max_valid",
+   "value": 319.4295900178253,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social: highest reading that counts",
+   "display": "Rs 319"
+  },
+  "stop.cr.fired": {
+   "key": "stop.cr.fired",
+   "value": "2025-03-02",
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "Creator Partners: second of two consecutive valid Sunday readings strictly over Rs 250",
+   "display": "2 March"
+  },
+  "stop.cr.fired_short": {
+   "key": "stop.cr.fired_short",
+   "value": "2025-03-02",
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "stop.cr.fired",
+   "display": "2 Mar"
+  },
+  "stop.cr.unspent": {
+   "key": "stop.cr.unspent",
+   "value": 34600,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Creator Partners: net ledger rows dated strictly after 2025-03-02, through 2025-04-18",
+   "display": "Rs 34,600"
+  },
+  "stop.cr.unspent_gross": {
+   "key": "stop.cr.unspent_gross",
+   "value": 36600,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Creator Partners: debits dated strictly after 2025-03-02",
+   "display": "Rs 36,600"
+  },
+  "stop.cr.credits": {
+   "key": "stop.cr.credits",
+   "value": 2000,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Creator Partners: credits dated strictly after 2025-03-02",
+   "display": "Rs 2,000"
+  },
+  "stop.cr.unspent_after_raise": {
+   "key": "stop.cr.unspent_after_raise",
+   "value": 16300,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "Creator Partners: part of the unspent amount dated on or after 2025-03-15",
+   "display": "Rs 16,300"
+  },
+  "stop.cr.max_valid": {
+   "key": "stop.cr.max_valid",
+   "value": 357.4581430745814,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Creator Partners: highest reading that counts",
+   "display": "Rs 357"
+  },
+  "stop.frozen_net": {
+   "key": "stop.frozen_net",
+   "value": 41200,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "stop.cr.unspent + stop.ps.unspent (34,600 + 6,600)",
+   "display": "Rs 41,200"
+  },
+  "stop.frozen_gross": {
+   "key": "stop.frozen_gross",
+   "value": 46200,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "the same before later credits",
+   "display": "Rs 46,200"
+  },
+  "stop.frozen_credits": {
+   "key": "stop.frozen_credits",
+   "value": 5000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "credits posted after the fire dates",
+   "display": "Rs 5,000"
+  },
+  "stop.frozen_after_raise": {
+   "key": "stop.frozen_after_raise",
+   "value": 22900,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "part of stop.frozen_net dated on or after the budget raise (16,300 + 6,600)",
+   "display": "Rs 22,900"
+  },
+  "stop.frozen_share": {
+   "key": "stop.frozen_share",
+   "value": 0.15036496350364964,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "stop.frozen_net / f25.spend",
+   "display": "15%"
+  },
+  "stop.n_fired": {
+   "key": "stop.n_fired",
+   "value": 2,
+   "unit": "channels",
+   "label": "DERIVED",
+   "derivation": "channels in which the rule fires",
+   "display": "2"
+  },
+  "stop.rel_fired": {
+   "key": "stop.rel_fired",
+   "value": 0,
+   "unit": "channels",
+   "label": "DERIVED",
+   "derivation": "relationship channels in which the rule fires",
+   "display": "0"
+  },
+  "m15.cr_over_count": {
+   "key": "m15.cr_over_count",
+   "value": 3,
+   "unit": "readings",
+   "label": "DERIVED",
+   "derivation": "Creator Partners weekly readings over the stop line before the budget raise: 23 Feb, 2 Mar, 9 Mar",
+   "display": "3"
+  },
+  "m15.cr_over_dates": {
+   "key": "m15.cr_over_dates",
+   "value": "23 Feb, 2 Mar, 9 Mar",
+   "unit": "text",
+   "label": "DERIVED",
+   "derivation": "dates of those readings",
+   "display": "23 Feb, 2 Mar, 9 Mar"
+  },
+  "m15.ps_last": {
+   "key": "m15.ps_last",
+   "value": 177.77777777777774,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social weekly reading on 2025-03-09, the last before the raise",
+   "display": "Rs 178"
+  },
+  "m15.ps_last_date": {
+   "key": "m15.ps_last_date",
+   "value": "2025-03-09",
+   "unit": "date",
+   "label": "DERIVED",
+   "derivation": "last Sunday before the budget raise",
+   "display": "9 March"
+  },
+  "m15.ps_next": {
+   "key": "m15.ps_next",
+   "value": 210.15506232897536,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social weekly reading on 2025-03-16",
+   "display": "Rs 210"
+  },
+  "m15.ps_today": {
+   "key": "m15.ps_today",
+   "value": 201.3986013986014,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "Paid Social trailing 28 days to the close of 15 March: 43200 / (312 x 0.6875)",
+   "display": "Rs 201"
+  },
+  "m15.spent_from": {
+   "key": "m15.spent_from",
+   "value": 84425,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "net spend dated on or after 15 March",
+   "display": "Rs 84,425"
+  },
+  "m15.spent_from_cold": {
+   "key": "m15.spent_from_cold",
+   "value": 42100,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "of which Paid Social + Creator Partners",
+   "display": "Rs 42,100"
+  },
+  "m15.spent_share": {
+   "key": "m15.spent_share",
+   "value": 0.49866745632217946,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "m15.spent_from_cold / m15.spent_from",
+   "display": "49.9%"
+  },
+  "m15.att_from": {
+   "key": "m15.att_from",
+   "value": 942,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "attendees who registered on or after 15 March (an outcome, known only after the event)",
+   "display": "942"
+  },
+  "m15.att_from_cold": {
+   "key": "m15.att_from_cold",
+   "value": 161,
+   "unit": "people",
+   "label": "DATA",
+   "derivation": "of which registered through Paid Social + Creator Partners",
+   "display": "161"
+  },
+  "m15.att_share": {
+   "key": "m15.att_share",
+   "value": 0.17091295116772823,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "m15.att_from_cold / m15.att_from",
+   "display": "17.1%"
+  },
+  "rule.next_show_effect_lo": {
+   "key": "rule.next_show_effect_lo",
+   "value": 0.16136133603238867,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "1 - tg.show_after / bf.plan_show: how much lower the same spend and registrations read at 82.0%",
+   "display": "16%"
+  },
+  "rule.next_show_effect_hi": {
+   "key": "rule.next_show_effect_hi",
+   "value": 0.21581839213418164,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "1 - tg.show_before / bf.plan_show",
+   "display": "22%"
+  },
+  "rel_test.factor": {
+   "key": "rel_test.factor",
+   "value": 1.17,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "plan line = 2025 pooled cost per registration x this factor (= bf.cost_ratio, the base plan's own cost ratio)",
+   "display": "1.17"
+  },
+  "rel_test.factor_pct": {
+   "key": "rel_test.factor_pct",
+   "value": 0.16999999999999993,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "rel_test.factor - 1",
+   "display": "17%"
+  },
+  "rel_test.checkpoint_a": {
+   "key": "rel_test.checkpoint_a",
+   "value": 4,
+   "unit": "season week",
+   "label": "ASSUMPTION",
+   "derivation": "first half released at the Sunday close of this week",
+   "display": "4"
+  },
+  "rel_test.checkpoint_b": {
+   "key": "rel_test.checkpoint_b",
+   "value": 6,
+   "unit": "season week",
+   "label": "ASSUMPTION",
+   "derivation": "second half released at the Sunday close of this week",
+   "display": "6"
+  },
+  "rel_test.half": {
+   "key": "rel_test.half",
+   "value": 150000,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "plan.budget / 2",
+   "display": "Rs 1,50,000"
+  },
+  "rel_test.wk1.reading_att": {
+   "key": "rel_test.wk1.reading_att",
+   "value": 246.29629629629628,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 1 (Sunday 2025-01-26): Rs 5700 / (36 registrations x 0.6429)",
+   "display": "Rs 246"
+  },
+  "rel_test.wk2.reading_att": {
+   "key": "rel_test.wk2.reading_att",
+   "value": 225.55555555555551,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 2 (Sunday 2025-02-02): Rs 17400 / (120 registrations x 0.6429)",
+   "display": "Rs 226"
+  },
+  "rel_test.wk3.reading_att": {
+   "key": "rel_test.wk3.reading_att",
+   "value": 179.44444444444446,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 3 (Sunday 2025-02-09): Rs 24225 / (210 registrations x 0.6429)",
+   "display": "Rs 179"
+  },
+  "rel_test.wk4.reading_att": {
+   "key": "rel_test.wk4.reading_att",
+   "value": 163.30947511929105,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 4 (Sunday 2025-02-16): Rs 34225 / (326 registrations x 0.6429)",
+   "display": "Rs 163"
+  },
+  "rel_test.wk5.reading_att": {
+   "key": "rel_test.wk5.reading_att",
+   "value": 150.24044545684637,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 5 (Sunday 2025-02-23): Rs 42400 / (439 registrations x 0.6429)",
+   "display": "Rs 150"
+  },
+  "rel_test.wk6.reading_att": {
+   "key": "rel_test.wk6.reading_att",
+   "value": 137.2053872053872,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 6 (Sunday 2025-03-02): Rs 40750 / (462 registrations x 0.6429)",
+   "display": "Rs 137"
+  },
+  "rel_test.wk7.reading_att": {
+   "key": "rel_test.wk7.reading_att",
+   "value": 155.55555555555554,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 7 (Sunday 2025-03-09): Rs 47800 / (478 registrations x 0.6429)",
+   "display": "Rs 156"
+  },
+  "rel_test.wk8.reading_att": {
+   "key": "rel_test.wk8.reading_att",
+   "value": 133.40104960216692,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 8 (Sunday 2025-03-16): Rs 49250 / (537 registrations x 0.6875)",
+   "display": "Rs 133"
+  },
+  "rel_test.wk9.reading_att": {
+   "key": "rel_test.wk9.reading_att",
+   "value": 104.36251055446102,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 9 (Sunday 2025-03-23): Rs 46350 / (646 registrations x 0.6875)",
+   "display": "Rs 104"
+  },
+  "rel_test.wk10.reading_att": {
+   "key": "rel_test.wk10.reading_att",
+   "value": 85.64231738035265,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 10 (Sunday 2025-03-30): Rs 46750 / (794 registrations x 0.6875)",
+   "display": "Rs 86"
+  },
+  "rel_test.wk11.reading_att": {
+   "key": "rel_test.wk11.reading_att",
+   "value": 60.657151068109975,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 11 (Sunday 2025-04-06): Rs 39575 / (949 registrations x 0.6875)",
+   "display": "Rs 61"
+  },
+  "rel_test.wk12.reading_att": {
+   "key": "rel_test.wk12.reading_att",
+   "value": 62.58394306905883,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "2025 pooled relationship channels, week 12 (Sunday 2025-04-13): Rs 39025 / (907 registrations x 0.6875)",
+   "display": "Rs 63"
+  },
+  "rel_test.wk3.cpr25": {
+   "key": "rel_test.wk3.cpr25",
+   "value": 115.35714285714286,
+   "unit": "Rs per registration",
+   "label": "DATA",
+   "derivation": "2025 pooled relationship-channel spend / registrations in the 28 days to 2025-02-09 (24225 / 210)",
+   "display": "Rs 115.4"
+  },
+  "rel_test.wk3.line": {
+   "key": "rel_test.wk3.line",
+   "value": 135,
+   "unit": "Rs per registration",
+   "label": "ASSUMPTION",
+   "derivation": "stored plan line for season week 3 = rel_test.wk3.cpr25 x 1.17 (134.97), fixed and not recomputed",
+   "display": "Rs 135"
+  },
+  "rel_test.wk3.line_att25": {
+   "key": "rel_test.wk3.line_att25",
+   "value": 209.99999999999997,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "stored line / the 2025 plan show rate of 64.3%",
+   "display": "Rs 210"
+  },
+  "rel_test.wk3.line_att_next": {
+   "key": "rel_test.wk3.line_att_next",
+   "value": 164.67813765182186,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "stored line / next season's plan show rate of 82.0%",
+   "display": "Rs 165"
+  },
+  "rel_test.wk4.cpr25": {
+   "key": "rel_test.wk4.cpr25",
+   "value": 104.98466257668711,
+   "unit": "Rs per registration",
+   "label": "DATA",
+   "derivation": "2025 pooled relationship-channel spend / registrations in the 28 days to 2025-02-16 (34225 / 326)",
+   "display": "Rs 105.0"
+  },
+  "rel_test.wk4.line": {
+   "key": "rel_test.wk4.line",
+   "value": 123,
+   "unit": "Rs per registration",
+   "label": "ASSUMPTION",
+   "derivation": "stored plan line for season week 4 = rel_test.wk4.cpr25 x 1.17 (122.83), fixed and not recomputed",
+   "display": "Rs 123"
+  },
+  "rel_test.wk4.line_att25": {
+   "key": "rel_test.wk4.line_att25",
+   "value": 191.33333333333331,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "stored line / the 2025 plan show rate of 64.3%",
+   "display": "Rs 191"
+  },
+  "rel_test.wk4.line_att_next": {
+   "key": "rel_test.wk4.line_att_next",
+   "value": 150.0400809716599,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "stored line / next season's plan show rate of 82.0%",
+   "display": "Rs 150"
+  },
+  "rel_test.wk5.cpr25": {
+   "key": "rel_test.wk5.cpr25",
+   "value": 96.58314350797266,
+   "unit": "Rs per registration",
+   "label": "DATA",
+   "derivation": "2025 pooled relationship-channel spend / registrations in the 28 days to 2025-02-23 (42400 / 439)",
+   "display": "Rs 96.6"
+  },
+  "rel_test.wk5.line": {
+   "key": "rel_test.wk5.line",
+   "value": 113,
+   "unit": "Rs per registration",
+   "label": "ASSUMPTION",
+   "derivation": "stored plan line for season week 5 = rel_test.wk5.cpr25 x 1.17 (113.00), fixed and not recomputed",
+   "display": "Rs 113"
+  },
+  "rel_test.wk5.line_att25": {
+   "key": "rel_test.wk5.line_att25",
+   "value": 175.77777777777777,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "stored line / the 2025 plan show rate of 64.3%",
+   "display": "Rs 176"
+  },
+  "rel_test.wk5.line_att_next": {
+   "key": "rel_test.wk5.line_att_next",
+   "value": 137.8417004048583,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "stored line / next season's plan show rate of 82.0%",
+   "display": "Rs 138"
+  },
+  "rel_test.wk6.cpr25": {
+   "key": "rel_test.wk6.cpr25",
+   "value": 88.2034632034632,
+   "unit": "Rs per registration",
+   "label": "DATA",
+   "derivation": "2025 pooled relationship-channel spend / registrations in the 28 days to 2025-03-02 (40750 / 462)",
+   "display": "Rs 88.2"
+  },
+  "rel_test.wk6.line": {
+   "key": "rel_test.wk6.line",
+   "value": 103,
+   "unit": "Rs per registration",
+   "label": "ASSUMPTION",
+   "derivation": "stored plan line for season week 6 = rel_test.wk6.cpr25 x 1.17 (103.20), fixed and not recomputed",
+   "display": "Rs 103"
+  },
+  "rel_test.wk6.line_att25": {
+   "key": "rel_test.wk6.line_att25",
+   "value": 160.2222222222222,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "stored line / the 2025 plan show rate of 64.3%",
+   "display": "Rs 160"
+  },
+  "rel_test.wk6.line_att_next": {
+   "key": "rel_test.wk6.line_att_next",
+   "value": 125.64331983805667,
+   "unit": "Rs per expected attendee",
+   "label": "DERIVED",
+   "derivation": "stored line / next season's plan show rate of 82.0%",
+   "display": "Rs 126"
+  },
+  "rel_test.pace4": {
+   "key": "rel_test.pace4",
+   "value": 0.22,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "cumulative registrations needed at week 4 as a share of the registration goal in force",
+   "display": "22%"
+  },
+  "rel_test.pace4.cum25": {
+   "key": "rel_test.pace4.cum25",
+   "value": 625,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "2025 cumulative external registrations at the close of week 4",
+   "display": "625"
+  },
+  "rel_test.pace4.share25": {
+   "key": "rel_test.pace4.share25",
+   "value": 0.22321428571428573,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "rel_test.pace4.cum25 / tg.reg_goal_before (the goal in force that Sunday)",
+   "display": "22.3%"
+  },
+  "rel_test.pace6": {
+   "key": "rel_test.pace6",
+   "value": 0.41,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "cumulative registrations needed at week 6 as a share of the registration goal in force",
+   "display": "41%"
+  },
+  "rel_test.pace6.cum25": {
+   "key": "rel_test.pace6.cum25",
+   "value": 1174,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "2025 cumulative external registrations at the close of week 6",
+   "display": "1,174"
+  },
+  "rel_test.pace6.share25": {
+   "key": "rel_test.pace6.share25",
+   "value": 0.41928571428571426,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "rel_test.pace6.cum25 / tg.reg_goal_before (the goal in force that Sunday)",
+   "display": "41.9%"
+  },
+  "rel_test.flat_first": {
+   "key": "rel_test.flat_first",
+   "value": 9,
+   "unit": "season week",
+   "label": "DERIVED",
+   "derivation": "first week in which the 2025 pooled reading was at or under a flat Rs 130 per expected attendee",
+   "display": "9"
+  },
+  "rel_test.flat_two": {
+   "key": "rel_test.flat_two",
+   "value": 10,
+   "unit": "season week",
+   "label": "DERIVED",
+   "derivation": "first week in which a flat Rs 130 was met on two Sundays running",
+   "display": "10"
+  },
+  "rel_test.peak_week": {
+   "key": "rel_test.peak_week",
+   "value": 13875,
+   "unit": "Rs",
+   "label": "DATA",
+   "derivation": "2025 peak Monday-to-Sunday week of relationship-channel net spend",
+   "display": "Rs 13,875"
+  },
+  "rel_test.weeks_left": {
+   "key": "rel_test.weeks_left",
+   "value": 6,
+   "unit": "weeks",
+   "label": "DERIVED",
+   "derivation": "season.weeks - rel_test.checkpoint_b",
+   "display": "6"
+  },
+  "leak.total": {
+   "key": "leak.total",
+   "value": 875,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "registrants who did not attend",
+   "display": "875"
+  },
+  "leak.confirmed_noshow": {
+   "key": "leak.confirmed_noshow",
+   "value": 575,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "confirmed and did not attend",
+   "display": "575"
+  },
+  "leak.never_arrived": {
+   "key": "leak.never_arrived",
+   "value": 515,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "confirmed, no check-in record at all",
+   "display": "515"
+  },
+  "leak.never_arrived_cold": {
+   "key": "leak.never_arrived_cold",
+   "value": 355,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "of leak.never_arrived: Paid Social + Creator Partners",
+   "display": "355"
+  },
+  "leak.at_gate": {
+   "key": "leak.at_gate",
+   "value": 60,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "confirmed, reached the gate, denied or left unverified",
+   "display": "60"
+  },
+  "leak.cancelled": {
+   "key": "leak.cancelled",
+   "value": 183,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status cancelled",
+   "display": "183"
+  },
+  "leak.waitlisted": {
+   "key": "leak.waitlisted",
+   "value": 88,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status waitlisted",
+   "display": "88"
+  },
+  "leak.interested": {
+   "key": "leak.interested",
+   "value": 29,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "latest status interested",
+   "display": "29"
+  },
+  "pw.alpha": {
+   "key": "pw.alpha",
+   "value": 0.05,
+   "unit": "probability",
+   "label": "ASSUMPTION",
+   "derivation": "two-sided significance level",
+   "display": "0.05"
+  },
+  "pw.power": {
+   "key": "pw.power",
+   "value": 0.8,
+   "unit": "probability",
+   "label": "ASSUMPTION",
+   "derivation": "power",
+   "display": "0.80"
+  },
+  "pw.big.p1": {
+   "key": "pw.big.p1",
+   "value": 0.6,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "show rate in the lower arm of the worked example",
+   "display": "60%"
+  },
+  "pw.big.p2": {
+   "key": "pw.big.p2",
+   "value": 0.75,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "show rate in the higher arm of the worked example",
+   "display": "75%"
+  },
+  "pw.big.n_exact": {
+   "key": "pw.big.n_exact",
+   "value": 152,
+   "unit": "people per arm",
+   "label": "DERIVED",
+   "derivation": "two-proportion z-test, pooled variance under the null, alpha 0.05 two-sided, power 0.8: 151.9",
+   "display": "152"
+  },
+  "pw.big.n": {
+   "key": "pw.big.n",
+   "value": 150,
+   "unit": "people per arm",
+   "label": "DERIVED",
+   "derivation": "pw.big.n_exact to the nearest ten, stated as 'about'",
+   "display": "150"
+  },
+  "pw.small.p1": {
+   "key": "pw.small.p1",
+   "value": 0.7,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "show rate in the lower arm of the worked example",
+   "display": "70%"
+  },
+  "pw.small.p2": {
+   "key": "pw.small.p2",
+   "value": 0.75,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "show rate in the higher arm of the worked example",
+   "display": "75%"
+  },
+  "pw.small.n_exact": {
+   "key": "pw.small.n_exact",
+   "value": 1251,
+   "unit": "people per arm",
+   "label": "DERIVED",
+   "derivation": "two-proportion z-test, pooled variance under the null, alpha 0.05 two-sided, power 0.8: 1250.7",
+   "display": "1,251"
+  },
+  "pw.small.n": {
+   "key": "pw.small.n",
+   "value": 1250,
+   "unit": "people per arm",
+   "label": "DERIVED",
+   "derivation": "pw.small.n_exact to the nearest ten, stated as 'about'",
+   "display": "1,250"
+  },
+  "pw.small.both_arms": {
+   "key": "pw.small.both_arms",
+   "value": 2502,
+   "unit": "people",
+   "label": "DERIVED",
+   "derivation": "2 x pw.small.n_exact",
+   "display": "2,502"
+  },
+  "pw.small.share_of_confirmed": {
+   "key": "pw.small.share_of_confirmed",
+   "value": 0.9247652723665529,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "pw.small.both_arms / bf.confirmed: the share of all planned confirmed registrants a 5-point test would need",
+   "display": "92%"
+  },
+  "thr.step": {
+   "key": "thr.step",
+   "value": 10000,
+   "unit": "Rs",
+   "label": "ASSUMPTION",
+   "derivation": "next amount released to a channel that reads at or under the scale line twice running",
+   "display": "Rs 10,000"
+  },
+  "thr.stuck_days_interested": {
+   "key": "thr.stuck_days_interested",
+   "value": 5,
+   "unit": "days",
+   "label": "ASSUMPTION",
+   "derivation": "an 'interested' registration older than this is stuck",
+   "display": "5"
+  },
+  "thr.stuck_days_waitlisted": {
+   "key": "thr.stuck_days_waitlisted",
+   "value": 4,
+   "unit": "days",
+   "label": "ASSUMPTION",
+   "derivation": "a 'waitlisted' registration older than this is stuck",
+   "display": "4"
+  },
+  "thr.stuck_escalate": {
+   "key": "thr.stuck_escalate",
+   "value": 20,
+   "unit": "registrations",
+   "label": "ASSUMPTION",
+   "derivation": "more stuck registrations than this on any day: escalate the same day",
+   "display": "20"
+  },
+  "thr.stuck_target": {
+   "key": "thr.stuck_target",
+   "value": 0,
+   "unit": "registrations",
+   "label": "ASSUMPTION",
+   "derivation": "stuck registrations a week before the event",
+   "display": "0"
+  },
+  "thr.gate_hour": {
+   "key": "thr.gate_hour",
+   "value": 0.02,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "more than this share of arrivals unresolved in any hour: open the second desk",
+   "display": "2%"
+  },
+  "thr.gate_target": {
+   "key": "thr.gate_target",
+   "value": 0.005,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "target share of arrivals left unresolved",
+   "display": "0.5%"
+  },
+  "thr.ref_scale": {
+   "key": "thr.ref_scale",
+   "value": 0.045,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "weekly referral registrations per earlier registrant: scale at or above this (the best 2025 week)",
+   "display": "0.045"
+  },
+  "thr.ref_stop": {
+   "key": "thr.ref_stop",
+   "value": 0.025,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "weekly referral registrations per earlier registrant: stop the perk under this by week 6 (2025 ran at this level with no perk)",
+   "display": "0.025"
+  },
+  "thr.ref_stop_week": {
+   "key": "thr.ref_stop_week",
+   "value": 6,
+   "unit": "season week",
+   "label": "ASSUMPTION",
+   "derivation": "week by which the referral rate must clear thr.ref_stop",
+   "display": "6"
+  },
+  "thr.reply_scale": {
+   "key": "thr.reply_scale",
+   "value": 0.6,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists)",
+   "display": "60%"
+  },
+  "thr.reply_stop": {
+   "key": "thr.reply_stop",
+   "value": 0.4,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "reply rate to the prompt: under this, treat replies as information only",
+   "display": "40%"
+  },
+  "thr.optout": {
+   "key": "thr.optout",
+   "value": 0.05,
+   "unit": "ratio",
+   "label": "ASSUMPTION",
+   "derivation": "opt-outs above this share: stop the message",
+   "display": "5%"
+  },
+  "thr.prompt_days": {
+   "key": "thr.prompt_days",
+   "value": 3,
+   "unit": "days",
+   "label": "ASSUMPTION",
+   "derivation": "the prompt is sent this many days before the event",
+   "display": "3"
+  },
+  "thr.pilot_colleges": {
+   "key": "thr.pilot_colleges",
+   "value": 10,
+   "unit": "colleges",
+   "label": "ASSUMPTION",
+   "derivation": "pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available)",
+   "display": "10"
+  },
+  "thr.first_reading_week": {
+   "key": "thr.first_reading_week",
+   "value": 3,
+   "unit": "season week",
+   "label": "ASSUMPTION",
+   "derivation": "earliest week a channel's 28-day window usually holds 50 registrations",
+   "display": "3"
+  },
+  "bm.ger_tn": {
+   "key": "bm.ger_tn",
+   "value": 52.3,
+   "unit": "gross enrolment ratio",
+   "label": "BENCHMARK",
+   "derivation": "Tamil Nadu higher-education gross enrolment ratio (18-23), AISHE 2023-24, as given in the benchmarks report; to be confirmed against the AISHE report: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf",
+   "display": "52.3"
+  },
+  "bm.ger_india": {
+   "key": "bm.ger_india",
+   "value": 30.0,
+   "unit": "gross enrolment ratio",
+   "label": "BENCHMARK",
+   "derivation": "All-India higher-education gross enrolment ratio (18-23), AISHE 2023-24, as given in the benchmarks report; to be confirmed against the AISHE report: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf",
+   "display": "30.0"
+  },
+  "bm.aishe_edition": {
+   "key": "bm.aishe_edition",
+   "value": "AISHE 2023-24",
+   "unit": "text",
+   "label": "BENCHMARK",
+   "derivation": "All India Survey on Higher Education 2023-24: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf",
+   "display": "AISHE 2023-24"
+  },
+  "bm.sms_without": {
+   "key": "bm.sms_without",
+   "value": 0.678,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "attendance without a text reminder, Cochrane review CD007458 (health appointments, 8 trials, 6,615 people): https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
+   "display": "67.8%"
+  },
+  "bm.sms_with": {
+   "key": "bm.sms_with",
+   "value": 0.786,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "attendance with a text reminder, same Cochrane review",
+   "display": "78.6%"
+  },
+  "bm.plan_prompt": {
+   "key": "bm.plan_prompt",
+   "value": 0.04,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "writing down a date and time raised follow-through by 4.0 points, Milkman et al., PNAS 2011, n = 3,272: https://pmc.ncbi.nlm.nih.gov/articles/PMC3127912",
+   "display": "4 points"
+  },
+  "bm.pay_lo": {
+   "key": "bm.pay_lo",
+   "value": 0.02,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "paying registrants show up 2 to 4 points more than non-paying ones at the same event, PheedLoop Event Data Lab Report #06 (195 events): https://pheedloop.com/blog/event-data-lab-report-06",
+   "display": "2"
+  },
+  "bm.pay_hi": {
+   "key": "bm.pay_hi",
+   "value": 0.04,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "upper end of the same range, PheedLoop Report #06",
+   "display": "4 points"
+  },
+  "bm.insta_male": {
+   "key": "bm.insta_male",
+   "value": 0.69,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "share of India's Instagram audience that is male, about 69%, Meta ad tools via NapoleonCat as given in the benchmarks report: https://napoleoncat.com/stats/instagram-users-in-india/",
+   "display": "about 69%"
+  },
+  "bm.free_show": {
+   "key": "bm.free_show",
+   "value": 0.72,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "median show rate at free events (28% no-show), PheedLoop Event Data Lab Report #05, 1,070 events: https://pheedloop.com/blog/event-data-lab-report-5",
+   "display": "72%"
+  }
+ },
+ "checks": [
+  {
+   "name": "workbook has exactly the seven known channels",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "2025 attendees = registered attendees + walk-ins",
+   "passed": true,
+   "detail": "2050 = 1925 + 125"
+  },
+  {
+   "name": "2025 reference totals (2,800 / 2,500 / 1,925 / 125 / 2,050 / Rs 2,74,000)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "2025 funnel top (reach 6,66,297; sessions 24,645; starts 5,548)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "identified people per channel add to 3,500",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "audience sizes match the blueprint (reach to nearest thousand / people identified)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "governing thought: 'only one in two registrants turned up' in both cold channels",
+   "passed": true,
+   "detail": "Paid Social 0.500, Creator Partners 0.500"
+  },
+  {
+   "name": "governing thought: 'at least three in four everywhere else'",
+   "passed": true,
+   "detail": "lowest of the other five = 0.750"
+  },
+  {
+   "name": "relationship channels: Rs 1,22,000 / 1,410 = Rs 86.5",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "cost per attendee: Rs 134 (verified) and Rs 142 (campaign-attributed)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "allocation adds to Rs 3,00,000 (channel lines Rs 2,62,800 + other lines Rs 37,200)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "money moved out of the two cold channels = Rs 84,200",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Paid Social plan line = its spend before 3 March (Rs 52,800)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Paid Social: Rs 222 per attendee before 3 March, Rs 394 after",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "gate: 60 lost = 30 denied + 30 pending, all confirmed Campus Ambassador registrants",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "engagement: pooled brochure gap +13 points is +1.2 inside channels",
+   "passed": true,
+   "detail": "pooled 12.8, within 1.20"
+  },
+  {
+   "name": "engagement: the data holds no engagement event after registration (so it says nothing about reminders after registration)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "base bridge reproduces 2,470",
+   "passed": true,
+   "detail": "unrounded 2469.66"
+  },
+  {
+   "name": "printed base lines are 2,050 - 233 + 521 + 132 and add to 2,470",
+   "passed": true,
+   "detail": "unrounded lines -232.51, 520.4999, 131.67"
+  },
+  {
+   "name": "no printed base line is more than 1 away from its unrounded value",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "base line parts as printed in the blueprint (102, 130.5; 578.3, 57.8; 42.0, 50.1, 19.2, 20.3)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "base cost per attendee = Rs 121",
+   "passed": true,
+   "detail": "121.46"
+  },
+  {
+   "name": "base sensitivity: 1.0x -> 2,730; 2.0x -> 2,340; 3.0x -> 2,209; 25% overlap -> 2,383; break-even 3.36x",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "base funnel: 3,013 registrations, 2,345 registered attendees, 77.8%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "base funnel: registered attendees + walk-ins = base total",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "next season's plan show rate = 82.0%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "base plan relationship cost: Rs 1,95,000 / 1,930 = Rs 101, 1.17 x 2025",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "stretch parts add to the gap between stretch and base",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "stretch parts as printed: +304, +92, +71, +25, +20, +12 = +524",
+   "passed": true,
+   "detail": "unrounded gap 524.19"
+  },
+  {
+   "name": "stretch = 2,994 before rounding (2,470 + 524), stated as about 2,990 (rounded down to the nearest ten)",
+   "passed": true,
+   "detail": "unrounded 2993.85"
+  },
+  {
+   "name": "stretch cost per attendee = Rs 100",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "stretch prompt line = 90 attendees against 19 in the base",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "second Rs 3 lakh: 2,470 + 3,00,000 / 155 = 4,405, stated as about 4,400",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Rs 155 is 1.8 x the 2025 relationship average",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity table: Rs 144 -> 4,550; Rs 155 -> 4,400; Rs 192 -> 4,030; Rs 250 -> 3,670",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "day-1 load (base) is the same from the stated and the unrounded rung total",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "day-1 load (stretch) is the same from the stated and the unrounded rung total",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "day-1 load (t2) is the same from the stated and the unrounded rung total",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "peak-hour arrivals (base) are the same from the printed day-one load",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "peak-hour arrivals (stretch) are the same from the printed day-one load",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "peak-hour arrivals (t2) are the same from the printed day-one load",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "peak hour 2025: 251 of 1,430 first entries on day 1 = 17.6%",
+   "passed": true,
+   "detail": "17.55%, hour 11"
+  },
+  {
+   "name": "peak-hour arrivals: about 300 / 370 / 540",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "day-1 loads: about 1,720 / 2,090 / 3,070 against 1,430 observed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "per-idea base contributions: +348, +112, +130, +19, 0; Organic Search +42; cuts -233",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "per-idea contributions add to the base bridge before rounding (2,470) and to 2,468 from rounded lines",
+   "passed": true,
+   "detail": "unrounded 2469.66; rounded lines 2468"
+  },
+  {
+   "name": "per-idea stretch contributions add to the stretch total before rounding",
+   "passed": true,
+   "detail": "stretch by idea: 1: 551.7, 2: 169.9, 3: 206.2, 4: 90.0, 5: 92.3, organic: 66.2, cuts: -232.5"
+  },
+  {
+   "name": "per-idea stretch contributions: +552, +170, +206, +90, +92",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "framework score order on the base is descending, idea 1 > 2 > 3 > 4 > 5, with idea 5 at zero by choice",
+   "passed": true,
+   "detail": "scores 1: 243.6 (stretch 386.4), 2: 112.0 (stretch 170.0), 3: 91.0 (stretch 144.2), 4: 7.6 (stretch 36.0), 5: 0.0 (stretch 36.8)"
+  },
+  {
+   "name": "renumbering ideas 4 and 5 changed no total: base 2,470, stretch 2,993.8, budget Rs 3,00,000",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "per-idea budgets + Paid Social + Organic Search = Rs 3,00,000",
+   "passed": true,
+   "detail": "142000 + 21200 + 34000 + 4000 + 27000 + 52800 + 19000"
+  },
+  {
+   "name": "the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "first spend falls on a Monday (week 1 = that Monday to Sunday)",
+   "passed": true,
+   "detail": "2025-01-20"
+  },
+  {
+   "name": "week 12 closes on day 2 of the event",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "replay: Creator Partners readings 312, 336, 357, 275, 330, 218 (23 Feb to 30 Mar)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "replay: Paid Social readings 275, 144, 160, 148, 178, 210, 265, 319 (9 Feb to 30 Mar)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "replay: Campus Ambassadors Rs 274 on 2 Feb, then Rs 152",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "replay: stop fires for Creator Partners on 2 March and Paid Social on 30 March, and for no relationship channel",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "replay: Rs 34,600 + Rs 6,600 = Rs 41,200 net; Rs 46,200 gross less Rs 5,000 credits",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "replay: Rs 22,900 of the frozen money falls after 15 March",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "replay: Creator Partners' 16 Feb window (39 registrations) and Paid Social's 2 Feb window (26) do not count",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "15 March: budget raised from Rs 2,40,000 to Rs 3,00,000 (+Rs 60,000)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "15 March: Creator Partners over the stop line on three consecutive readings (23 Feb, 2 Mar, 9 Mar)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "15 March: Paid Social last reading Rs 178 (9 March), next Rs 210 (16 March), 'today' value Rs 201",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "15 March: of Rs 84,425 spent from that day, Rs 42,100 (49.9%) went to the two channels",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "governing thought: 'half of all money spent from that day' (share within half a point of 50%)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "15 March: those two channels produced 161 of the 942 attendees who registered from that date (17.1%)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "at next season's 82.0% the same readings are 16% to 22% lower",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release-test factor 1.17 = the base plan's own cost ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release test: 2025 pooled cost per registration Rs 115.4, 105.0, 96.6, 88.2 (weeks 3 to 6)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release test: stored lines Rs 135, 123, 113, 103 = 2025 x 1.17, rounded",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release test: lines per expected attendee Rs 210, 191, 176, 160 at 64.3% and Rs 165, 150, 138, 126 at 82.0%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release test: 2025 pooled readings Rs 179, 163, 150, 137, 156, 133, 104, 86 (weeks 3 to 10)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release test: 2025 pace 625 and 1,174 of 2,800 = 22.3% and 41.9%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release test: 2025 passes both checkpoints (cost on two Sundays running, and pace)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release test: a flat Rs 130 line was first met in week 9 and on two Sundays running only in week 10",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "release test: 2025 peak relationship week = Rs 13,875",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "leak ledger: 875 = 515 + 60 + 183 + 88 + 29",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "leak ledger: 575 confirmed no-shows; none of the 117 stuck registrations attended",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "leak ledger: registrations less the ledger = registered attendees",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "sample size: about 150 per arm for 60% vs 75%, about 1,250 per arm for 70% vs 75%",
+   "passed": true,
+   "detail": "exact 151.9 and 1250.7"
+  },
+  {
+   "name": "referral thresholds sit inside the 2025 weekly range (0.017 to 0.045)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "2025 gate unresolved rate = 3.0% (60 of 1,985 arrivals)",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

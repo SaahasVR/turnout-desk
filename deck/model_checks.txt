@@ -1,0 +1,85 @@
+[PASS] workbook has exactly the seven known channels
+[PASS] 2025 attendees = registered attendees + walk-ins  (2050 = 1925 + 125)
+[PASS] 2025 reference totals (2,800 / 2,500 / 1,925 / 125 / 2,050 / Rs 2,74,000)
+[PASS] 2025 funnel top (reach 6,66,297; sessions 24,645; starts 5,548)
+[PASS] identified people per channel add to 3,500
+[PASS] audience sizes match the blueprint (reach to nearest thousand / people identified)
+[PASS] governing thought: 'only one in two registrants turned up' in both cold channels  (Paid Social 0.500, Creator Partners 0.500)
+[PASS] governing thought: 'at least three in four everywhere else'  (lowest of the other five = 0.750)
+[PASS] relationship channels: Rs 1,22,000 / 1,410 = Rs 86.5
+[PASS] cost per attendee: Rs 134 (verified) and Rs 142 (campaign-attributed)
+[PASS] allocation adds to Rs 3,00,000 (channel lines Rs 2,62,800 + other lines Rs 37,200)
+[PASS] money moved out of the two cold channels = Rs 84,200
+[PASS] Paid Social plan line = its spend before 3 March (Rs 52,800)
+[PASS] Paid Social: Rs 222 per attendee before 3 March, Rs 394 after
+[PASS] gate: 60 lost = 30 denied + 30 pending, all confirmed Campus Ambassador registrants
+[PASS] engagement: pooled brochure gap +13 points is +1.2 inside channels  (pooled 12.8, within 1.20)
+[PASS] engagement: the data holds no engagement event after registration (so it says nothing about reminders after registration)
+[PASS] base bridge reproduces 2,470  (unrounded 2469.66)
+[PASS] printed base lines are 2,050 - 233 + 521 + 132 and add to 2,470  (unrounded lines -232.51, 520.4999, 131.67)
+[PASS] no printed base line is more than 1 away from its unrounded value
+[PASS] base line parts as printed in the blueprint (102, 130.5; 578.3, 57.8; 42.0, 50.1, 19.2, 20.3)
+[PASS] base cost per attendee = Rs 121  (121.46)
+[PASS] base sensitivity: 1.0x -> 2,730; 2.0x -> 2,340; 3.0x -> 2,209; 25% overlap -> 2,383; break-even 3.36x
+[PASS] base funnel: 3,013 registrations, 2,345 registered attendees, 77.8%
+[PASS] base funnel: registered attendees + walk-ins = base total
+[PASS] next season's plan show rate = 82.0%
+[PASS] base plan relationship cost: Rs 1,95,000 / 1,930 = Rs 101, 1.17 x 2025
+[PASS] stretch parts add to the gap between stretch and base
+[PASS] stretch parts as printed: +304, +92, +71, +25, +20, +12 = +524  (unrounded gap 524.19)
+[PASS] stretch = 2,994 before rounding (2,470 + 524), stated as about 2,990 (rounded down to the nearest ten)  (unrounded 2993.85)
+[PASS] stretch cost per attendee = Rs 100
+[PASS] stretch prompt line = 90 attendees against 19 in the base
+[PASS] second Rs 3 lakh: 2,470 + 3,00,000 / 155 = 4,405, stated as about 4,400
+[PASS] Rs 155 is 1.8 x the 2025 relationship average
+[PASS] sensitivity table: Rs 144 -> 4,550; Rs 155 -> 4,400; Rs 192 -> 4,030; Rs 250 -> 3,670
+[PASS] day-1 load (base) is the same from the stated and the unrounded rung total
+[PASS] day-1 load (stretch) is the same from the stated and the unrounded rung total
+[PASS] day-1 load (t2) is the same from the stated and the unrounded rung total
+[PASS] peak-hour arrivals (base) are the same from the printed day-one load
+[PASS] peak-hour arrivals (stretch) are the same from the printed day-one load
+[PASS] peak-hour arrivals (t2) are the same from the printed day-one load
+[PASS] peak hour 2025: 251 of 1,430 first entries on day 1 = 17.6%  (17.55%, hour 11)
+[PASS] peak-hour arrivals: about 300 / 370 / 540
+[PASS] day-1 loads: about 1,720 / 2,090 / 3,070 against 1,430 observed
+[PASS] per-idea base contributions: +348, +112, +130, +19, 0; Organic Search +42; cuts -233
+[PASS] per-idea contributions add to the base bridge before rounding (2,470) and to 2,468 from rounded lines  (unrounded 2469.66; rounded lines 2468)
+[PASS] per-idea stretch contributions add to the stretch total before rounding  (stretch by idea: 1: 551.7, 2: 169.9, 3: 206.2, 4: 90.0, 5: 92.3, organic: 66.2, cuts: -232.5)
+[PASS] per-idea stretch contributions: +552, +170, +206, +90, +92
+[PASS] framework score order on the base is descending, idea 1 > 2 > 3 > 4 > 5, with idea 5 at zero by choice  (scores 1: 243.6 (stretch 386.4), 2: 112.0 (stretch 170.0), 3: 91.0 (stretch 144.2), 4: 7.6 (stretch 36.0), 5: 0.0 (stretch 36.8))
+[PASS] renumbering ideas 4 and 5 changed no total: base 2,470, stretch 2,993.8, budget Rs 3,00,000
+[PASS] per-idea budgets + Paid Social + Organic Search = Rs 3,00,000  (142000 + 21200 + 34000 + 4000 + 27000 + 52800 + 19000)
+[PASS] the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)
+[PASS] first spend falls on a Monday (week 1 = that Monday to Sunday)  (2025-01-20)
+[PASS] week 12 closes on day 2 of the event
+[PASS] replay: Creator Partners readings 312, 336, 357, 275, 330, 218 (23 Feb to 30 Mar)
+[PASS] replay: Paid Social readings 275, 144, 160, 148, 178, 210, 265, 319 (9 Feb to 30 Mar)
+[PASS] replay: Campus Ambassadors Rs 274 on 2 Feb, then Rs 152
+[PASS] replay: stop fires for Creator Partners on 2 March and Paid Social on 30 March, and for no relationship channel
+[PASS] replay: Rs 34,600 + Rs 6,600 = Rs 41,200 net; Rs 46,200 gross less Rs 5,000 credits
+[PASS] replay: Rs 22,900 of the frozen money falls after 15 March
+[PASS] replay: Creator Partners' 16 Feb window (39 registrations) and Paid Social's 2 Feb window (26) do not count
+[PASS] 15 March: budget raised from Rs 2,40,000 to Rs 3,00,000 (+Rs 60,000)
+[PASS] 15 March: Creator Partners over the stop line on three consecutive readings (23 Feb, 2 Mar, 9 Mar)
+[PASS] 15 March: Paid Social last reading Rs 178 (9 March), next Rs 210 (16 March), 'today' value Rs 201
+[PASS] 15 March: of Rs 84,425 spent from that day, Rs 42,100 (49.9%) went to the two channels
+[PASS] governing thought: 'half of all money spent from that day' (share within half a point of 50%)
+[PASS] 15 March: those two channels produced 161 of the 942 attendees who registered from that date (17.1%)
+[PASS] at next season's 82.0% the same readings are 16% to 22% lower
+[PASS] release-test factor 1.17 = the base plan's own cost ratio
+[PASS] release test: 2025 pooled cost per registration Rs 115.4, 105.0, 96.6, 88.2 (weeks 3 to 6)
+[PASS] release test: stored lines Rs 135, 123, 113, 103 = 2025 x 1.17, rounded
+[PASS] release test: lines per expected attendee Rs 210, 191, 176, 160 at 64.3% and Rs 165, 150, 138, 126 at 82.0%
+[PASS] release test: 2025 pooled readings Rs 179, 163, 150, 137, 156, 133, 104, 86 (weeks 3 to 10)
+[PASS] release test: 2025 pace 625 and 1,174 of 2,800 = 22.3% and 41.9%
+[PASS] release test: 2025 passes both checkpoints (cost on two Sundays running, and pace)
+[PASS] release test: a flat Rs 130 line was first met in week 9 and on two Sundays running only in week 10
+[PASS] release test: 2025 peak relationship week = Rs 13,875
+[PASS] leak ledger: 875 = 515 + 60 + 183 + 88 + 29
+[PASS] leak ledger: 575 confirmed no-shows; none of the 117 stuck registrations attended
+[PASS] leak ledger: registrations less the ledger = registered attendees
+[PASS] sample size: about 150 per arm for 60% vs 75%, about 1,250 per arm for 70% vs 75%  (exact 151.9 and 1250.7)
+[PASS] referral thresholds sit inside the 2025 weekly range (0.017 to 0.045)
+[PASS] 2025 gate unresolved rate = 3.0% (60 of 1,985 arrivals)
+
+83 of 83 checks passed

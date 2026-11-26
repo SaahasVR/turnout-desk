@@ -1,0 +1,36 @@
+{
+  "name": "turnout-desk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "db:setup": "node scripts/db-setup.mjs",
+    "db:setup:force": "node scripts/db-setup.mjs --force-reseed",
+    "build": "node scripts/db-setup.mjs --if-configured && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "oracle": "python3 -I tests/oracle/make_expected.py",
+    "seed:export": "python3 -I scripts/export_seed.py",
+    "bench": "node tests/bench.ts",
+    "test": "node --test --test-concurrency=1 tests/*.test.ts tests/usher/*.test.ts",
+    "test:ui": "node scripts/test-ui.mjs",
+    "eval": "node scripts/run-eval.ts"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

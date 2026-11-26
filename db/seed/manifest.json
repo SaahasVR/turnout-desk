@@ -1,0 +1,151 @@
+{
+ "event": {
+  "sheet": "Event",
+  "rows": 1,
+  "columns": [
+   "event_name",
+   "history_start",
+   "history_end",
+   "event_starts_at",
+   "event_ends_at",
+   "timezone",
+   "currency",
+   "fictional"
+  ],
+  "sha256": "b938f34d09fb11ce505af98da5f1cc6a2761451a018c2d55d19bf8baf6ecad7d"
+ },
+ "targets": {
+  "sheet": "Targets",
+  "rows": 2,
+  "columns": [
+   "effective_at",
+   "identified_external_people_goal",
+   "registration_goal",
+   "unique_external_visitors_goal",
+   "marketing_budget_inr",
+   "target_version"
+  ],
+  "sha256": "720402a554f832d01ec1f9399433b59a7120f56315f0de9964d5762b509c1556"
+ },
+ "campaigns": {
+  "sheet": "Campaigns",
+  "rows": 7,
+  "columns": [
+   "campaign_name",
+   "channel",
+   "target_audience",
+   "objective",
+   "owner_name",
+   "created_at",
+   "planned_start_at",
+   "planned_end_at",
+   "campaign_id",
+   "owner_id"
+  ],
+  "sha256": "68a2d33dc7c4d6cd677351ca54d6b038c4f04246aa3361471cc10b23997aaf19"
+ },
+ "campaign_daily": {
+  "sheet": "Daily Marketing",
+  "rows": 483,
+  "columns": [
+   "campaign_name",
+   "owner_name",
+   "activity_date",
+   "impressions",
+   "clicks",
+   "reported_reach",
+   "landing_page_sessions",
+   "registration_starts",
+   "marketing_spend_inr",
+   "platform",
+   "activity_id",
+   "campaign_id",
+   "owner_id"
+  ],
+  "sha256": "be898354a04ab4305fc7f9f9163bcfc1205e27e401ee853392448e509e120917"
+ },
+ "people": {
+  "sheet": "People",
+  "rows": 3685,
+  "columns": [
+   "person_name",
+   "person_type",
+   "first_seen_at",
+   "first_touch_source",
+   "first_campaign_name",
+   "owner_name",
+   "person_id",
+   "first_campaign_id",
+   "owner_id"
+  ],
+  "sha256": "ab1bae1ac9748efcec0895ae34083406c0bfca2e78c786d6d15a4ade9ed46c77"
+ },
+ "interactions": {
+  "sheet": "Interest and Engagement",
+  "rows": 11650,
+  "columns": [
+   "person_name",
+   "campaign_name",
+   "owner_name",
+   "occurred_at",
+   "event_type",
+   "detail",
+   "interaction_id",
+   "person_id",
+   "campaign_id",
+   "owner_id"
+  ],
+  "sha256": "8ef067f43298294f34930e1079d421efa1d6d8c2073e72d7293b056ef5ed5354"
+ },
+ "registrations": {
+  "sheet": "Registrations",
+  "rows": 2840,
+  "columns": [
+   "person_name",
+   "campaign_name",
+   "owner_name",
+   "registered_at",
+   "registration_id",
+   "person_id",
+   "campaign_id",
+   "owner_id"
+  ],
+  "sha256": "be2b259edb27db0b1d01f2b350d6ec8266e05604d2b63f75ae8260f872749dae"
+ },
+ "registration_history": {
+  "sheet": "Registration History",
+  "rows": 5911,
+  "columns": [
+   "person_name",
+   "campaign_name",
+   "owner_name",
+   "effective_at",
+   "status",
+   "history_id",
+   "registration_id",
+   "person_id",
+   "campaign_id",
+   "owner_id"
+  ],
+  "sha256": "98cf1743e7716ed7155a6510a610c3a5ef5155fc185e34760dc00dd0060369ab"
+ },
+ "checkins": {
+  "sheet": "Check-ins",
+  "rows": 3390,
+  "columns": [
+   "person_name",
+   "campaign_name",
+   "owner_name",
+   "occurred_at",
+   "result",
+   "verification",
+   "source",
+   "event_id",
+   "person_id",
+   "registration_id",
+   "campaign_id",
+   "owner_id"
+  ],
+  "sha256": "c1b024d0db7933836a2b15748668b0772e9401239ed664632a157526ab95cc0e"
+ }
+}

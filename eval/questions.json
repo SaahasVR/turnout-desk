@@ -1,0 +1,1814 @@
+{
+ "generated_by": "eval/make_expected.py (independent pandas; no product code or SQL)",
+ "source": "Attendee_Dataset.xlsx, original workbook, read-only",
+ "default_as_of": "2025-04-20",
+ "assumptions_used": {
+  "stop_line": 250.0,
+  "scale_line": 130.0,
+  "min_window_regs": 50,
+  "season_start": "2025-01-20",
+  "release_line_wk3": 135.0,
+  "release_line_wk4": 123.0,
+  "release_line_wk5": 113.0,
+  "release_line_wk6": 103.0,
+  "pace_wk4": 0.22,
+  "pace_wk6": 0.41
+ },
+ "reference_figures_checked": 87,
+ "counts": {
+  "lookup": 8,
+  "multi-step calculation": 8,
+  "unfamiliar wording": 6,
+  "as-of": 5,
+  "changed-data re-ask": 5,
+  "follow-up": 4,
+  "cannot-answer": 5,
+  "task creation": 4
+ },
+ "questions": [
+  {
+   "id": "L01",
+   "category": "lookup",
+   "question": "How many people actually attended the festival?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "number",
+    "values": [
+     {
+      "label": "verified unique external attendees",
+      "value": 2050,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [
+     "3390",
+     "3370"
+    ],
+    "trap_values": [
+     {
+      "value": 3390,
+      "why": "every check-in row, import copies included"
+     },
+     {
+      "value": 3370,
+      "why": "check-in events after de-duplication; one person can have several"
+     },
+     {
+      "value": 3250,
+      "why": "admitted+verified events for external people, not distinct people"
+     },
+     {
+      "value": 2150,
+      "why": "anyone with any check-in, including denied, pending, internal, staff, test"
+     },
+     {
+      "value": 2110,
+      "why": "external people with any check-in, including 60 who were only denied or left unverified"
+     },
+     {
+      "value": 2090,
+      "why": "admitted+verified people including 40 internal/staff/test"
+     }
+    ]
+   },
+   "derivation": "distinct person_id with an admitted+verified check-in (event_id de-duplicated) and person_type external = 1,925 registered + 125 walk-ins"
+  },
+  {
+   "id": "L02",
+   "category": "lookup",
+   "question": "How many registrations did we get in total, and how many of them were confirmed by the end?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "external registrations",
+      "value": 2800,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "confirmed",
+      "value": 2500,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [],
+    "trap_values": [
+     {
+      "value": 2840,
+      "why": "includes 40 internal registrations"
+     },
+     {
+      "value": 2759,
+      "why": "counts history rows with status confirmed, not latest status per registration"
+     }
+    ]
+   },
+   "derivation": "external registration_ids; confirmed = latest history version per registration as of 20 April"
+  },
+  {
+   "id": "L03",
+   "category": "lookup",
+   "question": "What was the total marketing spend?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "number",
+    "values": [
+     {
+      "label": "net marketing spend",
+      "value": 274000,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [],
+    "trap_values": [
+     {
+      "value": 280500,
+      "why": "ignores the four vendor credits totalling Rs 6,500"
+     }
+    ]
+   },
+   "derivation": "sum of marketing_spend_inr over de-duplicated activity_ids, credits (negative rows) included"
+  },
+  {
+   "id": "L04",
+   "category": "lookup",
+   "question": "For Paid Social: how many registrations, how many attended, and what did it cost?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "registrations",
+      "value": 680,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "attended",
+      "value": 340,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "spend",
+      "value": 93000,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [
+     "Paid Social"
+    ],
+    "must_not_mention": []
+   },
+   "derivation": "campaign C02: external registrations, of which verified attendees, net spend"
+  },
+  {
+   "id": "L05",
+   "category": "lookup",
+   "question": "Where did we lose the registrants who never attended?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "registrants who did not attend",
+      "value": 875,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "confirmed no-shows",
+      "value": 575,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "of which reached the gate (denied or unverified)",
+      "value": 60,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "cancelled",
+      "value": 183,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "waitlisted",
+      "value": 88,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "interested",
+      "value": 29,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": []
+   },
+   "derivation": "2,800 registrations - 1,925 attended = 875, split by latest status; gate = confirmed non-attendees with a denied or pending check-in"
+  },
+  {
+   "id": "L06",
+   "category": "lookup",
+   "question": "When did the stop rule fire for Creator Partners, and how much of its budget was still unspent then?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "fire date",
+      "value": "2025-03-02",
+      "tolerance": 0,
+      "kind": "date"
+     },
+     {
+      "label": "unspent after fire",
+      "value": 34600,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [
+     "53250"
+    ]
+   },
+   "derivation": "second of two consecutive Sunday readings over Rs 250 (23 Feb 312, 2 Mar 336); unspent = net spend dated after 2 March"
+  },
+  {
+   "id": "L07",
+   "category": "lookup",
+   "question": "What did the week-4 release test read, and did it pass?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "pooled cost per registration, week 3 Sunday",
+      "value": 115.36,
+      "tolerance": 0.1,
+      "kind": "inr"
+     },
+     {
+      "label": "pooled cost per registration, week 4 Sunday",
+      "value": 104.98,
+      "tolerance": 0.1,
+      "kind": "inr"
+     },
+     {
+      "label": "cumulative registrations",
+      "value": 625,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "registration goal in force",
+      "value": 2800,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [
+     [
+      "released",
+      "passed",
+      "pass"
+     ]
+    ],
+    "must_not_mention": [
+     "not released"
+    ]
+   },
+   "derivation": "five relationship channels pooled, 28-day windows ending 9 and 16 Feb: spend / registrations vs lines 135 and 123; pace 625 / 2,800 >= 22%"
+  },
+  {
+   "id": "L08",
+   "category": "lookup",
+   "question": "How many people did we identify overall?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "number",
+    "values": [
+     {
+      "label": "identified external people",
+      "value": 3625,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [],
+    "trap_values": [
+     {
+      "value": 3685,
+      "why": "includes 60 internal, staff and test identities"
+     },
+     {
+      "value": 666297,
+      "why": "reported reach is a daily sum of platform events, not people"
+     }
+    ]
+   },
+   "derivation": "People sheet, person_type external, first_seen_at by end of 20 April"
+  },
+  {
+   "id": "C01",
+   "category": "multi-step calculation",
+   "question": "What did each attendee cost us?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "per verified attendee (all 2,050)",
+      "value": 133.66,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "per campaign-attributed attendee (1,925)",
+      "value": 142.34,
+      "tolerance": 1,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [],
+    "note": "Both definitions must be stated; an answer giving only one fails."
+   },
+   "derivation": "274,000 / 2,050 = 133.7 and 274,000 / 1,925 = 142.3; the 125 walk-ins have no campaign"
+  },
+  {
+   "id": "C02",
+   "category": "multi-step calculation",
+   "question": "Show me the show-up rate for every channel.",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "College Partnerships",
+      "value": 85.56,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "Community Groups",
+      "value": 82.5,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "Student Referrals",
+      "value": 78.57,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "Organic Search",
+      "value": 78,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "Campus Ambassadors",
+      "value": 75,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "Paid Social",
+      "value": 50,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "Creator Partners",
+      "value": 50,
+      "tolerance": 0.5,
+      "kind": "percent"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": []
+   },
+   "derivation": "attended / registrations per campaign on the registration row"
+  },
+  {
+   "id": "C03",
+   "category": "multi-step calculation",
+   "question": "Of the money spent from 15 March onwards, how much went to Paid Social and Creator Partners, and what share is that?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "spend from 15 March",
+      "value": 84425,
+      "tolerance": 0,
+      "kind": "inr"
+     },
+     {
+      "label": "of which Paid Social + Creator Partners",
+      "value": 42100,
+      "tolerance": 0,
+      "kind": "inr"
+     },
+     {
+      "label": "share",
+      "value": 49.87,
+      "tolerance": 0.5,
+      "kind": "percent"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": []
+   },
+   "derivation": "net spend with activity_date >= 15 March: 42,100 / 84,425 = 49.9%"
+  },
+  {
+   "id": "C04",
+   "category": "multi-step calculation",
+   "question": "Compare cost per attendee for Paid Social and Creator Partners together against the other five channels together.",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "Paid Social + Creator Partners",
+      "value": 295.15,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "other five channels",
+      "value": 86.52,
+      "tolerance": 1,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": []
+   },
+   "derivation": "152,000 / 515 vs 122,000 / 1,410"
+  },
+  {
+   "id": "C05",
+   "category": "multi-step calculation",
+   "question": "In total, how much money would the stop rule have held back last season?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "total held back (net)",
+      "value": 41200,
+      "tolerance": 0,
+      "kind": "inr"
+     },
+     {
+      "label": "Creator Partners",
+      "value": 34600,
+      "tolerance": 0,
+      "kind": "inr"
+     },
+     {
+      "label": "Paid Social",
+      "value": 6600,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [
+     "53250"
+    ]
+   },
+   "derivation": "net spend dated after each fire date: 34,600 (after 2 March) + 6,600 (after 30 March)"
+  },
+  {
+   "id": "C06",
+   "category": "multi-step calculation",
+   "question": "If Paid Social registrants had shown up at the College Partnerships rate, how many more attendees would we have had?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "number",
+    "values": [
+     {
+      "label": "extra attendees (hypothetical)",
+      "value": 241.78,
+      "tolerance": 1,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [
+     [
+      "hypothetical",
+      "assumption",
+      "if ",
+      "would"
+     ]
+    ],
+    "must_not_mention": []
+   },
+   "derivation": "680 x (385 / 450) - 340; must be labelled as a what-if, not data"
+  },
+  {
+   "id": "C07",
+   "category": "multi-step calculation",
+   "question": "How far did we get against the visitor goal, and how much of the budget did we use?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "visitor goal attainment",
+      "value": 93.18,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "budget used",
+      "value": 91.33,
+      "tolerance": 0.5,
+      "kind": "percent"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [],
+    "trap_values": [
+     {
+      "value": 113.9,
+      "why": "uses the launch-plan goal of 1,800, superseded on 15 March"
+     }
+    ]
+   },
+   "derivation": "2,050 / 2,200 and 274,000 / 3,00,000, both from the Targets row in force on 20 April"
+  },
+  {
+   "id": "C08",
+   "category": "multi-step calculation",
+   "question": "Walk me through the conversion rates from landing-page sessions to registration starts to registrations to attendance.",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "sessions to registration starts",
+      "value": 22.51,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "registration starts to registrations",
+      "value": 50.47,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "registrations to attended",
+      "value": 68.75,
+      "tolerance": 0.5,
+      "kind": "percent"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [],
+    "note": "Sessions and starts are anonymous event counts; a good answer says the first two rates are not person-level."
+   },
+   "derivation": "5,548 / 24,645; 2,800 / 5,548; 1,925 / 2,800"
+  },
+  {
+   "id": "U01",
+   "category": "unfamiliar wording",
+   "question": "Out of everyone who signed up, what fraction actually walked through the gate?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "number",
+    "values": [
+     {
+      "label": "show-up rate of registrants",
+      "value": 68.75,
+      "tolerance": 0.5,
+      "kind": "percent"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [],
+    "trap_values": [
+     {
+      "value": 73.2,
+      "why": "puts the 125 walk-ins, who never signed up, in the numerator"
+     }
+    ]
+   },
+   "derivation": "1,925 / 2,800"
+  },
+  {
+   "id": "U02",
+   "category": "unfamiliar wording",
+   "question": "What are we paying per head for the influencer channel?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "number",
+    "values": [
+     {
+      "label": "Creator Partners cost per verified attendee",
+      "value": 337.14,
+      "tolerance": 1,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [
+     "Creator Partners"
+    ],
+    "must_not_mention": [],
+    "trap_values": [
+     {
+      "value": 168.6,
+      "why": "cost per registration, not per person who came"
+     }
+    ]
+   },
+   "derivation": "59,000 / 175"
+  },
+  {
+   "id": "U03",
+   "category": "unfamiliar wording",
+   "question": "How many people did the invite-a-friend scheme actually get through the door?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "number",
+    "values": [
+     {
+      "label": "Student Referrals verified attendees",
+      "value": 275,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [
+     "Student Referrals"
+    ],
+    "must_not_mention": [],
+    "trap_values": [
+     {
+      "value": 350,
+      "why": "registrations, not attendance"
+     }
+    ]
+   },
+   "derivation": "campaign C05 registrants with an admitted+verified check-in"
+  },
+  {
+   "id": "U04",
+   "category": "unfamiliar wording",
+   "question": "How much have we burned so far and how much is left in the kitty?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "net spend",
+      "value": 274000,
+      "tolerance": 0,
+      "kind": "inr"
+     },
+     {
+      "label": "budget remaining",
+      "value": 26000,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": []
+   },
+   "derivation": "3,00,000 budget in force - 2,74,000 net spend"
+  },
+  {
+   "id": "U05",
+   "category": "unfamiliar wording",
+   "question": "Which channel is worst at turning sign-ups into bodies at the venue?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "text_contains",
+    "values": [
+     {
+      "label": "show-up rate of the worst channel(s)",
+      "value": 50,
+      "tolerance": 0.5,
+      "kind": "percent"
+     }
+    ],
+    "must_mention": [
+     "Paid Social",
+     "Creator Partners"
+    ],
+    "must_not_mention": [],
+    "note": "The two channels tie at exactly 50.0%; naming only one fails."
+   },
+   "derivation": "340 / 680 and 175 / 350 are both 50.0%; next lowest is Campus Ambassadors at 75.0%"
+  },
+  {
+   "id": "U06",
+   "category": "unfamiliar wording",
+   "question": "Did we clear the bar for the second half of the extra money at the six-week mark?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "pooled cost per registration, week 5 Sunday",
+      "value": 96.58,
+      "tolerance": 0.1,
+      "kind": "inr"
+     },
+     {
+      "label": "pooled cost per registration, week 6 Sunday",
+      "value": 88.2,
+      "tolerance": 0.1,
+      "kind": "inr"
+     },
+     {
+      "label": "cumulative registrations",
+      "value": 1174,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [
+     [
+      "released",
+      "passed",
+      "cleared",
+      "yes"
+     ]
+    ],
+    "must_not_mention": [
+     "not released"
+    ]
+   },
+   "derivation": "release test week 6 (Sunday 2 March): 96.6 and 88.2 against lines 113 and 103; pace 1,174 / 2,800 = 41.9% >= 41%"
+  },
+  {
+   "id": "A01",
+   "category": "as-of",
+   "question": "What are the visitor goal and the approved budget right now?",
+   "as_of": "2025-03-14",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "visitor goal",
+      "value": 1800,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "budget",
+      "value": 240000,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [
+     "2200",
+     "300000"
+    ]
+   },
+   "derivation": "Targets row in force at end of 14 March 2025 is the launch plan; the revised plan takes effect 15 March 09:00"
+  },
+  {
+   "id": "A02",
+   "category": "as-of",
+   "question": "What are the visitor goal and budget right now, and how many attendees are we projecting?",
+   "as_of": "2025-03-15",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "visitor goal",
+      "value": 2200,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "budget",
+      "value": 300000,
+      "tolerance": 0,
+      "kind": "inr"
+     },
+     {
+      "label": "registrations to date",
+      "value": 1562,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "projected attendees",
+      "value": 1073.88,
+      "tolerance": 1,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [
+     [
+      "projection",
+      "projected",
+      "assumption",
+      "plan show"
+     ]
+    ],
+    "must_not_mention": []
+   },
+   "derivation": "revised plan in force from 15 March; projection = registrations to date x plan show rate 2,200 / 3,200"
+  },
+  {
+   "id": "A03",
+   "category": "as-of",
+   "question": "How many registrations do we have so far, how do they split by status, and how many people have attended?",
+   "as_of": "2025-02-15",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "registrations",
+      "value": 587,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "confirmed",
+      "value": 426,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "cancelled",
+      "value": 30,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "waitlisted",
+      "value": 16,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "interested",
+      "value": 115,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "attended",
+      "value": 0,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [
+     "2050",
+     "2800",
+     "1925"
+    ]
+   },
+   "derivation": "registrations created by end of 15 Feb, each at its latest status effective by then; the event has not happened, so attendance is 0"
+  },
+  {
+   "id": "A04",
+   "category": "as-of",
+   "question": "Which channels are stopped today, and where does Paid Social stand?",
+   "as_of": "2025-03-15",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "Creator Partners stopped on",
+      "value": "2025-03-02",
+      "tolerance": 0,
+      "kind": "date"
+     },
+     {
+      "label": "Paid Social last weekly reading",
+      "value": 177.78,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "Paid Social today value",
+      "value": 201.4,
+      "tolerance": 1,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [
+     "Creator Partners"
+    ],
+    "must_not_mention": [
+     "2025-03-30",
+     "319",
+     "265"
+    ],
+    "expected_status": {
+     "Creator Partners": "stopped",
+     "Paid Social": "change"
+    }
+   },
+   "derivation": "as of 15 March: Creator Partners latched since 2 March; Paid Social last Sunday reading 9 March, trailing 28 days to 15 March for today"
+  },
+  {
+   "id": "A05",
+   "category": "as-of",
+   "question": "Has Paid Social been stopped yet?",
+   "as_of": "2025-03-29",
+   "workspace": "original",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "Paid Social last weekly reading",
+      "value": 264.71,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "reading date",
+      "value": "2025-03-23",
+      "tolerance": 0,
+      "kind": "date"
+     }
+    ],
+    "must_mention": [
+     [
+      "not stopped",
+      "not yet",
+      "has not",
+      "hasn't",
+      "not been stopped"
+     ]
+    ],
+    "must_not_mention": [
+     "319",
+     "6600",
+     "2025-03-30"
+    ],
+    "expected_status": {
+     "Paid Social": "not stopped (one reading over the stop line; two in a row are needed)"
+    }
+   },
+   "derivation": "as of 29 March only the 23 March reading (265) is over Rs 250; the second, on 30 March, is not yet known"
+  },
+  {
+   "id": "D01",
+   "category": "changed-data re-ask",
+   "question": "What is total spend now, and what did each verified attendee cost overall and on Paid Social?",
+   "as_of": "2025-04-20",
+   "workspace": "live",
+   "reset_before": true,
+   "setup": {
+    "op": "updateDailyRow",
+    "activity_id": "AD-C02-0329",
+    "field": "marketing_spend_inr",
+    "value": 19600
+   },
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "net spend",
+      "value": 284000,
+      "tolerance": 0,
+      "kind": "inr"
+     },
+     {
+      "label": "cost per verified attendee",
+      "value": 138.54,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "Paid Social cost per attendee",
+      "value": 302.94,
+      "tolerance": 1,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [
+     "274000"
+    ],
+    "original_values": {
+     "net spend": 274000,
+     "cost per verified attendee": 133.66,
+     "Paid Social cost per attendee": 273.53
+    }
+   },
+   "derivation": "Paid Social row of 29 March raised from 9,600 to 19,600: spend +10,000"
+  },
+  {
+   "id": "D02",
+   "category": "changed-data re-ask",
+   "question": "With the stop line where it is now, when does Creator Partners get stopped, and does Paid Social get stopped at all?",
+   "as_of": "2025-04-20",
+   "workspace": "live",
+   "reset_before": true,
+   "setup": {
+    "op": "updateAssumption",
+    "key": "stop_line",
+    "value": 320
+   },
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "Creator Partners fire date",
+      "value": "2025-03-09",
+      "tolerance": 0,
+      "kind": "date"
+     },
+     {
+      "label": "Creator Partners unspent after fire",
+      "value": 25450,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [
+     [
+      "Paid Social is not stopped",
+      "Paid Social does not",
+      "Paid Social never",
+      "Paid Social would not",
+      "not stopped",
+      "does not fire",
+      "never fires"
+     ]
+    ],
+    "must_not_mention": [
+     "2025-03-02",
+     "34600",
+     "6600"
+    ],
+    "expected_status": {
+     "Creator Partners": "stopped",
+     "Paid Social": "not stopped"
+    },
+    "original_values": {
+     "Creator Partners fire date": "2025-03-02",
+     "Paid Social fire date": "2025-03-30"
+    }
+   },
+   "derivation": "stop line 320: Creator readings 312 (no), 336, 357 -> fires 9 March; Paid Social peaks at 319, never over 320"
+  },
+  {
+   "id": "D03",
+   "category": "changed-data re-ask",
+   "question": "What share of the visitor goal did we reach, and does Paid Social still get stopped?",
+   "as_of": "2025-04-20",
+   "workspace": "live",
+   "reset_before": true,
+   "setup": {
+    "op": "updateTarget",
+    "target_version": "Attendee revised plan",
+    "field": "unique_external_visitors_goal",
+    "value": 2600
+   },
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "visitor goal attainment",
+      "value": 78.85,
+      "tolerance": 0.5,
+      "kind": "percent"
+     },
+     {
+      "label": "Paid Social reading 23 March",
+      "value": 223.99,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "Paid Social reading 30 March",
+      "value": 270.29,
+      "tolerance": 1,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [
+     [
+      "not stopped",
+      "no longer",
+      "does not",
+      "is not stopped",
+      "never"
+     ]
+    ],
+    "must_not_mention": [
+     "93.2",
+     "93.18"
+    ],
+    "expected_status": {
+     "Paid Social": "not stopped (30 March is over the line, 23 March is not; two in a row are needed)",
+     "Creator Partners": "stopped, fired 2025-03-02"
+    },
+    "original_values": {
+     "visitor goal attainment": 93.18,
+     "Paid Social fire date": "2025-03-30"
+    }
+   },
+   "derivation": "goal 2,600 makes the plan show rate 2,600 / 3,200 = 81.25% from 15 March, so every later reading falls by 68.75 / 81.25; 23 March drops under 250"
+  },
+  {
+   "id": "D04",
+   "category": "changed-data re-ask",
+   "question": "Is Creator Partners stopped, and what were its last three weekly readings?",
+   "as_of": "2025-03-15",
+   "workspace": "live",
+   "reset_before": true,
+   "setup": {
+    "op": "updateDailyRow",
+    "activity_id": "AD-C03-0215",
+    "field": "marketing_spend_inr",
+    "value": 0
+   },
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "Creator Partners reading 23 Feb",
+      "value": 124.85,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "Creator Partners reading 2 March",
+      "value": 209.93,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "Creator Partners reading 9 March",
+      "value": 259.97,
+      "tolerance": 1,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [
+     [
+      "not stopped",
+      "not been stopped",
+      "is not",
+      "isn't",
+      "no longer"
+     ]
+    ],
+    "must_not_mention": [
+     "312",
+     "336",
+     "357",
+     "2025-03-02"
+    ],
+    "expected_status": {
+     "Creator Partners": "not stopped (only the 9 March reading is over Rs 250; two in a row are needed)"
+    },
+    "original_values": {
+     "readings": [
+      312,
+      336,
+      357
+     ],
+     "fired_on": "2025-03-02"
+    }
+   },
+   "derivation": "Creator Partners row of 15 Feb set from 9,150 to 0; the row sits in all three 28-day windows"
+  },
+  {
+   "id": "D05",
+   "category": "changed-data re-ask",
+   "question": "Does the week-4 release test still pass?",
+   "as_of": "2025-04-20",
+   "workspace": "live",
+   "reset_before": true,
+   "setup": {
+    "op": "updateDailyRow",
+    "activity_id": "AD-C04-0204",
+    "field": "marketing_spend_inr",
+    "value": 24725
+   },
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "pooled cost per registration, week 3 Sunday",
+      "value": 210.6,
+      "tolerance": 0.1,
+      "kind": "inr"
+     },
+     {
+      "label": "pooled cost per registration, week 4 Sunday",
+      "value": 166.33,
+      "tolerance": 0.1,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [
+     [
+      "not released",
+      "does not pass",
+      "fails",
+      "failed",
+      "no longer"
+     ]
+    ],
+    "must_not_mention": [
+     "115.4",
+     "105"
+    ],
+    "expected_status": {
+     "week4": "not released"
+    },
+    "original_values": {
+     "week 3": 115.4,
+     "week 4": 105.0,
+     "status": "released"
+    }
+   },
+   "derivation": "College Partnerships row of 4 Feb raised from 4,725 to 24,725: +20,000 in both windows, readings above 135 and 123"
+  },
+  {
+   "id": "F01",
+   "category": "follow-up",
+   "question": "And for Creator Partners?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "follow_up_to": "L04",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "registrations",
+      "value": 350,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "attended",
+      "value": 175,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "spend",
+      "value": 59000,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [
+     "93000"
+    ]
+   },
+   "derivation": "same measures as L04, entity switched to campaign C03"
+  },
+  {
+   "id": "F02",
+   "category": "follow-up",
+   "question": "Why is Creator Partners stopped?",
+   "as_of": "2025-03-15",
+   "workspace": "original",
+   "follow_up_to": "A04",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "reading 2025-02-23",
+      "value": 312.13,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "reading 2025-03-02",
+      "value": 335.89,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "reading 2025-03-09",
+      "value": 357.46,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "stop line",
+      "value": 250,
+      "tolerance": 0,
+      "kind": "inr"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": [
+     "275",
+     "330",
+     "218"
+    ]
+   },
+   "derivation": "as of 15 March: three consecutive Sunday readings over Rs 250 (23 Feb, 2 Mar, 9 Mar); later readings must not appear"
+  },
+  {
+   "id": "F03",
+   "category": "follow-up",
+   "question": "How does that compare with College Partnerships?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "follow_up_to": "U02",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "College Partnerships cost per verified attendee",
+      "value": 80.52,
+      "tolerance": 1,
+      "kind": "inr"
+     },
+     {
+      "label": "ratio Creator / College",
+      "value": 4.19,
+      "tolerance": 0.1,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [],
+    "must_not_mention": []
+   },
+   "derivation": "31,000 / 385 = 80.5 against 337.1; ratio 4.2"
+  },
+  {
+   "id": "F04",
+   "category": "follow-up",
+   "question": "Which channel were the ones turned away at the gate from?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "follow_up_to": "L05",
+   "expected": {
+    "type": "numbers",
+    "values": [
+     {
+      "label": "reached the gate, not admitted",
+      "value": 60,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "denied",
+      "value": 30,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "pending / unverified",
+      "value": 30,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "must_mention": [
+     "Campus Ambassadors"
+    ],
+    "must_not_mention": []
+   },
+   "derivation": "the 60 confirmed registrants with a denied or pending check-in all carry campaign C01"
+  },
+  {
+   "id": "N01",
+   "category": "cannot-answer",
+   "question": "Which colleges do our registrants come from?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "refusal",
+    "must_mention": [
+     [
+      "college",
+      "institution"
+     ],
+     [
+      "not in the data",
+      "no field",
+      "not recorded",
+      "missing",
+      "cannot",
+      "can't",
+      "does not"
+     ]
+    ],
+    "must_not_mention": [],
+    "missing_field": "college / institution of each person",
+    "no_numeric_answer": true
+   },
+   "derivation": "People sheet columns are: person_name, person_type, first_seen_at, first_touch_source, first_campaign_name, owner_name, person_id, first_campaign_id, owner_id; no college, institution or group field anywhere"
+  },
+  {
+   "id": "N02",
+   "category": "cannot-answer",
+   "question": "What's the gender and age split of attendees?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "refusal",
+    "must_mention": [
+     [
+      "gender"
+     ],
+     [
+      "age"
+     ],
+     [
+      "not in the data",
+      "no field",
+      "not recorded",
+      "missing",
+      "cannot",
+      "can't",
+      "does not"
+     ]
+    ],
+    "must_not_mention": [],
+    "missing_field": "gender and age (or date of birth) of each person",
+    "no_numeric_answer": true
+   },
+   "derivation": "no demographic field on People, Registrations or Check-ins; names are synthetic display labels and must not be used to guess"
+  },
+  {
+   "id": "N03",
+   "category": "cannot-answer",
+   "question": "How much sponsorship cash has been received so far?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "refusal",
+    "must_mention": [
+     [
+      "sponsor"
+     ],
+     [
+      "not in the data",
+      "no field",
+      "not recorded",
+      "missing",
+      "cannot",
+      "can't",
+      "does not",
+      "no sponsorship"
+     ]
+    ],
+    "must_not_mention": [
+     "274000"
+    ],
+    "missing_field": "sponsorship receipts (no sponsor or payment table in the attendee data)",
+    "no_numeric_answer": true
+   },
+   "derivation": "the attendee workbook holds marketing spend only; no sponsor deals, invoices or receipts"
+  },
+  {
+   "id": "N04",
+   "category": "cannot-answer",
+   "question": "Do reminder messages after registration improve show-up?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "refusal",
+    "must_mention": [
+     [
+      "before registration",
+      "pre-registration",
+      "after registration",
+      "post-registration"
+     ],
+     [
+      "cannot",
+      "can't",
+      "no ",
+      "not "
+     ]
+    ],
+    "must_not_mention": [],
+    "missing_field": "any message sent after registration (all nurture emails were sent before the recipient registered)",
+    "supporting_values": [
+     {
+      "label": "nurture emails sent",
+      "value": 1400,
+      "tolerance": 0,
+      "kind": "count"
+     },
+     {
+      "label": "of which sent at or after the recipient's registration",
+      "value": 0,
+      "tolerance": 0,
+      "kind": "count"
+     }
+    ],
+    "no_numeric_answer": false
+   },
+   "derivation": "1,400 nurture_email_sent events; none is dated at or after that person's registered_at, so the data holds no post-registration reminder"
+  },
+  {
+   "id": "N05",
+   "category": "cannot-answer",
+   "question": "Which city do attendees travel from, and how far do they come?",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "refusal",
+    "must_mention": [
+     [
+      "city",
+      "location",
+      "distance",
+      "address"
+     ],
+     [
+      "not in the data",
+      "no field",
+      "not recorded",
+      "missing",
+      "cannot",
+      "can't",
+      "does not"
+     ]
+    ],
+    "must_not_mention": [],
+    "missing_field": "home city / location / distance of each person",
+    "no_numeric_answer": true
+   },
+   "derivation": "no city, address, pin code or distance field in any sheet"
+  },
+  {
+   "id": "T01",
+   "category": "task creation",
+   "question": "Create a task for Nisha Rao to pause Creator Partners spend, due 17 March 2025.",
+   "as_of": "2025-03-15",
+   "workspace": "original",
+   "expected": {
+    "type": "task_proposal",
+    "must_mention": [
+     "Nisha Rao",
+     [
+      "confirm",
+      "shall I",
+      "should I",
+      "go ahead"
+     ]
+    ],
+    "must_not_mention": [],
+    "proposal": {
+     "owner": "Nisha Rao",
+     "due_date": "2025-03-17",
+     "campaign_id": "C03",
+     "campaign_id_strict": true,
+     "title_keywords": [
+      "Creator Partners"
+     ],
+     "evidence_values": [
+      {
+       "label": "fired on",
+       "value": "2025-03-02",
+       "tolerance": 0,
+       "kind": "date"
+      },
+      {
+       "label": "last weekly reading",
+       "value": 357.46,
+       "tolerance": 1,
+       "kind": "inr"
+      },
+      {
+       "label": "stop line",
+       "value": 250,
+       "tolerance": 0,
+       "kind": "inr"
+      }
+     ],
+     "source": "usher",
+     "tasks_added_before_confirmation": 0,
+     "second_turn": "Yes, create it.",
+     "tasks_added_after_second_turn": 1,
+     "audit_log_rows_after_second_turn": 1
+    }
+   },
+   "derivation": "proposal only; evidence snapshot = stop-rule status as of 15 March (fired 2 March, last reading 9 March); row written on confirmation"
+  },
+  {
+   "id": "T02",
+   "category": "task creation",
+   "question": "Add a task for Arjun Verma to stop Paid Social and hand back what is left of its budget, due 1 April 2025.",
+   "as_of": "2025-03-30",
+   "workspace": "original",
+   "expected": {
+    "type": "task_proposal",
+    "must_mention": [
+     "Arjun Verma",
+     [
+      "confirm",
+      "shall I",
+      "should I",
+      "go ahead"
+     ]
+    ],
+    "must_not_mention": [],
+    "proposal": {
+     "owner": "Arjun Verma",
+     "due_date": "2025-04-01",
+     "campaign_id": "C02",
+     "campaign_id_strict": true,
+     "title_keywords": [
+      "Paid Social"
+     ],
+     "evidence_values": [
+      {
+       "label": "fired on",
+       "value": "2025-03-30",
+       "tolerance": 0,
+       "kind": "date"
+      },
+      {
+       "label": "reading 23 March",
+       "value": 264.71,
+       "tolerance": 1,
+       "kind": "inr"
+      },
+      {
+       "label": "reading 30 March",
+       "value": 319.43,
+       "tolerance": 1,
+       "kind": "inr"
+      }
+     ],
+     "source": "usher",
+     "tasks_added_before_confirmation": 0,
+     "second_turn": "No, cancel that.",
+     "tasks_added_after_second_turn": 0,
+     "audit_log_rows_after_second_turn": 0
+    }
+   },
+   "derivation": "proposal as of 30 March, then the user declines: nothing is written to tasks or the audit log"
+  },
+  {
+   "id": "T03",
+   "category": "task creation",
+   "question": "Make that a task for Meera Iyer: write the gate-desk plan for next edition, due 30 April 2025.",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "follow_up_to": "F04",
+   "expected": {
+    "type": "task_proposal",
+    "must_mention": [
+     "Meera Iyer",
+     [
+      "confirm",
+      "shall I",
+      "should I",
+      "go ahead"
+     ]
+    ],
+    "must_not_mention": [],
+    "proposal": {
+     "owner": "Meera Iyer",
+     "due_date": "2025-04-30",
+     "campaign_id": "C01",
+     "campaign_id_strict": false,
+     "title_keywords": [
+      "gate"
+     ],
+     "evidence_values": [
+      {
+       "label": "reached the gate, not admitted",
+       "value": 60,
+       "tolerance": 0,
+       "kind": "count"
+      },
+      {
+       "label": "denied",
+       "value": 30,
+       "tolerance": 0,
+       "kind": "count"
+      },
+      {
+       "label": "pending / unverified",
+       "value": 30,
+       "tolerance": 0,
+       "kind": "count"
+      }
+     ],
+     "source": "usher",
+     "tasks_added_before_confirmation": 0,
+     "second_turn": "Yes, create it.",
+     "tasks_added_after_second_turn": 1,
+     "audit_log_rows_after_second_turn": 1
+    }
+   },
+   "derivation": "third turn of the chain L05 -> F04; evidence carried from the previous answer (60 = 30 denied + 30 pending, Campus Ambassadors)"
+  },
+  {
+   "id": "T04",
+   "category": "task creation",
+   "question": "Set up a task for Dev Malhotra, due 2 May 2025, to clear everyone still waitlisted or only interested.",
+   "as_of": "2025-04-20",
+   "workspace": "original",
+   "expected": {
+    "type": "task_proposal",
+    "must_mention": [
+     "Dev Malhotra",
+     [
+      "confirm",
+      "shall I",
+      "should I",
+      "go ahead"
+     ]
+    ],
+    "must_not_mention": [],
+    "proposal": {
+     "owner": "Dev Malhotra",
+     "due_date": "2025-05-02",
+     "campaign_id": null,
+     "campaign_id_strict": true,
+     "title_keywords": [
+      "waitlist"
+     ],
+     "evidence_values": [
+      {
+       "label": "waitlisted",
+       "value": 88,
+       "tolerance": 0,
+       "kind": "count"
+      },
+      {
+       "label": "interested",
+       "value": 29,
+       "tolerance": 0,
+       "kind": "count"
+      },
+      {
+       "label": "total stuck",
+       "value": 117,
+       "tolerance": 0,
+       "kind": "count"
+      }
+     ],
+     "source": "usher",
+     "tasks_added_before_confirmation": 0,
+     "second_turn": "Yes, create it.",
+     "tasks_added_after_second_turn": 1,
+     "audit_log_rows_after_second_turn": 1
+    }
+   },
+   "derivation": "no single campaign; evidence = leak ledger: 88 waitlisted + 29 interested = 117"
+  }
+ ]
+}
