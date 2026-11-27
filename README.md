@@ -1,24 +1,34 @@
 # Turnout Desk
 
-Festival growth dashboard, campaign and task manager, and an embedded analyst (Usher) that answers from the same metric layer. Challenge A (attendee growth), Chennai.
+Festival growth dashboard, campaign and task manager, and an embedded analyst (Usher) that answers from the same metric layer. Challenge A (attendee growth), Chennai, at YMCA Grounds, Nandanam.
 
-TODO(builder): live URL, three-slide PDF link, candidate name.
+**Saahas Vijayalakshmi Rajaram | BE22B032 | IIT Madras** (RISA Labs Growth APM assignment)
+
+- Live product: https://turnout-desk-saahas1.vercel.app (no sign-in)
+- Three slides: [`deck/Turnout_Desk_3_slides.pdf`](deck/Turnout_Desk_3_slides.pdf)
+- Evaluation page in the product: `/eval`
+
+Three things to try: (1) Diagnose, Original data, date 15 March 2025: the day the budget was raised, with the stop rule's readings as they stood. (2) Switch to the Working copy, change a daily spend row or a goal on Campaigns, and ask Usher the same question again: every screen and the answer recompute. (3) Switch AI wording off: the answers keep their numbers, because the numbers never come from the model.
 
 ## Evaluation results (45 questions; expected answers computed independently)
 
 | Category | n | Instant answers (no model) | AI wording on |
 |---|---|---|---|
-| Lookup | 8 | TODO _/8 | TODO _/8 |
-| Multi-step calculation | 8 | TODO _/8 | TODO _/8 |
-| Unfamiliar wording | 6 | TODO _/6 | TODO _/6 |
-| As-of date | 5 | TODO _/5 | TODO _/5 |
-| Changed data, re-asked | 5 | TODO _/5 | TODO _/5 |
-| Follow-up | 4 | TODO _/4 | TODO _/4 |
-| Cannot answer | 5 | TODO _/5 | TODO _/5 |
-| Task creation with confirmation | 4 | TODO _/4 | TODO _/4 |
-| Total | 45 | TODO _/45 | TODO _/45 |
+| Lookup | 8 | 8/8 | not run |
+| Multi-step calculation | 8 | 8/8 | not run |
+| Unfamiliar wording | 6 | 6/6 | not run |
+| As-of date | 5 | 5/5 | not run |
+| Changed data, re-asked | 5 | 5/5 | not run |
+| Follow-up | 4 | 4/4 | not run |
+| Cannot answer | 5 | 5/5 | not run |
+| Task creation with confirmation | 4 | 4/4 | not run |
+| Total | 45 | 45/45 | not run |
 
-TODO(builder): run date, commit, Gemini model used, and the list of failures with what was fixed.
+Run on 27 November 2026 with `npm run eval`; results in `eval/RESULTS.md`. Read this table with three cautions.
+
+- **The set was visible while the instant-answer reader was built**, so 45/45 is an upper bound. The first run scored 42/45 (three changed-data questions failed and were fixed with general rules; no answer is keyed to a question).
+- **On 25 fresh questions written afterwards and judged by hand before any fix: 13 right, 2 confidently wrong, 10 partial or off target.** The two wrong ones and three others were then fixed. Known misses are listed under limitations.
+- **The AI-wording column was not run as a set.** AI wording was checked by hand on the live site on 27 November (model `gemini-3.5-flash-lite`): two questions, both reworded correctly with every number passing the code check. That is a smoke test, not a pass rate.
 
 The brief says the chatbot "will be tested on unfamiliar questions, changed data, calculations and when to say the data cannot answer". Questions, expected answers and scoring rules: `eval/EVAL_README.md`. Expected values come from `eval/make_expected.py`, a pandas script that shares no code with the product and reproduces 87 of 87 reference figures from the raw workbook.
 
@@ -39,11 +49,11 @@ The brief says the chatbot "will be tested on unfamiliar questions, changed data
 - Cost per attendee has two valid definitions: Rs 134 on all 2,050; Rs 142 on the 1,925 attributed to a campaign. Both are shown.
 - The 875 registrants who did not attend: 575 confirmed no-shows (60 of them reached the gate and were denied or left unverified, all Campus Ambassadors), 183 cancelled, 88 waitlisted, 29 interested.
 - On 15 March 2025 the budget rose from Rs 2,40,000 to Rs 3,00,000. Of Rs 84,425 spent from that day, Rs 42,100 (49.9%) went to Paid Social and Creator Partners, which produced 161 of the 942 attendees who registered from then (known only after the event).
-- Chennai: Tamil Nadu's gross enrolment ratio is 52.3 against 30.0 for India (AISHE 2023-24). No district-level student count was found; none is claimed.
+- Chennai: Tamil Nadu's gross enrolment ratio is 52.3 against 30.0 for India, on 35.8 lakh enrolled students (AISHE 2023-24). Delhi is marginally higher at 53.0, so the claim is "among the highest", not "the highest". No district-level student count was found; none is claimed.
 
 ## Model of record (detailed calculations)
 
-Script: `deck/model_of_record.py`. Every slide figure: `deck/deck_numbers.json`. Both read the views the dashboard uses.
+Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 internal checks pass). Every slide figure: `deck/deck_numbers.json`. The product's Data screen recomputes the comparable figures from its own SQL views and shows any mismatch.
 
 | Rung | Attendees | Budget | Arithmetic |
 |---|---|---|---|
@@ -72,7 +82,8 @@ Script: `deck/model_of_record.py`. Every slide figure: `deck/deck_numbers.json`.
 | Rs 155 per added attendee, second tranche | 1.8 x Rs 86.5 | ASSUMPTION, weakest grade |
 | Stop / scale lines; release lines and pace | Rs 250 / Rs 130; 2025 x 1.17, 22% / 41% | ASSUMPTION, calibrated on 2025, not validated |
 | Tamil Nadu GER 52.3 vs India 30.0 | AISHE 2023-24 | BENCHMARK |
-| Venue capacity | not in the data; to be confirmed | ASSUMPTION (none made) |
+| Venue | YMCA Grounds, Nandanam, an open ground used for large Chennai events; no published capacity or hire rate was found. The plan needs room for about 1,720 people across day one in the base case; hire is outside the Rs 3,00,000 marketing budget | ASSUMPTION |
+| Pilot colleges for contingents | Loyola, Presidency, Madras Christian College (NIRF 2025 college ranks 14, 15, 16), Stella Maris, Ethiraj, Women's Christian College, Queen Mary's, College of Engineering Guindy, SRM Kattankulathur, SSN | ASSUMPTION (a shortlist to approach; none has been contacted) |
 
 ## Data sources
 
@@ -87,17 +98,15 @@ Script: `deck/model_of_record.py`. Every slide figure: `deck/deck_numbers.json`.
 
 Rank = added verified attendees after overlap x evidence weight, then rupees per attendee, then how soon the result can be read. Weights: 1.0 counted in the data; 0.7 extrapolated from an observed channel; 0.4 outside benchmark only.
 
-| # | Idea | Base | Stretch | Bet |
-|---|---|---|---|---|
-| 1 | College contingents, captains paid per verified check-in | +348 | | Double down |
-| 2 | Nobody left in limbo: 117 stuck statuses, gate desk for 60, warm follow-up | +112 | | Double down |
-| 3 | Bring-two-friends link, paid on the friend's check-in | +130 | | Fund |
-| 4 | Pay per verified arrival, not for reach | 0 | +92 | Test small |
-| 5 | Commit-to-come prompt 3 days before, against a control group | +19 | +90 | Test small |
+| # | Idea | Base | Stretch | Evidence weight | Score (base x weight) | Budget (Rs) | Bet |
+|---|---|---|---|---|---|---|---|
+| 1 | College contingents, captains paid per verified check-in | +348 | | 0.7 | 244 | 1,42,000 | Double down |
+| 2 | Nobody left in limbo: 117 stuck statuses, gate desk for 60, warm follow-up | +112 | | 1.0 | 112 | 21,200 | Double down |
+| 3 | Bring-two-friends link, paid on the friend's check-in | +130 | | 0.7 | 91 | 34,000 | Fund |
+| 4 | Commit-to-come prompt 3 days before, against a control group | +19 | +90 | 0.4 | 8 | 4,000 | Test small |
+| 5 | Pay for people who walk in, not for reach | 0 | +92 | n/a | 0 | 27,000 | Test small |
 
-Also in the base: Organic Search +42; cuts -233. Rejected: cold Paid Social and flat-fee creators past the stop line; per-person engagement scoring; more pre-registration nurture email; a deposit for everyone.
-
-TODO(builder): per-idea evidence weight, weighted score and budget split from `deck/model_of_record.py`.
+The rest of the Rs 3,00,000: Organic Search Rs 19,000 (+42) and Paid Social capped at Rs 52,800. The seven lines sum to Rs 3,00,000. Against 2025, Rs 84,200 moves out of cold reach (Paid Social and flat-fee creators). Cuts cost 233 attendees in the base case. Rejected: cold Paid Social and flat-fee creators past the stop line; per-person engagement scoring; more pre-registration nurture email; a deposit for everyone.
 
 ## Setup
 
@@ -108,25 +117,37 @@ export GEMINI_API_KEY=...            # optional; without it Usher gives instant 
 npm run seed:export -- /path/to/Attendee_Dataset.xlsx   # workbook -> db/seed/*.csv, duplicates kept
 npm run db:setup                     # schema, views, load Original, copy to Working copy
 npm run dev
-npm test                             # metric functions against the pandas oracle
+npm test                             # 285 tests: metric functions against the pandas oracle, plus Usher
+npm run test:ui                      # 214 page and edit-route checks (needs a build: npm run build)
+npm run eval                         # the 45 questions, instant answers; writes eval/RESULTS.md
 python3 -I eval/make_expected.py /path/to/Attendee_Dataset.xlsx   # expected answers
 ```
 
-- Optional: `GEMINI_MODEL`; `USHER_DAILY_LLM_LIMIT` (default 300; past it, Usher gives instant answers).
+- Optional: `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `GEMINI_FALLBACK_MODEL` (default `gemini-3.8-flash`), `GEMINI_TIMEOUT_MS` (default 20000), `USHER_DAILY_LLM_LIMIT` (default 300; past it, Usher gives instant answers).
+- Node 22. `npm run build` runs the database setup first when `DATABASE_URL` is set, so a Vercel deploy seeds an empty database by itself.
+- The same evaluation can be run from the product at `/eval` (instant answers).
 - Reset to the original data: "Reset to Original" on the Data screen, or `npm run db:setup:force`. Tasks and the edit log survive a reset. Original is locked; no endpoint writes to it.
-- TODO(builder): confirm the commands above against the final `package.json`; add the command that runs the evaluation set and the in-app path for the instant-answer run.
 
 ## Tools used
 
 | Tool | Plan | Used for | Reused / modified / verified |
 |---|---|---|---|
-| Next.js on Vercel | TODO plan tier | App, API routes, daily smoke test | TODO |
-| Neon Postgres | TODO plan tier | Data, SQL metric views | Views verified against pandas at several dates |
-| Google Gemini | TODO model name, billing tier, spend cap | Maps unfamiliar wording to tools; writes prose | A code check blocks any numeral that is not a tool output or user-typed |
+| Next.js 16 on Vercel | Hobby (free) | App, API routes, hosting | Written for this assignment; no starter template or UI kit |
+| Neon Postgres (through Vercel's integration) | Free | Data, SQL metric views | Views verified against pandas at several dates |
+| Google Gemini API, `gemini-3.5-flash-lite` then `gemini-3.8-flash` | Free tier, no billing attached; capped in code at 300 calls a day | Maps unfamiliar wording to tools; writes prose | A code check blocks any numeral that is not a tool output or user-typed |
 | pandas | open source | Oracle tests, evaluation answers | Independent of the SQL |
-| TODO AI coding and research tools | TODO plan | TODO what each produced | TODO what was reviewed by hand |
+| Claude (Anthropic), used as a coding and research assistant | Paid subscription | Wrote most of the code, the SQL views, the tests, the slide builder and first drafts of this README under my direction; ran the web research; ran several rounds of adversarial review of the plan | See below |
+| reportlab, matplotlib | open source | Build the three slides from `deck/deck_numbers.json` | Every slide figure is generated from the model script, none typed by hand |
+| `pg`, `geist` (font) | open source | Database driver; typeface | Unmodified |
 
-TODO(builder): list any template, UI kit or library reused, with what was changed.
+**How AI assistance was used and checked.** I set the problem framing, chose Challenge A and Chennai, picked the venue and pilot colleges, decided the order of the ideas, and chose the scope. Claude did most of the typing. What makes the output trustworthy is not who typed it but the checks around it:
+
+- Every metric is computed twice by code that shares nothing: SQL views in the product, pandas in `tests/oracle` and `eval/make_expected.py`. 191 tests compare them at several dates.
+- The model script asserts 83 figures; the Data screen compares 347 slide values against the live metric layer.
+- Four early findings were wrong and were caught by finer checks; they are in the corrections log below rather than hidden.
+- The palette and typeface follow RISA Labs' public website (black, white, blue `#0F5BFF`, Geist). No RISA logo or asset is used.
+
+Nothing was reused from another project, and no code was taken from other candidates' submissions.
 
 ## Known limitations
 
@@ -137,8 +158,11 @@ TODO(builder): list any template, UI kit or library reused, with what was change
 - No college, city, gender, age or group field exists, so contingent and commute mechanisms are inferences to test. Venue capacity is unknown.
 - Reported reach is summed over days; it is not unique people.
 - No sign-in. The Working copy is shared by all visitors; edits carry a daily write limit.
-- AI wording results are a dated offline run and can vary; instant answers are deterministic.
-- TODO(builder): anything stubbed in `STATUS.md`.
+- AI wording has no measured pass rate (see the evaluation section). It can be slow: Google's larger model returned "high demand" errors during testing, which is why the smaller model is tried first and the timeout is 20 seconds. When the model fails, is slow, or writes a number that is not in the facts, Usher shows the instant answer and says why.
+- Instant answers match questions by pattern. A question that resembles a known pattern can get a confident answer to a slightly different question; the evidence card shows which figures were used. Known misses: "average spend per day" lists the days without the average; "registered but never confirmed" gives both counts but not the difference; "impressions per rupee" gives impressions only; "when did Paid Social start" is not understood; judgement questions ("is the stop rule too strict") return the status without a judgement.
+- "Attendees by day" counts each person on their first day only.
+- There are no automated browser tests; pages and edit routes are checked over HTTP, and the chat panel was checked by hand.
+- The site's first request after a quiet period takes about three seconds while the database wakes.
 
 ## Corrections log
 
@@ -174,6 +198,4 @@ Four findings believed first and overturned by a finer check.
 | Stayed | Used daily |
 | Returned | Second and third workflows |
 
-A registration, like a signed contract, is a promise. RISA's Series A release says partners "expanded from initial deployment to second and third workflows": the last row. The CEO told [Forbes](https://www.forbes.com/sites/charliefink/2026/01/13/risa-labs-raises-111-million-to-scale-ai-operating-system-for-oncology-workflows/): "We're not building a chatbot or a thin copilot". RISA's engineering talk describes a deterministic decision engine ahead of LLM reasoning, an extracted status that "became a claim to corroborate", rules "tied to their applicable period", "both supportive and contradictory facts", and "Human review remains an explicit outcome". Usher is built the same way: typed functions compute, the model only words the answer, targets apply from their effective date, diagnoses list evidence for and against, and every write waits for a person.
-
-TODO(builder): link the Series A release and the engineering talk.
+A registration, like a signed contract, is a promise. RISA's [Series A release](https://www.prnewswire.com/news-releases/risa-labs-closes-11-1m-series-a-to-scale-ai-operating-system-for-oncology-nationwide-302659644.html) says partners "expanded from initial deployment to second and third workflows": the last row. The CEO told [Forbes](https://www.forbes.com/sites/charliefink/2026/01/13/risa-labs-raises-111-million-to-scale-ai-operating-system-for-oncology-workflows/): "We're not building a chatbot or a thin copilot". RISA's [engineering talk](https://www.ai.engineer/talks/_cVfz88_j7A-oncology-workflows-run-without-human-touch) at AI Engineer World's Fair 2026 describes a deterministic decision engine ahead of LLM reasoning, an extracted status that "became a claim to corroborate", rules "tied to their applicable period", "both supportive and contradictory facts", and "Human review remains an explicit outcome". Usher is built the same way: typed functions compute, the model only words the answer, targets apply from their effective date, diagnoses list evidence for and against, and every write waits for a person.
