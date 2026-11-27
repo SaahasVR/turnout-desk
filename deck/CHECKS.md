@@ -107,7 +107,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 
 | On the slide | Key | Value in deck_numbers.json | Unit | Label | Derivation |
 |---|---|---|---|---|---|
-| Rs 3,00,000 | `plan.budget` | 300000 | Rs | ASSUMPTION | committed budget for the next edition = the 2025 revised budget (Targets row 2) |
+| Rs 3,00,000 | `plan.budget` | 300000 | Rs | CHOICE | Same total as 2025's revised budget (Rs 3,00,000), so the plan is judged on the same money |
 | 2,470 | `base.att` | 2470 | people | DERIVED | br.total_unrounded (2469.7) rounded to a whole person |
 | 20% | `base.uplift` | 0.2047 | ratio | DERIVED | br.total_unrounded / f25.att - 1 |
 | 2,990 | `stretch.att` | 2990 | people | DERIVED | st.total_unrounded (2993.8) rounded DOWN to the nearest ten and stated as 'about' |
@@ -125,10 +125,14 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 233 | `br.print.cuts` | -233 | people | DERIVED | br.cuts (-232.51) as printed |
 | 521 | `br.print.rel` | 521 | people | DERIVED | br.rel_net (520.4999) as printed; the three printed lines are rounded so that they add to base.att (largest-remainder rounding), which takes this line up from 520.50 |
 | 132 | `br.print.leak` | 132 | people | DERIVED | br.leakfix (131.67) as printed |
-| 1.5x | `as.mult_base` | 1.5000 | ratio | ASSUMPTION | added relationship-channel spend costs 1.5 x the 2025 average per attendee (diminishing returns) |
-| 10% | `as.overlap_base` | 0.1000 | ratio | ASSUMPTION | share of added relationship-channel attendees removed as overlap (same student reached twice) |
-| 70% | `as.gate_base` | 0.7000 | ratio | ASSUMPTION | share of the gate losses a staffed desk recovers |
-| 60% | `as.stuck_base` | 0.6000 | ratio | ASSUMPTION | share of expected attendance realised from stuck registrations once confirmed |
+| 1.5x | `as.mult_base` | 1.5000 | ratio | ESTIMATE | Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed |
+| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan |
+| 10% | `as.overlap_base` | 0.1000 | ratio | ESTIMATE | Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students |
+| 70% | `as.gate_base` | 0.7000 | ratio | ESTIMATE | Of the 60 people lost at the gate, 30 were left unverified (a desk can resolve these) and 30 were denied; recovering all 30 unverified and a third of the denied gives 40 of 60, about 70% |
+| 30 | `gate.lost_pending` | 30 | people | DATA | of gate.lost: left pending and unverified |
+| 30 | `gate.lost_denied` | 30 | people | DATA | of gate.lost: denied and never admitted |
+| 60% | `as.stuck_base` | 0.6000 | ratio | ESTIMATE | 2025 confirmed 89% of registrations; these 117 already failed to confirm once, so two thirds of that rate, about 60% |
+| 89.3% | `f25.confirm_share` | 0.8929 | ratio | DATA | 2025 confirmed registrations / registrations (2,500 / 2,800) |
 | 1,720 | `d1.base` | 1720 | people | DERIVED | rung total x d1.share, to the nearest ten (1723); assumes the 2025 day split |
 | Rs 100 | `stretch.cpa` | 100.2055 | Rs per attendee | DERIVED | plan.budget / st.total_unrounded |
 | 524 | `st.gap_plain` | 524.1885 | people | DERIVED | st.gap without its sign |
@@ -138,18 +142,18 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | +25 | `st.part.stuck` | 25.0671 | people | DERIVED | stretch less base: 90% against 60% realised on stuck registrations |
 | +20 | `st.part.warm` | 20.3454 | people | DERIVED | stretch less base: warm follow-up converts 20% against 10% |
 | +12 | `st.part.gate` | 12.0000 | people | DERIVED | stretch less base: 90% against 70% of gate losses recovered |
-| 5% | `as.overlap_stretch` | 0.0500 | ratio | ASSUMPTION | stretch overlap |
-| 90% | `as.gate_stretch` | 0.9000 | ratio | ASSUMPTION | stretch gate recovery |
+| 5% | `as.overlap_stretch` | 0.0500 | ratio | ESTIMATE | Stretch overlap, half the base guard |
+| 90% | `as.gate_stretch` | 0.9000 | ratio | ESTIMATE | Stretch: all 30 unverified and 80% of the 30 denied, 54 of 60, about 90% |
 | 2,090 | `d1.stretch` | 2090 | people | DERIVED | rung total x d1.share, to the nearest ten (2088); assumes the 2025 day split |
 | Rs 6,00,000 | `plan.budget_double` | 600000 | Rs | DERIVED | 2 x plan.budget |
-| Rs 155 | `t2.cost` | 155 | Rs per added attendee | ASSUMPTION | cost of an attendee bought with the second Rs 3 lakh: 1.8 x the relationship channels' 2025 average (rel.cpa), at about four times their 2025 spend; weakest evidence grade |
+| Rs 155 | `t2.cost` | 155 | Rs per added attendee | ESTIMATE | cost of an attendee bought with the second Rs 3 lakh: 1.8 x the relationship channels' 2025 average (rel.cpa), at about four times their 2025 spend; weakest evidence grade |
 | 4,405 | `t2.line` | 4405.4839 | people | DERIVED | base.att + plan.budget / t2.cost = 2,470 + 3,00,000 / 155 |
 | Rs 144 | `t2.sens.lo.cost` | 144 | Rs per added attendee | DERIVED | the base plan's own footing: 1.5 x rel.cpa / (1 - 10% overlap) |
-| Rs 250 | `t2.sens.stop.cost` | 250 | Rs per added attendee | ASSUMPTION | the stop line |
+| Rs 250 | `t2.sens.stop.cost` | 250 | Rs per added attendee | ESTIMATE | The stop line: above it the rule withdraws money, so no added attendee costs more |
 | 4,550 | `t2.sens.lo.att` | 4550 | people | DERIVED | base.att + plan.budget / 144, to the nearest ten (4553) |
 | 3,670 | `t2.sens.stop.att` | 3670 | people | DERIVED | base.att + plan.budget / 250, to the nearest ten (3670) |
-| 4 | `rel_test.checkpoint_a` | 4 | season week | ASSUMPTION | first half released at the Sunday close of this week |
-| 6 | `rel_test.checkpoint_b` | 6 | season week | ASSUMPTION | second half released at the Sunday close of this week |
+| 4 | `rel_test.checkpoint_a` | 4 | season week | CHOICE | A third of the 12-week season: early enough to place the money, late enough for 50-registration readings |
+| 6 | `rel_test.checkpoint_b` | 6 | season week | CHOICE | Halfway through the season; the last point at which a half can still be spent |
 | about 4 times | `t2.spend_multiple` | 4.0574 | ratio | DERIVED | (bf.rel_spend + second Rs 3,00,000) / rel.spend |
 | 3,070 | `d1.t2` | 3070 | people | DERIVED | rung total x d1.share, to the nearest ten (3073); assumes the 2025 day split |
 | 17,000 | `bm.venue_crowd` | 17000 | people | BENCHMARK | organiser-reported crowd at the KYN Live concert, YMCA Grounds, Nandanam, 29 March 2025: https://chennaivision.com/chennai-grooves-at-the-kyn-live-fusion-music-concert/ |
@@ -169,7 +173,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 3,013 | `bf.regs` | 3013.1002 | registrations | DERIVED | plan attendees per channel / that channel's 2025 show rate (Paid Social: its pre-3-March registrations) + warm follow-up registrations |
 | 2,345 | `bf.reg_att` | 2344.6602 | people | DERIVED | channel attendees + gate, stuck, prompt and warm follow-up lines |
 | 77.8% | `bf.show` | 0.7782 | ratio | DERIVED | bf.reg_att / bf.regs |
-| 125 | `bf.walkins` | 125 | people | ASSUMPTION | walk-ins held at the 2025 count |
+| 125 | `bf.walkins` | 125 | people | ESTIMATE | Held at the 2025 count (125); nothing in the plan targets walk-ins |
 | 3.7% | `f25.sess_per_reach` | 0.0370 | ratio | DERIVED | f25.sessions / f25.reach |
 | 11.4% | `f25.reg_per_sess` | 0.1136 | ratio | DERIVED | f25.regs / f25.sessions |
 | 81% | `bf.rel_reg_share` | 0.8096 | ratio | DERIVED | share of channel registrations from the five relationship channels |
@@ -180,49 +184,49 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 450 | `ch.cp.regs` | 450 | registrations | DATA | external registrations attributed to College Partnerships |
 | 85.6% | `ch.cp.show` | 0.8556 | ratio | DERIVED | ch.cp.att / ch.cp.regs |
 | Rs 81 | `ch.cp.cpa` | 80.5195 | Rs per attendee | DERIVED | ch.cp.spend / ch.cp.att |
-| 1 grow | `ch.cp.priority` | 1 | rank | ASSUMPTION | priority set by cost per verified attendee and room to grow (judgement) |
+| 1 grow | `ch.cp.priority` | 1 | rank | CHOICE | Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped) |
 | Student Referrals | `ch.sr.name` | Student Referrals | text | DATA | Campaigns sheet, campaign_name |
 | 49,000 | `ch.sr.reach_k` | 49000 | reach events | DERIVED | ch.sr.reach rounded to the nearest thousand |
 | 410 | `ch.sr.identified` | 410 | people | DATA | external people whose first campaign is Student Referrals |
 | 350 | `ch.sr.regs` | 350 | registrations | DATA | external registrations attributed to Student Referrals |
 | 78.6% | `ch.sr.show` | 0.7857 | ratio | DERIVED | ch.sr.att / ch.sr.regs |
 | Rs 69 | `ch.sr.cpa` | 69.0909 | Rs per attendee | DERIVED | ch.sr.spend / ch.sr.att |
-| 1 grow | `ch.sr.priority` | 1 | rank | ASSUMPTION | priority set by cost per verified attendee and room to grow (judgement) |
+| 1 grow | `ch.sr.priority` | 1 | rank | CHOICE | Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped) |
 | Community Groups | `ch.cg.name` | Community Groups | text | DATA | Campaigns sheet, campaign_name |
 | 43,000 | `ch.cg.reach_k` | 43000 | reach events | DERIVED | ch.cg.reach rounded to the nearest thousand |
 | 250 | `ch.cg.identified` | 250 | people | DATA | external people whose first campaign is Community Groups |
 | 200 | `ch.cg.regs` | 200 | registrations | DATA | external registrations attributed to Community Groups |
 | 82.5% | `ch.cg.show` | 0.8250 | ratio | DERIVED | ch.cg.att / ch.cg.regs |
 | Rs 97 | `ch.cg.cpa` | 96.9697 | Rs per attendee | DERIVED | ch.cg.spend / ch.cg.att |
-| 1 grow | `ch.cg.priority` | 1 | rank | ASSUMPTION | priority set by cost per verified attendee and room to grow (judgement) |
+| 1 grow | `ch.cg.priority` | 1 | rank | CHOICE | Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped) |
 | Campus Ambassadors | `ch.ca.name` | Campus Ambassadors | text | DATA | Campaigns sheet, campaign_name |
 | 89,000 | `ch.ca.reach_k` | 89000 | reach events | DERIVED | ch.ca.reach rounded to the nearest thousand |
 | 600 | `ch.ca.identified` | 600 | people | DATA | external people whose first campaign is Campus Ambassadors |
 | 520 | `ch.ca.regs` | 520 | registrations | DATA | external registrations attributed to Campus Ambassadors |
 | 75.0% | `ch.ca.show` | 0.7500 | ratio | DERIVED | ch.ca.att / ch.ca.regs |
 | Rs 108 | `ch.ca.cpa` | 107.6923 | Rs per attendee | DERIVED | ch.ca.spend / ch.ca.att |
-| 1 grow | `ch.ca.priority` | 1 | rank | ASSUMPTION | priority set by cost per verified attendee and room to grow (judgement) |
+| 1 grow | `ch.ca.priority` | 1 | rank | CHOICE | Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped) |
 | Organic Search | `ch.os.name` | Organic Search | text | DATA | Campaigns sheet, campaign_name |
 | 45,000 | `ch.os.reach_k` | 45000 | reach events | DERIVED | ch.os.reach rounded to the nearest thousand |
 | 290 | `ch.os.identified` | 290 | people | DATA | external people whose first campaign is Organic Search |
 | 250 | `ch.os.regs` | 250 | registrations | DATA | external registrations attributed to Organic Search |
 | 78.0% | `ch.os.show` | 0.7800 | ratio | DERIVED | ch.os.att / ch.os.regs |
 | Rs 72 | `ch.os.cpa` | 71.7949 | Rs per attendee | DERIVED | ch.os.spend / ch.os.att |
-| 2 small pool | `ch.os.priority` | 2 | rank | ASSUMPTION | priority set by cost per verified attendee and room to grow (judgement) |
+| 2 small pool | `ch.os.priority` | 2 | rank | CHOICE | Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped) |
 | Paid Social | `ch.ps.name` | Paid Social | text | DATA | Campaigns sheet, campaign_name |
 | 2,01,000 | `ch.ps.reach_k` | 201000 | reach events | DERIVED | ch.ps.reach rounded to the nearest thousand |
 | 960 | `ch.ps.identified` | 960 | people | DATA | external people whose first campaign is Paid Social |
 | 680 | `ch.ps.regs` | 680 | registrations | DATA | external registrations attributed to Paid Social |
 | 50.0% | `ch.ps.show` | 0.5000 | ratio | DERIVED | ch.ps.att / ch.ps.regs |
 | Rs 274 | `ch.ps.cpa` | 273.5294 | Rs per attendee | DERIVED | ch.ps.spend / ch.ps.att |
-| 3 capped | `ch.ps.priority` | 3 | rank | ASSUMPTION | priority set by cost per verified attendee and room to grow (judgement) |
+| 3 capped | `ch.ps.priority` | 3 | rank | CHOICE | Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped) |
 | Creator Partners | `ch.cr.name` | Creator Partners | text | DATA | Campaigns sheet, campaign_name |
 | 1,41,000 | `ch.cr.reach_k` | 141000 | reach events | DERIVED | ch.cr.reach rounded to the nearest thousand |
 | 490 | `ch.cr.identified` | 490 | people | DATA | external people whose first campaign is Creator Partners |
 | 350 | `ch.cr.regs` | 350 | registrations | DATA | external registrations attributed to Creator Partners |
 | 50.0% | `ch.cr.show` | 0.5000 | ratio | DERIVED | ch.cr.att / ch.cr.regs |
 | Rs 337 | `ch.cr.cpa` | 337.1429 | Rs per attendee | DERIVED | ch.cr.spend / ch.cr.att |
-| 4 test only | `ch.cr.priority` | 4 | rank | ASSUMPTION | priority set by cost per verified attendee and room to grow (judgement) |
+| 4 test only | `ch.cr.priority` | 4 | rank | CHOICE | Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped) |
 | 35.8 lakh | `bm.tn_enrol` | 3580000 | students | BENCHMARK | Tamil Nadu higher-education enrolment, AISHE 2023-24: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf |
 | 52.3 | `bm.ger_tn` | 52.3000 | gross enrolment ratio | BENCHMARK | Tamil Nadu higher-education gross enrolment ratio (18-23), AISHE 2023-24, as given in the benchmarks report; to be confirmed against the AISHE report: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf |
 | 30.0 | `bm.ger_india` | 30.0000 | gross enrolment ratio | BENCHMARK | All-India higher-education gross enrolment ratio (18-23), AISHE 2023-24, as given in the benchmarks report; to be confirmed against the AISHE report: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf |
@@ -230,8 +234,8 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 6.4% | `bm.chn_share_lo` | 0.0644 | ratio | BENCHMARK | Chennai district population / Tamil Nadu population, Census 2011 = 4,646,732 / 72,147,030 |
 | 12.0% | `bm.chn_share_hi` | 0.1199 | ratio | BENCHMARK | Chennai urban agglomeration population / Tamil Nadu population, Census 2011 = 8,653,521 / 72,147,030 |
 | Census 2011 | `bm.census_year` | Census 2011 | text | BENCHMARK | Census of India 2011: Tamil Nadu 72,147,030; Chennai district 4,646,732; Chennai urban agglomeration 8,653,521 |
-| 2.3 lakh | `mk.students_lo` | 230574.9878 | students | ASSUMPTION | bm.tn_enrol x bm.chn_share_lo; assumes Chennai holds students in proportion to population, which understates a city where colleges cluster |
-| 4.3 lakh | `mk.students_hi` | 429395.4329 | students | ASSUMPTION | bm.tn_enrol x bm.chn_share_hi; same assumption on the wider metropolitan area |
+| 2.3 lakh | `mk.students_lo` | 230574.9878 | students | ESTIMATE | bm.tn_enrol x bm.chn_share_lo; assumes Chennai holds students in proportion to population, which understates a city where colleges cluster |
+| 4.3 lakh | `mk.students_hi` | 429395.4329 | students | ESTIMATE | bm.tn_enrol x bm.chn_share_hi; same assumption on the wider metropolitan area |
 | 0.9% | `mk.share_2025` | 0.0089 | ratio | DERIVED | 2025 verified attendees (2,050) / mk.students_lo |
 | 1.9% | `mk.share_t2` | 0.0191 | ratio | DERIVED | second-tranche target (about 4,400) / mk.students_lo |
 | Rs 134 | `cost.per_verified` | 133.6585 | Rs per attendee | DERIVED | f25.spend / f25.att (all verified attendees incl. walk-ins): 2,74,000 / 2,050 |
@@ -241,7 +245,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 
 | On the slide | Key | Value in deck_numbers.json | Unit | Label | Derivation |
 |---|---|---|---|---|---|
-| Rs 3,00,000 | `plan.budget` | 300000 | Rs | ASSUMPTION | committed budget for the next edition = the 2025 revised budget (Targets row 2) |
+| Rs 3,00,000 | `plan.budget` | 300000 | Rs | CHOICE | Same total as 2025's revised budget (Rs 3,00,000), so the plan is judged on the same money |
 | +348 | `idea.1.base` | 348.4510 | people | DERIVED | College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap |
 | +112 | `idea.2.base` | 112.4796 | people | DERIVED | gate desk + stuck registrations confirmed + warm follow-up (42.0 + 50.1 + 20.3 in the base) |
 | Rs 84,200 | `plan.freed` | 84200 | Rs | DERIVED | 2025 spend less plan spend in Paid Social and Creator Partners (40,200 + 44,000) |
@@ -249,44 +253,45 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | Rs 81 | `ch.cp.cpa` | 80.5195 | Rs per attendee | DERIVED | ch.cp.spend / ch.cp.att |
 | +552 | `idea.1.stretch` | 551.7141 | people | DERIVED | College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap at the stretch assumptions |
 | Rs 1,42,000 | `bud.idea.1` | 142000 | Rs | DERIVED | plan lines of College Partnerships + Campus Ambassadors + Community Groups (56,000 + 60,000 + 26,000) |
-| 10 | `thr.pilot_colleges` | 10 | colleges | ASSUMPTION | pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available) |
-| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ASSUMPTION | at or under this: scale; calibrated on 2025, not validated |
+| 10 | `thr.pilot_colleges` | 10 | colleges | CHOICE | pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available) |
+| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan |
 | 117 | `stuck.total` | 117 | registrations | DERIVED | stuck.waitlisted + stuck.interested |
 | 60 | `gate.lost` | 60 | people | DATA | people with a check-in record but no admitted + verified check-in |
 | +170 | `idea.2.stretch` | 169.8921 | people | DERIVED | gate desk + stuck registrations confirmed + warm follow-up (42.0 + 50.1 + 20.3 in the base) at the stretch assumptions |
 | Rs 21,200 | `bud.idea.2` | 21200 | Rs | DERIVED | bud.idea2_ops + plan.reserve (11,000 + 10,200); split of the show-up operations line is an ASSUMPTION |
-| Rs 10,200 | `plan.reserve` | 10200 | Rs | ASSUMPTION | reserve, unallocated at the start |
+| Rs 10,200 | `plan.reserve` | 10200 | Rs | CHOICE | Money held back for scale steps; about one step (thr.step) |
 | 2025 | `y.event_year` | 2025 | year | DATA | Event sheet, event_starts_at |
-| 0 | `thr.stuck_target` | 0 | registrations | ASSUMPTION | stuck registrations a week before the event |
-| 0.5% | `thr.gate_target` | 0.0050 | ratio | ASSUMPTION | target share of arrivals left unresolved |
+| 0 | `thr.stuck_target` | 0 | registrations | CHOICE | Every registration resolved before the event (2025 left 117 unresolved) |
+| 0.5% | `thr.gate_target` | 0.0050 | ratio | ESTIMATE | A sixth of 2025's 3.0% |
 | Rs 69 | `ch.sr.cpa` | 69.0909 | Rs per attendee | DERIVED | ch.sr.spend / ch.sr.att |
 | 78.6% | `ch.sr.show` | 0.7857 | ratio | DERIVED | ch.sr.att / ch.sr.regs |
 | +130 | `idea.3.base` | 130.2632 | people | DERIVED | Student Referrals gross add (144.7 in the base) less overlap |
 | +206 | `idea.3.stretch` | 206.2500 | people | DERIVED | Student Referrals gross add (144.7 in the base) less overlap at the stretch assumptions |
 | Rs 34,000 | `bud.idea.3` | 34000 | Rs | DERIVED | plan line of Student Referrals |
-| 0.045 | `thr.ref_scale` | 0.0450 | ratio | ASSUMPTION | weekly referral registrations per earlier registrant: scale at or above this (the best 2025 week) |
-| 3 | `thr.prompt_days` | 3 | days | ASSUMPTION | the prompt is sent this many days before the event |
+| 0.045 | `thr.ref_scale` | 0.0450 | ratio | ESTIMATE | weekly referral registrations per earlier registrant: scale at or above this (the best 2025 week) |
+| 3 | `thr.prompt_days` | 3 | days | ESTIMATE | Late enough to be remembered, early enough for a freed place to go to an unconfirmed registrant |
 | 67.8% | `bm.sms_without` | 0.6780 | ratio | BENCHMARK | attendance without a text reminder, Cochrane review CD007458 (health appointments, 8 trials, 6,615 people): https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments |
 | 78.6% | `bm.sms_with` | 0.7860 | ratio | BENCHMARK | attendance with a text reminder, same Cochrane review |
 | +19 | `idea.4.base` | 19.1892 | people | DERIVED | show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) |
 | +90 | `idea.4.stretch` | 90.0325 | people | DERIVED | show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) at the stretch assumptions |
 | Rs 4,000 | `bud.idea.4` | 4000 | Rs | DERIVED | messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION |
-| 60% | `thr.reply_scale` | 0.6000 | ratio | ASSUMPTION | reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists) |
-| Rs 130 | `as.bounty_price` | 130 | Rs per verified arrival | ASSUMPTION | fixed price paid per verified arrival on the test line (= the scale line) |
+| 60% | `thr.reply_scale` | 0.6000 | ratio | ESTIMATE | No reply-rate history exists; 2025 nurture emails were opened 70.9% of the time and clicked 29.2%. A reply asks more than an open and less than a sign-up; 60% sits near the open rate |
+| Rs 130 | `as.bounty_price` | 130 | Rs per verified arrival | ESTIMATE | Equal to the scale line (Rs 130), the most the plan pays for an added attendee anywhere else |
+| 10 | `as.crew_size` | 10 | people | ESTIMATE | College-fest group-dance entries are commonly capped at 8 to 16 performers (10 at Manipal's Rubaru, 12 at Sangam's La Union, 16 at Aquaregia; a few allow 25); quiz and music crews are smaller, and each brings a few supporters, so 10 people per crew |
 | 0 | `idea.5.base` | 0.0000 | people | DERIVED | crew test: zero in the base (no 2025 data), plan.test_line / as.bounty_price in the stretch |
 | +92 | `idea.5.stretch` | 92.3077 | people | DERIVED | crew test: zero in the base (no 2025 data), plan.test_line / as.bounty_price in the stretch at the stretch assumptions |
 | Rs 12,000 | `bud.idea.5` | 12000 | Rs | DERIVED | plan.test_line only: the crew test. The Rs 15,000 Creator Partners line is shown with the reduced lines (bud.reduced) |
-| 4 | `thr.crew_week` | 4 | week | ASSUMPTION | week by which crew registrations are read |
+| 4 | `thr.crew_week` | 4 | week | ESTIMATE | Week 4 of 12, the same checkpoint as the release test, leaving eight weeks to fill slots |
 | Rs 72 | `ch.os.cpa` | 71.7949 | Rs per attendee | DERIVED | ch.os.spend / ch.os.att |
 | +42 | `idea.organic.base` | 41.7857 | people | DERIVED | Organic Search gross add (46.4) less overlap; a reallocation, not an idea |
 | +66 | `idea.organic.stretch` | 66.1607 | people | DERIVED | Organic Search at the stretch assumptions |
-| Rs 19,000 | `bud.os` | 19000 | Rs | ASSUMPTION | Organic Search; a reallocation, not an idea |
+| Rs 19,000 | `bud.os` | 19000 | Rs | CHOICE | Organic Search line; a small pool, topped up rather than scaled |
 | Rs 394 | `ps.late_cpa` | 394.1176 | Rs per attendee | DERIVED | ps.late_spend / ps.late_att |
 | Rs 337 | `ch.cr.cpa` | 337.1429 | Rs per attendee | DERIVED | ch.cr.spend / ch.cr.att |
 | 233 | `idea.cuts.base` | -232.5085 | people | DERIVED | br.cuts; the same in base and stretch |
 | Rs 67,800 | `bud.reduced` | 67800 | Rs | DERIVED | reduced lines: Paid Social capped + Creator Partners cut (52,800 + 15,000); their attendees are inside idea.cuts |
-| Rs 52,800 | `bud.ps` | 52800 | Rs | ASSUMPTION | Paid Social capped; not an idea |
-| Rs 15,000 | `plan.cr.spend` | 15000 | Rs | ASSUMPTION | plan allocation for Creator Partners (Proposal A section 3.4) |
+| Rs 52,800 | `bud.ps` | 52800 | Rs | CHOICE | Paid Social capped at what it spent before 3 March 2025 (Rs 52,800), the week its results fell from Rs 222 to Rs 394 per attendee |
+| Rs 15,000 | `plan.cr.spend` | 15000 | Rs | CHOICE | Creators keep about a quarter of their 2025 spend (Rs 59,000), under the weekly stop rule |
 | 2,050 | `f25.att` | 2050 | people | DATA | unique external people with an admitted + verified check-in |
 | 2,470 | `base.att` | 2470 | people | DERIVED | br.total_unrounded (2469.7) rounded to a whole person |
 | 2,990 | `stretch.att` | 2990 | people | DERIVED | st.total_unrounded (2993.8) rounded DOWN to the nearest ten and stated as 'about' |
@@ -297,16 +302,16 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 0 | `idea.5.base_plain` | 0.0000 | people | DERIVED | idea.5.base without its sign |
 | 42 | `idea.organic.base_plain` | 41.7857 | people | DERIVED | idea.organic.base without its sign |
 | 2,468 | `idea.check_rounded` | 2468 | people | DERIVED | 2,050 - 233 + 348 + 112 + 130 + 19 + 0 + 42 from the rounded lines |
-| 1.0 | `idea.2.evidence` | 1.0000 | weight | ASSUMPTION | strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
-| 0.7 | `idea.1.evidence` | 0.7000 | weight | ASSUMPTION | strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
-| 0.4 | `idea.4.evidence` | 0.4000 | weight | ASSUMPTION | strength of evidence: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
+| 1.0 | `idea.2.evidence` | 1.0000 | weight | CHOICE | Ranking framework: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
+| 0.7 | `idea.1.evidence` | 0.7000 | weight | CHOICE | Ranking framework: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
+| 0.4 | `idea.4.evidence` | 0.4000 | weight | CHOICE | Ranking framework: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only |
 | 244 | `idea.1.score` | 243.6000 | points | DERIVED | idea.1.base (rounded) x idea.1.evidence |
 | 112 | `idea.2.score` | 112.0000 | points | DERIVED | idea.2.base (rounded) x idea.2.evidence |
 | 91 | `idea.3.score` | 91.0000 | points | DERIVED | idea.3.base (rounded) x idea.3.evidence |
 | 8 | `idea.4.score` | 7.6000 | points | DERIVED | idea.4.base (rounded) x idea.4.evidence |
 | 0 | `idea.5.score` | 0.0000 | points | DERIVED | idea.5.base (rounded) x idea.5.evidence |
-| 10% | `as.overlap_base` | 0.1000 | ratio | ASSUMPTION | share of added relationship-channel attendees removed as overlap (same student reached twice) |
-| Rs 12,000 | `plan.test_line` | 12000 | Rs | ASSUMPTION | test line paid per verified arrival (idea 5); counted as zero attendees in the base |
+| 10% | `as.overlap_base` | 0.1000 | ratio | ESTIMATE | Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students |
+| Rs 12,000 | `plan.test_line` | 12000 | Rs | CHOICE | Crew test, paid per verified arrival; counted as zero attendees in the base |
 | about 9 | `as.crews` | 9.2308 | crews | DERIVED | ceiling the test buys: plan.test_line / as.bounty_price / as.crew_size |
 | 1.2 points | `eng.bro_within_gap` | 0.0120 | ratio | DERIVED | the same gap computed inside each channel, averaged with weights = downloaders per channel, in points |
 | 69.0% | `eng.nurture_yes` | 0.6900 | ratio | DATA | show rate of registrants who had been sent the nurture email (always before registration) |
@@ -322,7 +327,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | Rs 41,200 | `stop.frozen_net` | 41200 | Rs | DERIVED | stop.cr.unspent + stop.ps.unspent (34,600 + 6,600) |
 | 4 | `rule.window_weeks` | 4 | weeks | DERIVED | rule.window_days / 7 |
 | Rs 5,000 | `stop.frozen_credits` | 5000 | Rs | DERIVED | credits posted after the fire dates |
-| 50 | `rule.min_regs` | 50 | registrations | ASSUMPTION | a reading counts only if its window holds at least this many registrations |
+| 50 | `rule.min_regs` | 50 | registrations | ESTIMATE | Below 50 registrations, one registration moves a reading by more than 2% |
 | 2 March | `stop.cr.fired` | 2025-03-02 | date | DERIVED | Creator Partners: second of two consecutive valid Sunday readings strictly over Rs 250 |
 | Rs 34,600 | `stop.cr.unspent` | 34600 | Rs | DATA | Creator Partners: net ledger rows dated strictly after 2025-03-02, through 2025-04-18 |
 | 30 March | `stop.ps.fired` | 2025-03-30 | date | DERIVED | Paid Social: second of two consecutive valid Sunday readings strictly over Rs 250 |
@@ -339,49 +344,54 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | Rs 22,900 | `stop.frozen_after_raise` | 22900 | Rs | DERIVED | part of stop.frozen_net dated on or after the budget raise (16,300 + 6,600) |
 | Rs 3 lakh | `plan.budget_lakh` | 3.0000 | Rs lakh | DERIVED | plan.budget / 1,00,000 |
 | Rs 1,50,000 | `rel_test.half` | 150000 | Rs | DERIVED | plan.budget / 2 |
-| 4 | `rel_test.checkpoint_a` | 4 | season week | ASSUMPTION | first half released at the Sunday close of this week |
-| 6 | `rel_test.checkpoint_b` | 6 | season week | ASSUMPTION | second half released at the Sunday close of this week |
+| 4 | `rel_test.checkpoint_a` | 4 | season week | CHOICE | A third of the 12-week season: early enough to place the money, late enough for 50-registration readings |
+| 6 | `rel_test.checkpoint_b` | 6 | season week | CHOICE | Halfway through the season; the last point at which a half can still be spent |
 | 12 | `season.weeks` | 12 | weeks | DATA | Monday-to-Sunday weeks from first spend to the event weekend |
-| Rs 135 | `rel_test.wk3.line` | 135 | Rs per registration | ASSUMPTION | stored plan line for season week 3 = rel_test.wk3.cpr25 x 1.17 (134.97), fixed and not recomputed |
-| Rs 123 | `rel_test.wk4.line` | 123 | Rs per registration | ASSUMPTION | stored plan line for season week 4 = rel_test.wk4.cpr25 x 1.17 (122.83), fixed and not recomputed |
-| Rs 113 | `rel_test.wk5.line` | 113 | Rs per registration | ASSUMPTION | stored plan line for season week 5 = rel_test.wk5.cpr25 x 1.17 (113.00), fixed and not recomputed |
-| Rs 103 | `rel_test.wk6.line` | 103 | Rs per registration | ASSUMPTION | stored plan line for season week 6 = rel_test.wk6.cpr25 x 1.17 (103.20), fixed and not recomputed |
+| Rs 135 | `rel_test.wk3.line` | 135 | Rs per registration | ESTIMATE | stored plan line for season week 3 = rel_test.wk3.cpr25 x 1.17 (134.97), fixed and not recomputed |
+| Rs 123 | `rel_test.wk4.line` | 123 | Rs per registration | ESTIMATE | stored plan line for season week 4 = rel_test.wk4.cpr25 x 1.17 (122.83), fixed and not recomputed |
+| Rs 113 | `rel_test.wk5.line` | 113 | Rs per registration | ESTIMATE | stored plan line for season week 5 = rel_test.wk5.cpr25 x 1.17 (113.00), fixed and not recomputed |
+| Rs 103 | `rel_test.wk6.line` | 103 | Rs per registration | ESTIMATE | stored plan line for season week 6 = rel_test.wk6.cpr25 x 1.17 (103.20), fixed and not recomputed |
 | Rs 115.4 | `rel_test.wk3.cpr25` | 115.3571 | Rs per registration | DATA | 2025 pooled relationship-channel spend / registrations in the 28 days to 2025-02-09 (24225 / 210) |
 | Rs 105.0 | `rel_test.wk4.cpr25` | 104.9847 | Rs per registration | DATA | 2025 pooled relationship-channel spend / registrations in the 28 days to 2025-02-16 (34225 / 326) |
 | Rs 96.6 | `rel_test.wk5.cpr25` | 96.5831 | Rs per registration | DATA | 2025 pooled relationship-channel spend / registrations in the 28 days to 2025-02-23 (42400 / 439) |
 | Rs 88.2 | `rel_test.wk6.cpr25` | 88.2035 | Rs per registration | DATA | 2025 pooled relationship-channel spend / registrations in the 28 days to 2025-03-02 (40750 / 462) |
-| 22% | `rel_test.pace4` | 0.2200 | ratio | ASSUMPTION | cumulative registrations needed at week 4 as a share of the registration goal in force |
-| 41% | `rel_test.pace6` | 0.4100 | ratio | ASSUMPTION | cumulative registrations needed at week 6 as a share of the registration goal in force |
-| 1.17 | `rel_test.factor` | 1.1700 | ratio | ASSUMPTION | plan line = 2025 pooled cost per registration x this factor (= bf.cost_ratio, the base plan's own cost ratio) |
+| 22% | `rel_test.pace4` | 0.2200 | ratio | ESTIMATE | 2025's own pace at week 4 (22.3% of the registration goal), rounded down |
+| 41% | `rel_test.pace6` | 0.4100 | ratio | ESTIMATE | 2025's own pace at week 6 (41.9% of the registration goal), rounded down |
+| 1.17 | `rel_test.factor` | 1.1700 | ratio | ESTIMATE | plan line = 2025 pooled cost per registration x this factor (= bf.cost_ratio, the base plan's own cost ratio) |
 | 17% | `rel_test.factor_pct` | 0.1700 | ratio | DERIVED | rel_test.factor - 1 |
 | Rs 121 | `idea.1.cost_lo` | 120.7792 | Rs per attendee | DERIVED | lowest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost) |
 | Rs 162 | `idea.1.cost_hi` | 161.5385 | Rs per attendee | DERIVED | highest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost) |
-| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ASSUMPTION | at or under this: scale; calibrated on 2025, not validated |
-| Rs 250 | `rule.stop_line` | 250 | Rs per expected attendee | ASSUMPTION | over this on two Sundays running: stop; calibrated on 2025, not validated |
-| Rs 10,000 | `thr.step` | 10000 | Rs | ASSUMPTION | next amount released to a channel that reads at or under the scale line twice running |
-| 3 | `thr.first_reading_week` | 3 | season week | ASSUMPTION | earliest week a channel's 28-day window usually holds 50 registrations |
-| 20 | `thr.stuck_escalate` | 20 | registrations | ASSUMPTION | more stuck registrations than this on any day: escalate the same day |
-| 2% | `thr.gate_hour` | 0.0200 | ratio | ASSUMPTION | more than this share of arrivals unresolved in any hour: open the second desk |
+| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan |
+| Rs 250 | `rule.stop_line` | 250 | Rs per expected attendee | ESTIMATE | Just under Paid Social's 2025 cost per attendee (Rs 274), so that channel's level is caught; two Sundays running are required so that a one-week spike (Campus Ambassadors read Rs 274 once) does not stop a good channel |
+| Rs 10,000 | `thr.step` | 10000 | Rs | ESTIMATE | About the size of the reserve (Rs 10,200), so one scale step can be funded without cutting another line |
+| 3 | `thr.first_reading_week` | 3 | season week | ESTIMATE | earliest week a channel's 28-day window usually holds 50 registrations (2025 data) |
+| 20 | `thr.stuck_escalate` | 20 | registrations | ESTIMATE | A sixth of the 117 registrations left unconfirmed over the whole 2025 season, piling up on one day |
+| 2% | `thr.gate_hour` | 0.0200 | ratio | ESTIMATE | Two thirds of 2025's 3.0% unresolved at the gate (60 of 1,985 arrivals) |
 | 3.0% | `gate.unresolved_rate` | 0.0302 | ratio | DERIVED | gate.lost / f25.gate_arrivals (60 / 1,985) |
 | 0.017 | `ref.k_min` | 0.0168 | ratio | DATA | lowest weekly value of referral registrations / prior registrants of other channels |
 | 0.045 | `ref.k_max` | 0.0450 | ratio | DATA | highest weekly value of referral registrations / prior registrants of other channels |
-| 0.045 | `thr.ref_scale` | 0.0450 | ratio | ASSUMPTION | weekly referral registrations per earlier registrant: scale at or above this (the best 2025 week) |
-| 0.025 | `thr.ref_stop` | 0.0250 | ratio | ASSUMPTION | weekly referral registrations per earlier registrant: stop the perk under this by week 6 (2025 ran at this level with no perk) |
-| 6 | `thr.ref_stop_week` | 6 | season week | ASSUMPTION | week by which the referral rate must clear thr.ref_stop |
-| 3 | `thr.prompt_days` | 3 | days | ASSUMPTION | the prompt is sent this many days before the event |
-| 60% | `thr.reply_scale` | 0.6000 | ratio | ASSUMPTION | reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists) |
-| 40% | `thr.reply_stop` | 0.4000 | ratio | ASSUMPTION | reply rate to the prompt: under this, treat replies as information only |
-| 5% | `thr.optout` | 0.0500 | ratio | ASSUMPTION | opt-outs above this share: stop the message |
-| 4 | `thr.crew_week` | 4 | week | ASSUMPTION | week by which crew registrations are read |
-| 6 | `thr.crew_scale` | 6 | crews | ASSUMPTION | crews registered by thr.crew_week at or above which the test scales |
-| 8 | `thr.crew_conf` | 8 | people per crew | ASSUMPTION | people confirmed per crew at or above which a crew counts as strong |
-| 3 | `thr.crew_stop` | 3 | crews | ASSUMPTION | crews registered by thr.crew_week below which the test stops |
+| 0.045 | `thr.ref_scale` | 0.0450 | ratio | ESTIMATE | weekly referral registrations per earlier registrant: scale at or above this (the best 2025 week) |
+| 0.025 | `thr.ref_stop` | 0.0250 | ratio | ESTIMATE | weekly referral registrations per earlier registrant: stop the perk under this by week 6 (2025 ran at this level with no perk) |
+| 6 | `thr.ref_stop_week` | 6 | season week | ESTIMATE | Week 6, the second release-test checkpoint |
+| 3 | `thr.prompt_days` | 3 | days | ESTIMATE | Late enough to be remembered, early enough for a freed place to go to an unconfirmed registrant |
+| 60% | `thr.reply_scale` | 0.6000 | ratio | ESTIMATE | No reply-rate history exists; 2025 nurture emails were opened 70.9% of the time and clicked 29.2%. A reply asks more than an open and less than a sign-up; 60% sits near the open rate |
+| 40% | `thr.reply_stop` | 0.4000 | ratio | ESTIMATE | 40% sits between the 2025 email open rate (70.9%) and click rate (29.2%); below it the prompt reaches too few to matter |
+| 5% | `thr.optout` | 0.0500 | ratio | ESTIMATE | 2025 nurture emails drew 229 opt-outs on 1,400 sends (16.4%) from people who had not registered; a message to registrants should draw far fewer, so stop at under a third of that, 5% |
+| 4 | `thr.crew_week` | 4 | week | ESTIMATE | Week 4 of 12, the same checkpoint as the release test, leaving eight weeks to fill slots |
+| 6 | `thr.crew_scale` | 6 | crews | ESTIMATE | Two thirds of the 9 crews the Rs 12,000 test can pay for |
+| 8 | `thr.crew_conf` | 8 | people per crew | ESTIMATE | 2025 confirmed 89% of registrations; 8 of a crew of 10 is that rate, rounded down |
+| 3 | `thr.crew_stop` | 3 | crews | ESTIMATE | A third of the 9 crews the test can pay for; below it the money goes back to the reserve |
 | 150 | `pw.big.n` | 150 | people per arm | DERIVED | pw.big.n_exact to the nearest ten, stated as 'about' |
-| 60% | `pw.big.p1` | 0.6000 | ratio | ASSUMPTION | show rate in the lower arm of the worked example |
-| 75% | `pw.big.p2` | 0.7500 | ratio | ASSUMPTION | show rate in the higher arm of the worked example |
-| 70% | `pw.small.p1` | 0.7000 | ratio | ASSUMPTION | show rate in the lower arm of the worked example |
-| 75% | `pw.small.p2` | 0.7500 | ratio | ASSUMPTION | show rate in the higher arm of the worked example |
+| 60% | `pw.big.p1` | 0.6000 | ratio | CHOICE | Worked example for the sample-size note |
+| 75% | `pw.big.p2` | 0.7500 | ratio | CHOICE | Worked example for the sample-size note |
+| 70% | `pw.small.p1` | 0.7000 | ratio | CHOICE | Worked example for the sample-size note |
+| 75% | `pw.small.p2` | 0.7500 | ratio | CHOICE | Worked example for the sample-size note |
 | 1,250 | `pw.small.n` | 1250 | people per arm | DERIVED | pw.small.n_exact to the nearest ten, stated as 'about' |
+| 1.5x | `as.mult_base` | 1.5000 | ratio | ESTIMATE | Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed |
+| Rs 274 | `ch.ps.cpa` | 273.5294 | Rs per attendee | DERIVED | ch.ps.spend / ch.ps.att |
+| 70.9% | `eng.email_open` | 0.7086 | ratio | DATA | 2025 nurture emails opened / sent (992 / 1400) |
+| 29.2% | `eng.email_click` | 0.2921 | ratio | DATA | 2025 nurture emails clicked / sent (409 / 1400) |
+| 16.4% | `eng.optout_rate` | 0.1636 | ratio | DATA | 2025 opt-outs / nurture emails sent (229 / 1400) |
 | Paid Social | `ch.ps.name` | Paid Social | text | DATA | Campaigns sheet, campaign_name |
 | Creator Partners | `ch.cr.name` | Creator Partners | text | DATA | Campaigns sheet, campaign_name |
 | 2 Mar | `stop.cr.fired_short` | 2025-03-02 | date | DERIVED | stop.cr.fired |

@@ -67,25 +67,45 @@ Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 
 - Stop rule. Each Sunday, per channel: net spend over the last 28 days / (registrations in those days x planned show-up rate). At or under Rs 130 scale; Rs 130-250 change; over Rs 250 on two Sundays running, with 50+ registrations each, stop until a person reopens it. 2025 replay: Creator Partners reads 312 then 336 and stops 2 March (Rs 34,600 unspent); Paid Social reads 265 then 319 and stops 30 March (Rs 6,600). Total Rs 41,200. No relationship channel fires.
 - Release test for the second Rs 3 lakh, in two halves at weeks 4 and 6: pooled relationship-channel cost per registration at or under the season line (Rs 135, 123, 113, 103 for weeks 3-6) on two Sundays running, and registrations at 22% / 41% of goal. 2025 read Rs 115.4, 105.0, 96.6, 88.2 with pace 625 and 1,174 of 2,800. The line is 2025 x 1.17, so 2025 passes the cost condition by construction; the test asks whether the new season stays within 17% of 2025.
 
-## Assumptions
+## Assumptions and estimates
 
-| Item | Value | Label |
-|---|---|---|
-| Baseline funnel, channel table, leak ledger | above | DATA |
-| Targets and budget versions (15 Jan, 15 Mar 2025) | 1,800 -> 2,200 visitors; Rs 2,40,000 -> 3,00,000 | DATA |
-| Planned show-up rate used by the stop rule | 64.3%, then 68.75% (visitor goal / registration goal) | DATA (targets) |
-| Walk-ins repeat | 125 | ASSUMPTION |
-| Added relationship spend costs 1.5x 2025 (base), 1.0x (stretch) | Rs 86.5 x 1.5 | ASSUMPTION, extrapolated from observed channels |
-| Overlap between channels | 10% base, 5% stretch | ASSUMPTION (not measurable in the data) |
-| Gate and stuck-status recovery rates | in the script | ASSUMPTION |
-| Commit-to-come prompt lift | +19 base, +90 stretch | BENCHMARK only (appointment and vaccination trials; weakest grade) |
-| Rs 155 per added attendee, second tranche | 1.8 x Rs 86.5 | ASSUMPTION, weakest grade |
-| Stop / scale lines; release lines and pace | Rs 250 / Rs 130; 2025 x 1.17, 22% / 41% | ASSUMPTION, calibrated on 2025, not validated |
-| Tamil Nadu GER 52.3 vs India 30.0 | AISHE 2023-24 | BENCHMARK |
-| Crew test | about 9 crews of 10 people; scale at 6 crews by week 4, stop under 3 | ASSUMPTION (no 2025 data) |
-| Students in Chennai | about 2.3 to 4.3 lakh = 35.8 lakh x 6.4% to 12.0% | ASSUMPTION (population-share estimate from AISHE and Census 2011 figures) |
-| Venue | Holding the festival at YMCA Grounds, Nandanam is my choice; the brief names no venue. It is the open ground of the YMCA College of Physical Education. It has no published capacity, but an organiser reported over 17,000 people at the KYN Live concert there in March 2025, and a 2011 concert is listed at 20,000. The plan needs room for about 1,720 people on day one in the base case and about 3,070 with the second tranche, so the ground is not the constraint. Hire is outside the Rs 3,00,000 marketing budget and is not costed | ASSUMPTION (choice of venue); BENCHMARK (crowd figures from press reports, not verified counts) |
-| Pilot colleges for contingents | Loyola, Presidency, Madras Christian College (NIRF 2025 college ranks 14, 15, 16), Stella Maris, Ethiraj, Women's Christian College, Queen Mary's, College of Engineering Guindy, SRM Kattankulathur, SSN | A shortlist to approach; none has been contacted |
+Every figure that is not read straight from the 2025 workbook is one of three kinds, and each says why it has the value it has.
+
+- **ESTIMATE:** a reasoned figure, set from the 2025 data or a named benchmark.
+- **BENCHMARK:** taken from an outside source.
+- **CHOICE:** a decision in the plan, not a prediction.
+
+| Item | Value | Basis | Label |
+|---|---|---|---|
+| Baseline funnel, channel table, leak ledger | above | Read from the workbook after de-duplication and exclusions | DATA |
+| Targets and budget versions (15 Jan, 15 Mar 2025) | 1,800 then 2,200 visitors; Rs 2,40,000 then Rs 3,00,000 | Targets sheet | DATA |
+| Planned show-up rate used by the stop rule | 64.3%, then 68.75% | Visitor goal / registration goal in force on the day | DATA |
+| Walk-ins | 125 | Held at the 2025 count; nothing in the plan targets walk-ins | ESTIMATE |
+| Cost of added relationship-channel spend | 1.5x the 2025 average (base), 1.0x (stretch) | 1.5 x Rs 86.5 is about Rs 130, the scale line: the most the weekly rule keeps funding. The dearest relationship channel in 2025 cost Rs 108, so 1.5x allows for diminishing returns beyond anything observed. The stretch holds the 2025 average, which four of the five relationship channels met or beat | ESTIMATE |
+| Overlap between channels | 10% base, 5% stretch | Cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants were touched by two). A guard for contingents and referrals reaching the same students | ESTIMATE |
+| Gate losses recovered by a desk | 70% base, 90% stretch | Of the 60 lost at the gate, 30 were left unverified (fixable at a desk) and 30 were denied. All 30 unverified plus a third of the denied is 40 of 60; the stretch adds 80% of the denied, 54 of 60 | ESTIMATE |
+| Unconfirmed registrations recovered | 60% base, 90% stretch | 2025 confirmed 89.3% of registrations. These 117 already failed to confirm once, so the base takes two thirds of that rate; the stretch takes the full rate | ESTIMATE |
+| Follow-up calls to warm non-registrants | 10% base, 20% stretch | 2025 turned 50.5% of form starts into registrations. These 293 people started or took the brochure and stopped, so a fifth of that rate (base) and two fifths (stretch) | ESTIMATE |
+| Commit-to-come prompt lift | +4 points on Paid Social and Creator registrants (base); +8 there and +2 elsewhere (stretch) | Writing down a date and time raised follow-through by 4.0 points (Milkman et al.); text reminders raised attendance by 10.8 points (Cochrane), so the stretch takes about three quarters of that. Registrants who already show up at 75% to 86% get little | BENCHMARK |
+| Crew test | about 9 crews of 10 people; scale at 6 crews by week 4 with 8 confirmed each; stop under 3 | College-fest group-dance entries are commonly capped at 8 to 16 performers (10 at Manipal's Rubaru, 12 at Sangam's La Union, 16 at Aquaregia); quiz and music crews are smaller and bring supporters, so 10 people. Rs 12,000 / Rs 130 / 10 is about 9 crews; scale and stop are two thirds and one third of that ceiling; 8 of 10 is the 2025 confirm rate rounded down; week 4 is the release-test checkpoint | ESTIMATE |
+| Pay per verified arrival | Rs 130 | Equal to the scale line, the most the plan pays for an added attendee anywhere else | ESTIMATE |
+| Cost per added attendee, second tranche | Rs 155 | 1.8 x the 2025 relationship-channel average (Rs 86.5). It assumes those channels absorb about four times their 2025 spend, so costs rise further than the base's 1.5x. Shown with a range: Rs 144 gives about 4,550; Rs 250 gives 3,670. The weakest estimate in the plan | ESTIMATE |
+| Scale and stop lines | Rs 130 and Rs 250 per expected attendee | Rs 130 = 1.5 x the relationship channels' 2025 cost, the rate the plan assumes for added spend. Rs 250 sits just under Paid Social's 2025 Rs 274 per attendee; two Sundays running are required because Campus Ambassadors read Rs 274 once without being a bad channel. Not validated on a second season | ESTIMATE |
+| Minimum registrations for a reading | 50 | Below 50, one registration moves a reading by more than 2% | ESTIMATE |
+| Release lines for the second tranche | 2025 x 1.17 | 1.17 is the base plan's own cost ratio, so the test asks whether the new season stays within 17% of 2025's cost at the same week | ESTIMATE |
+| Release pace | 22% of the registration goal by week 4, 41% by week 6 | 2025's own pace at the same weeks (22.3% and 41.9%), rounded down | ESTIMATE |
+| Unconfirmed escalation | over 20 on any day | A sixth of the 117 left unconfirmed over the whole 2025 season, arriving on one day | ESTIMATE |
+| Gate lines | second desk above 2% unresolved in an hour; target 0.5% | Two thirds and a sixth of 2025's 3.0% (60 of 1,985 arrivals) | ESTIMATE |
+| Referral lines | scale at 0.045 a week, stop the reward under 0.025 | 0.045 was 2025's best week; 0.025 is where 2025 ran with no reward | ESTIMATE |
+| Prompt reply lines | scale at 60%, stop under 40%; stop if opt-outs exceed 5% | No reply-rate history exists. 2025 nurture emails were opened 70.9% of the time and clicked 29.2%; a reply asks more than an open and less than a sign-up, so the lines sit between the two. The emails drew 229 opt-outs on 1,400 sends (16.4%) from people who had not registered; a message to registrants should draw far fewer, so 5% | ESTIMATE |
+| Prompt timing | 3 days before | Late enough to be remembered, early enough for a freed place to go to an unconfirmed registrant | ESTIMATE |
+| Scale step | Rs 10,000 | About the size of the reserve (Rs 10,200), so one step can be funded without cutting another line | ESTIMATE |
+| Evidence weights | 1.0, 0.7, 0.4 | Counted in the data, extrapolated from an observed channel, outside benchmark only. The ranking framework | CHOICE |
+| Budget split | Paid Social Rs 52,800, creators Rs 15,000, reserve Rs 10,200, crew test Rs 12,000, the rest to relationship channels and show-up operations | Paid Social is capped at what it spent before 3 March 2025 (Rs 52,800), the week its cost rose from Rs 222 to Rs 394 per attendee; creators keep about a quarter of their 2025 spend under the weekly stop rule; the reserve is about one Rs 10,000 scale step; the money moved goes to the channels where people turned up | CHOICE |
+| Tamil Nadu gross enrolment ratio | 52.3 against 30.0 for India | AISHE 2023-24 | BENCHMARK |
+| Students in Chennai | about 2.3 to 4.3 lakh | 35.8 lakh enrolled in Tamil Nadu (AISHE 2023-24) x Chennai's 6.4% to 12.0% share of the state's population (Census 2011, district and urban agglomeration). Probably low, because colleges cluster in the city | ESTIMATE |
+| Venue | YMCA Grounds, Nandanam | The brief names no venue. No published capacity, but an organiser reported over 17,000 people at the KYN Live concert there in March 2025 and a 2011 concert is listed at 20,000; the plan needs room for about 1,720 people on day one (3,070 with the second tranche). Hire is outside the Rs 3,00,000 marketing budget and is not costed | CHOICE; crowd figures BENCHMARK |
+| Pilot colleges for contingents | Loyola, Presidency, Madras Christian College (NIRF 2025 college ranks 14, 15, 16), Stella Maris, Ethiraj, Women's Christian College, Queen Mary's, College of Engineering Guindy, SRM Kattankulathur, SSN | Chosen on national ranking and transport access; none has been contacted | CHOICE |
 
 ## Data sources
 

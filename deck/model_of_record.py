@@ -58,7 +58,10 @@ def dmys(d): return f"{d.day} {d.strftime('%b')}"
 
 def N(key, value, unit, label, derivation, display=None):
     assert key not in NUM, "duplicate key " + key
-    assert label in ("DATA", "BENCHMARK", "ASSUMPTION", "DERIVED"), label
+    assert label in ("DATA", "BENCHMARK", "ASSUMPTION", "DERIVED", "ESTIMATE", "CHOICE"), label
+    for pre, lab in (("ESTIMATE. ", "ESTIMATE"), ("CHOICE. ", "CHOICE"), ("BENCHMARK-based. ", "BENCHMARK")):
+        if label == "ASSUMPTION" and derivation.startswith(pre):
+            label, derivation = lab, derivation[len(pre):]
     if hasattr(value, "item"): value = value.item()
     if display is None:
         display = ind(value) if isinstance(value, (int, float)) else str(value)
@@ -253,9 +256,9 @@ N("plan.budget_double", 2 * BUDGET, "Rs", "DERIVED", "2 x plan.budget", rs(2 * B
 for c in CH:
     N(f"plan.{SLUG[c]}.spend", PLAN[c], "Rs", "ASSUMPTION", f"plan allocation for {c} (Proposal A section 3.4)", rs(PLAN[c]))
     N(f"plan.{SLUG[c]}.change", PLAN[c] - int(g.loc[c, "spend"]), "Rs", "DERIVED", f"plan.{SLUG[c]}.spend - ch.{SLUG[c]}.spend", rs(PLAN[c] - int(g.loc[c, "spend"])))
-N("plan.test_line", TEST_LINE, "Rs", "ASSUMPTION", "test line paid per verified arrival (idea 5); counted as zero attendees in the base", rs(TEST_LINE))
+N("plan.test_line", TEST_LINE, "Rs", "ASSUMPTION", "CHOICE. Crew test, paid per verified arrival; counted as zero attendees in the base", rs(TEST_LINE))
 N("plan.showup_ops", SHOWUP_OPS, "Rs", "ASSUMPTION", "show-up operations: gate desk, rosters, follow-up, messaging", rs(SHOWUP_OPS))
-N("plan.reserve", RESERVE, "Rs", "ASSUMPTION", "reserve, unallocated at the start", rs(RESERVE))
+N("plan.reserve", RESERVE, "Rs", "ASSUMPTION", "CHOICE. Money held back for scale steps; about one step (thr.step)", rs(RESERVE))
 chan_total = sum(PLAN.values()); other_total = TEST_LINE + SHOWUP_OPS + RESERVE
 N("plan.channel_lines", chan_total, "Rs", "DERIVED", "sum of the seven channel lines", rs(chan_total))
 N("plan.other_lines", other_total, "Rs", "DERIVED", "plan.test_line + plan.showup_ops + plan.reserve", rs(other_total))
@@ -265,22 +268,22 @@ check("allocation adds to Rs 3,00,000 (channel lines Rs 2,62,800 + other lines R
 check("money moved out of the two cold channels = Rs 84,200", freed == 84200)
 
 for k, v, d, disp in [
-    ("as.mult_base", BASE["mult"], "added relationship-channel spend costs 1.5 x the 2025 average per attendee (diminishing returns)", "1.5x"),
-    ("as.mult_stretch", STRETCH["mult"], "stretch: added spend holds the 2025 average cost", "1.0x"),
-    ("as.overlap_base", BASE["overlap"], "share of added relationship-channel attendees removed as overlap (same student reached twice)", "10%"),
-    ("as.overlap_stretch", STRETCH["overlap"], "stretch overlap", "5%"),
-    ("as.gate_base", BASE["gate"], "share of the gate losses a staffed desk recovers", "70%"),
-    ("as.gate_stretch", STRETCH["gate"], "stretch gate recovery", "90%"),
-    ("as.stuck_base", BASE["stuck"], "share of expected attendance realised from stuck registrations once confirmed", "60%"),
-    ("as.stuck_stretch", STRETCH["stuck"], "stretch realisation on stuck registrations", "90%"),
+    ("as.mult_base", BASE["mult"], "ESTIMATE. Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed", "1.5x"),
+    ("as.mult_stretch", STRETCH["mult"], "ESTIMATE. Stretch: added spend holds the 2025 average cost (Rs 86.5), which four of the five relationship channels met or beat in 2025", "1.0x"),
+    ("as.overlap_base", BASE["overlap"], "ESTIMATE. Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students", "10%"),
+    ("as.overlap_stretch", STRETCH["overlap"], "ESTIMATE. Stretch overlap, half the base guard", "5%"),
+    ("as.gate_base", BASE["gate"], "ESTIMATE. Of the 60 people lost at the gate, 30 were left unverified (a desk can resolve these) and 30 were denied; recovering all 30 unverified and a third of the denied gives 40 of 60, about 70%", "70%"),
+    ("as.gate_stretch", STRETCH["gate"], "ESTIMATE. Stretch: all 30 unverified and 80% of the 30 denied, 54 of 60, about 90%", "90%"),
+    ("as.stuck_base", BASE["stuck"], "ESTIMATE. 2025 confirmed 89% of registrations; these 117 already failed to confirm once, so two thirds of that rate, about 60%", "60%"),
+    ("as.stuck_stretch", STRETCH["stuck"], "ESTIMATE. Stretch: unconfirmed registrations confirm at the 2025 rate (89%), about 90%", "90%"),
     ("as.pp_cold_base", BASE["pp_cold"], "show-up lift from the 3-days-before prompt on Paid Social and Creator registrants (benchmark-anchored: Milkman et al. 2011, +4.0 points)", "4 points"),
-    ("as.pp_cold_stretch", STRETCH["pp_cold"], "stretch lift on Paid Social and Creator registrants (benchmark only)", "8 points"),
-    ("as.pp_rel_stretch", STRETCH["pp_rel"], "stretch lift on everyone else (benchmark only)", "2 points"),
-    ("as.warm_base", BASE["warm"], "share of warm non-registrants who register after a personal follow-up", "10%"),
-    ("as.warm_stretch", STRETCH["warm"], "stretch conversion of warm non-registrants", "20%"),
+    ("as.pp_cold_stretch", STRETCH["pp_cold"], "BENCHMARK-based. Stretch: 8 points on Paid Social and Creator registrants, about three quarters of the 10.8-point gain from text reminders in the Cochrane review", "8 points"),
+    ("as.pp_rel_stretch", STRETCH["pp_rel"], "BENCHMARK-based. Stretch: 2 points on registrants who already show up at 75-86%, where there is little room left", "2 points"),
+    ("as.warm_base", BASE["warm"], "ESTIMATE. 2025 turned 50.5% of form starts into registrations; these 293 people started and stopped, so a fifth of that rate, 10%", "10%"),
+    ("as.warm_stretch", STRETCH["warm"], "ESTIMATE. Stretch: two fifths of the 2025 form-start conversion, 20%", "20%"),
 ]:
     N(k, v, "ratio", "ASSUMPTION", d, disp)
-N("as.bounty_price", BOUNTY_PRICE, "Rs per verified arrival", "ASSUMPTION", "fixed price paid per verified arrival on the test line (= the scale line)", rs(BOUNTY_PRICE))
+N("as.bounty_price", BOUNTY_PRICE, "Rs per verified arrival", "ASSUMPTION", "ESTIMATE. Equal to the scale line (Rs 130), the most the plan pays for an added attendee anywhere else", rs(BOUNTY_PRICE))
 N("as.ps_cut_date", str(PS_CUT.date()), "date", "ASSUMPTION", "Paid Social is capped at what it had spent before this date in 2025", dmy(PS_CUT))
 
 # ----------------------------------------------------------------------------
@@ -333,6 +336,13 @@ warm_show = sum(g.loc[k, "show"] * v for k, v in warm.first_campaign_name.value_
 N("warm.nonreg", len(nonreg), "people", "DATA", "identified campaign people who never registered")
 N("warm.pool", len(warm), "people", "DATA", "non-registrants who started the form or took the brochure and did not opt out")
 N("warm.show", warm_show, "ratio", "DERIVED", "channel-weighted 2025 show rate per registration for the warm pool", pct(warm_show))
+_iex = ie[ie.person_id.isin(ext)]
+_sent = int((_iex.event_type == "nurture_email_sent").sum()); _open = int((_iex.event_type == "nurture_email_opened").sum())
+_click = int((_iex.event_type == "nurture_email_clicked").sum()); _optn = int((_iex.event_type == "opted_out").sum())
+N("eng.email_open", _open / _sent, "ratio", "DATA", "2025 nurture emails opened / sent (%d / %d)" % (_open, _sent), pct(_open / _sent))
+N("eng.email_click", _click / _sent, "ratio", "DATA", "2025 nurture emails clicked / sent (%d / %d)" % (_click, _sent), pct(_click / _sent))
+N("eng.optout_rate", _optn / _sent, "ratio", "DATA", "2025 opt-outs / nurture emails sent (%d / %d)" % (_optn, _sent), pct(_optn / _sent))
+N("f25.confirm_share", 2500 / 2800, "ratio", "DATA", "2025 confirmed registrations / registrations (2,500 / 2,800)", pct(2500 / 2800))
 
 # referral weekly rate (new referral registrations in a week / registrants of other channels before that week)
 reg["wk"] = reg.ts.dt.to_period("W-SUN").dt.start_time
@@ -622,12 +632,12 @@ N("bud.os", PLAN["Organic Search"], "Rs", "ASSUMPTION", "Organic Search; a reall
 N("bud.not_idea", PLAN["Paid Social"] + PLAN["Organic Search"], "Rs", "DERIVED", "bud.ps + bud.os", rs(PLAN["Paid Social"] + PLAN["Organic Search"]))
 N("bud.reduced", PLAN["Paid Social"] + PLAN["Creator Partners"], "Rs", "DERIVED", "reduced lines: Paid Social capped + Creator Partners cut (52,800 + 15,000); their attendees are inside idea.cuts", rs(PLAN["Paid Social"] + PLAN["Creator Partners"]))
 CREW_SIZE = 10
-N("as.crew_size", CREW_SIZE, "people", "ASSUMPTION", "people verified at the gate per crew, members and supporters together", str(CREW_SIZE))
+N("as.crew_size", CREW_SIZE, "people", "ASSUMPTION", "ESTIMATE. College-fest group-dance entries are commonly capped at 8 to 16 performers (10 at Manipal's Rubaru, 12 at Sangam's La Union, 16 at Aquaregia; a few allow 25); quiz and music crews are smaller, and each brings a few supporters, so 10 people per crew", str(CREW_SIZE))
 N("as.crews", TEST_LINE / BOUNTY_PRICE / CREW_SIZE, "crews", "DERIVED", "ceiling the test buys: plan.test_line / as.bounty_price / as.crew_size", "about %d" % round(TEST_LINE / BOUNTY_PRICE / CREW_SIZE))
-N("thr.crew_week", 4, "week", "ASSUMPTION", "week by which crew registrations are read", "4")
-N("thr.crew_scale", 6, "crews", "ASSUMPTION", "crews registered by thr.crew_week at or above which the test scales", "6")
-N("thr.crew_stop", 3, "crews", "ASSUMPTION", "crews registered by thr.crew_week below which the test stops", "3")
-N("thr.crew_conf", 8, "people per crew", "ASSUMPTION", "people confirmed per crew at or above which a crew counts as strong", "8")
+N("thr.crew_week", 4, "week", "ASSUMPTION", "ESTIMATE. Week 4 of 12, the same checkpoint as the release test, leaving eight weeks to fill slots", "4")
+N("thr.crew_scale", 6, "crews", "ASSUMPTION", "ESTIMATE. Two thirds of the 9 crews the Rs 12,000 test can pay for", "6")
+N("thr.crew_stop", 3, "crews", "ASSUMPTION", "ESTIMATE. A third of the 9 crews the test can pay for; below it the money goes back to the reserve", "3")
+N("thr.crew_conf", 8, "people per crew", "ASSUMPTION", "ESTIMATE. 2025 confirmed 89% of registrations; 8 of a crew of 10 is that rate, rounded down", "8")
 N("bud.outside_channels.2", bud[2], "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 2", rs(bud[2]))
 N("bud.outside_channels.4", bud[4], "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 4", rs(bud[4]))
 N("bud.outside_channels.5", TEST_LINE, "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 5", rs(TEST_LINE))
@@ -642,9 +652,9 @@ N("idea.1.cost_hi", max(g.loc[c, "cpa"] * BASE["mult"] for c in I1), "Rs per att
 # 8. stop rule replay on 2025
 # ----------------------------------------------------------------------------
 SCALE_LINE, STOP_LINE, MIN_REGS, WINDOW_DAYS = 130, 250, 50, 28
-N("rule.scale_line", SCALE_LINE, "Rs per expected attendee", "ASSUMPTION", "at or under this: scale; calibrated on 2025, not validated", rs(SCALE_LINE))
-N("rule.stop_line", STOP_LINE, "Rs per expected attendee", "ASSUMPTION", "over this on two Sundays running: stop; calibrated on 2025, not validated", rs(STOP_LINE))
-N("rule.min_regs", MIN_REGS, "registrations", "ASSUMPTION", "a reading counts only if its window holds at least this many registrations")
+N("rule.scale_line", SCALE_LINE, "Rs per expected attendee", "ASSUMPTION", "ESTIMATE. 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan", rs(SCALE_LINE))
+N("rule.stop_line", STOP_LINE, "Rs per expected attendee", "ASSUMPTION", "ESTIMATE. Just under Paid Social's 2025 cost per attendee (Rs 274), so that channel's level is caught; two Sundays running are required so that a one-week spike (Campus Ambassadors read Rs 274 once) does not stop a good channel", rs(STOP_LINE))
+N("rule.min_regs", MIN_REGS, "registrations", "ASSUMPTION", "ESTIMATE. Below 50 registrations, one registration moves a reading by more than 2%")
 N("rule.window_days", WINDOW_DAYS, "days", "ASSUMPTION", "window = the Sunday plus the 27 days before it")
 N("rule.window_weeks", WINDOW_DAYS // 7, "weeks", "DERIVED", "rule.window_days / 7")
 N("rule.consecutive", 2, "Sundays", "ASSUMPTION", "stop fires on this many consecutive valid Sunday readings strictly over the stop line")
@@ -866,20 +876,20 @@ check("sample size: about 150 per arm for 60% vs 75%, about 1,250 per arm for 70
 # 12. thresholds per idea (slide 3) and benchmarks
 # ----------------------------------------------------------------------------
 for k, v, unit, d, disp in [
-    ("thr.step", 10000, "Rs", "next amount released to a channel that reads at or under the scale line twice running", rs(10000)),
+    ("thr.step", 10000, "Rs", "ESTIMATE. About the size of the reserve (Rs 10,200), so one scale step can be funded without cutting another line", rs(10000)),
     ("thr.stuck_days_interested", 5, "days", "an 'interested' registration older than this is stuck", "5"),
     ("thr.stuck_days_waitlisted", 4, "days", "a 'waitlisted' registration older than this is stuck", "4"),
-    ("thr.stuck_escalate", 20, "registrations", "more stuck registrations than this on any day: escalate the same day", "20"),
-    ("thr.stuck_target", 0, "registrations", "stuck registrations a week before the event", "0"),
-    ("thr.gate_hour", 0.02, "ratio", "more than this share of arrivals unresolved in any hour: open the second desk", "2%"),
-    ("thr.gate_target", 0.005, "ratio", "target share of arrivals left unresolved", "0.5%"),
+    ("thr.stuck_escalate", 20, "registrations", "ESTIMATE. A sixth of the 117 registrations left unconfirmed over the whole 2025 season, piling up on one day", "20"),
+    ("thr.stuck_target", 0, "registrations", "target: every registration resolved before the event (2025 left 117 unresolved)", "0"),
+    ("thr.gate_hour", 0.02, "ratio", "ESTIMATE. Two thirds of 2025's 3.0% unresolved at the gate (60 of 1,985 arrivals)", "2%"),
+    ("thr.gate_target", 0.005, "ratio", "ESTIMATE. A sixth of 2025's 3.0%", "0.5%"),
     ("thr.ref_scale", 0.045, "ratio", "weekly referral registrations per earlier registrant: scale at or above this (the best 2025 week)", "0.045"),
     ("thr.ref_stop", 0.025, "ratio", "weekly referral registrations per earlier registrant: stop the perk under this by week 6 (2025 ran at this level with no perk)", "0.025"),
     ("thr.ref_stop_week", 6, "season week", "week by which the referral rate must clear thr.ref_stop", "6"),
-    ("thr.reply_scale", 0.60, "ratio", "reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists)", "60%"),
-    ("thr.reply_stop", 0.40, "ratio", "reply rate to the prompt: under this, treat replies as information only", "40%"),
-    ("thr.optout", 0.05, "ratio", "opt-outs above this share: stop the message", "5%"),
-    ("thr.prompt_days", 3, "days", "the prompt is sent this many days before the event", "3"),
+    ("thr.reply_scale", 0.60, "ratio", "ESTIMATE. No reply-rate history exists; 2025 nurture emails were opened 70.9% of the time and clicked 29.2%. A reply asks more than an open and less than a sign-up; 60% sits near the open rate", "60%"),
+    ("thr.reply_stop", 0.40, "ratio", "ESTIMATE. 40% sits between the 2025 email open rate (70.9%) and click rate (29.2%); below it the prompt reaches too few to matter", "40%"),
+    ("thr.optout", 0.05, "ratio", "ESTIMATE. 2025 nurture emails drew 229 opt-outs on 1,400 sends (16.4%) from people who had not registered; a message to registrants should draw far fewer, so stop at under a third of that, 5%", "5%"),
+    ("thr.prompt_days", 3, "days", "ESTIMATE. Late enough to be remembered, early enough for a freed place to go to an unconfirmed registrant", "3"),
     ("thr.pilot_colleges", 10, "colleges", "pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available)", "10"),
     ("thr.first_reading_week", 3, "season week", "earliest week a channel's 28-day window usually holds 50 registrations", "3"),
 ]:
@@ -936,8 +946,45 @@ print("\n" + summary)
 if n_fail:
     print("FAILED: deck_numbers.json was NOT written."); sys.exit(1)
 
+# Every value that is not data gets a kind and a basis: ESTIMATE (reasoned from 2025 data or a benchmark) or CHOICE (a plan decision).
+RELABEL = {
+    "thr.stuck_target": ("CHOICE", "Every registration resolved before the event (2025 left 117 unresolved)"),
+    "plan.budget": ("CHOICE", "Same total as 2025's revised budget (Rs 3,00,000), so the plan is judged on the same money"),
+    "plan.cr.spend": ("CHOICE", "Creators keep about a quarter of their 2025 spend (Rs 59,000), under the weekly stop rule"),
+    "bud.ps": ("CHOICE", "Paid Social capped at what it spent before 3 March 2025 (Rs 52,800), the week its results fell from Rs 222 to Rs 394 per attendee"),
+    "bud.os": ("CHOICE", "Organic Search line; a small pool, topped up rather than scaled"),
+    "bf.walkins": ("ESTIMATE", "Held at the 2025 count (125); nothing in the plan targets walk-ins"),
+    "t2.cost": ("ESTIMATE", NUM["t2.cost"]["derivation"]),
+    "t2.sens.stop.cost": ("ESTIMATE", "The stop line: above it the rule withdraws money, so no added attendee costs more"),
+    "idea.1.evidence": ("CHOICE", "Ranking framework: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only"),
+    "idea.2.evidence": ("CHOICE", "Ranking framework: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only"),
+    "idea.4.evidence": ("CHOICE", "Ranking framework: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only"),
+    "rel_test.factor": ("ESTIMATE", NUM["rel_test.factor"]["derivation"]),
+    "rel_test.checkpoint_a": ("CHOICE", "A third of the 12-week season: early enough to place the money, late enough for 50-registration readings"),
+    "rel_test.checkpoint_b": ("CHOICE", "Halfway through the season; the last point at which a half can still be spent"),
+    "rel_test.pace4": ("ESTIMATE", "2025's own pace at week 4 (22.3% of the registration goal), rounded down"),
+    "rel_test.pace6": ("ESTIMATE", "2025's own pace at week 6 (41.9% of the registration goal), rounded down"),
+    "pw.big.p1": ("CHOICE", "Worked example for the sample-size note"), "pw.big.p2": ("CHOICE", "Worked example for the sample-size note"),
+    "pw.small.p1": ("CHOICE", "Worked example for the sample-size note"), "pw.small.p2": ("CHOICE", "Worked example for the sample-size note"),
+    "thr.ref_scale": ("ESTIMATE", NUM["thr.ref_scale"]["derivation"]), "thr.ref_stop": ("ESTIMATE", NUM["thr.ref_stop"]["derivation"]),
+    "thr.ref_stop_week": ("ESTIMATE", "Week 6, the second release-test checkpoint"),
+    "thr.pilot_colleges": ("CHOICE", NUM["thr.pilot_colleges"]["derivation"]),
+    "thr.first_reading_week": ("ESTIMATE", NUM["thr.first_reading_week"]["derivation"] + " (2025 data)"),
+    "as.pp_cold_base": ("BENCHMARK", "Writing down a date and time raised follow-through by 4.0 points (Milkman et al., PNAS 2011)"),
+    "mk.students_lo": ("ESTIMATE", NUM["mk.students_lo"]["derivation"]), "mk.students_hi": ("ESTIMATE", NUM["mk.students_hi"]["derivation"]),
+}
+for _k, (_lab, _der) in RELABEL.items():
+    if _k in NUM and NUM[_k]["label"] in ("ASSUMPTION", "ESTIMATE", "CHOICE", "BENCHMARK"):
+        NUM[_k]["label"], NUM[_k]["derivation"] = _lab, _der
+for _c in ("cp", "sr", "cg", "ca", "os", "ps", "cr"):
+    _k = f"ch.{_c}.priority"
+    if _k in NUM and NUM[_k]["label"] == "ASSUMPTION":
+        NUM[_k]["label"], NUM[_k]["derivation"] = "CHOICE", "Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped)"
+for _k in ("rel_test.wk3.line", "rel_test.wk4.line", "rel_test.wk5.line", "rel_test.wk6.line", "as.mult_stretch"):
+    if NUM[_k]["label"] == "ASSUMPTION": NUM[_k]["label"] = "ESTIMATE"
+
 doc = dict(meta=dict(source_workbook=os.path.basename(SRC), script="model_of_record.py", checks=summary,
-                     note="Every slide figure is read from this file. Labels: DATA, BENCHMARK, ASSUMPTION, DERIVED."),
+                     note="Every slide figure is read from this file. Labels: DATA, BENCHMARK, ESTIMATE (reasoned, basis given), CHOICE (a plan decision), DERIVED, ASSUMPTION (not on the slides)."),
            numbers=NUM, checks=[dict(name=n, passed=ok, detail=d) for n, ok, d in CHECKS])
 with open(os.path.join(OUT, "deck_numbers.json"), "w") as f:
     json.dump(doc, f, indent=1, ensure_ascii=False)

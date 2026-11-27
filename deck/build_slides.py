@@ -173,23 +173,24 @@ def slide1(c):
 
     # ladder: the main exhibit
     hd = [P("Target", S_HEAD), P("Verified attendees", S_HEAD), P("Money", S_HEADR), P("Cost each", S_HEADR), P("How the number is built", S_HEAD),
-          P("What must be true (ASSUMPTION)", S_HEAD), P("People on day one", S_HEADR)]
+          P("What must be true (ESTIMATE, with basis)", S_HEAD), P("People on day one", S_HEADR)]
     r1 = [P("<b>Base</b>, committed"),
           [P("{base.att}", S_BIG), P("{f25.att} in {y.event_year} (DATA)", st(9, 12, color=GREY))],
           P("{plan.budget}", S_CELLR), P("{base.cpa}", S_CELLR),
           P("<b>{br.start} − {br.print.cuts} + {br.print.rel} + {br.print.leak} = {base.att}</b><br/>"
             "−{br.print.cuts} from capping Paid Social and ending Creator flat fees; +{br.print.rel} from relationship channels after overlap; "
             "+{br.print.leak} from the gate desk, unconfirmed registrations, the prompt and follow-up calls."),
-          P("Added relationship spend costs {as.mult_base} its {y.event_year} rate, with {as.overlap_base} overlap; {as.gate_base} of gate losses and "
-            "{as.stuck_base} of unconfirmed registrations are recovered."),
+          P("Added relationship spend costs {as.mult_base} its {y.event_year} rate, about {rule.scale_line}, the scale line; {as.overlap_base} overlap as a guard; "
+            "{as.gate_base} of gate losses recovered (all {gate.lost_pending} unverified, a third of {gate.lost_denied} denied); {as.stuck_base} of unconfirmed registrations "
+            "(two thirds of the {f25.confirm_share} confirm rate)."),
           P("about {d1.base}", S_CELLR)]
     r2 = [P("<b>Stretch</b>, same money"),
           P("about {stretch.att}", S_BIGS),
           P("{plan.budget}", S_CELLR), P("{stretch.cpa}", S_CELLR),
           P("<b>{base.att} + {st.gap_plain} = about {stretch.att}</b><br/>"
             "Relationship channels {st.part.rel}, crew test {st.part.bounty}, prompt {st.part.rsvp}, unconfirmed {st.part.stuck}, follow-up {st.part.warm}, gate {st.part.gate}."),
-          P("Added spend holds its {y.event_year} rate, with {as.overlap_stretch} overlap; {as.gate_stretch} of losses are recovered; the prompt lifts show-up "
-            "(benchmark only); the crew test budget is fully used."),
+          P("Added spend holds its {y.event_year} rate, {as.overlap_stretch} overlap, {as.gate_stretch} of losses recovered; the prompt adds about three quarters "
+            "of the reminder gain in clinic trials (BENCHMARK); the crew test budget is fully used."),
           P("about {d1.stretch}", S_CELLR)]
     r3 = [P("<b>Second {plan.budget_lakh}</b>, only if earned; not committed"),
           P("up to about {t2.att}", S_MID),
@@ -200,9 +201,9 @@ def slide1(c):
             "{y.event_year} spend. If it fails, nothing above {plan.budget} is spent."),
           P("about {d1.t2}", S_CELLR)]
     wl = [88, 116, 58, 56, 268, 256, 58]
-    h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(4.0, 4.0))
+    h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(3.3, 3.3))
     y -= h + 5
-    h = para(c, "Capacity. Proposed venue (ASSUMPTION: my choice): {@venue}, where an organiser reported over {bm.venue_crowd} at a concert in March {y.event_year} (BENCHMARK). This plan needs room for about {d1.base} to {d1.stretch} people on day one "
+    h = para(c, "Capacity. Proposed venue (CHOICE): {@venue}, where an organiser reported over {bm.venue_crowd} at a concert in March {y.event_year} (BENCHMARK). This plan needs room for about {d1.base} to {d1.stretch} people on day one "
                 "and {pk.base} to {pk.stretch} arrivals in the busiest hour, so the ground is not the constraint. Hire is outside the marketing budget.", M, y, CW, S_SMALLG)
     y -= h + 7
 
@@ -237,7 +238,7 @@ def slide1(c):
                  "not the number of students. I am based here and can check colleges and venue first-hand.", M, y_left - 5, lw, S_SMALL)
     y_left -= 5 + hc
     footer(c, "{cost.per_verified} per verified attendee = {f25.spend} / {f25.att} (all attendees, including {f25.walkins} walk-ins); {cost.per_campaign} per campaign-attributed attendee = {f25.spend} / {f25.att_reg}. "
-              "DATA: the {y.event_year} workbook. ASSUMPTION: plan choices, named in the table above. Calculations are in the README.", min(y_left, y_right))
+              "DATA: the {y.event_year} workbook. ESTIMATE: a reasoned figure, its basis given in the table; the full working is in the README.", min(y_left, y_right))
 
 
 # ================================================================ SLIDE 2
@@ -275,7 +276,7 @@ def slide2(c):
          "Against a random group that is not prompted",
          "Reply rate, {thr.reply_scale} or more; show-up gap on event day"),
         ("<b>Compete as a crew</b>: open-stage slots for dance, music, quiz and gaming crews; the lead earns {as.bounty_price} per verified arrival",
-         "A new reason to attend: performing, with supporters in tow (ASSUMPTION: no {y.event_year} data)",
+         "A new reason to attend: performing, with supporters in tow (ESTIMATE: crews of {as.crew_size}, the usual college-fest group size)",
          "{bud.idea.5}<br/><font color='#5f5f5f'>capped test</font>",
          "Slots fixed with programming before launch; crews from non-pilot colleges",
          "Offered to a random half of clubs; check-ins compared with the other half",
@@ -313,7 +314,7 @@ def slide2(c):
                  "a deposit for everyone (payers show up only {bm.pay_lo} to {bm.pay_hi} more; BENCHMARK).", M + lw + 18, y, lw, S_SMALL)
     h2 += 5 + para(c, "<b>Pilot colleges for idea one</b>: {@pilot_colleges}.", M + lw + 18, y - h2 - 5, lw, S_SMALL)
     y -= max(h1, h2)
-    footer(c, "DATA: the {y.event_year} workbook. ASSUMPTION: the budget split by idea, the evidence weights and every stretch figure. "
+    footer(c, "DATA: the {y.event_year} workbook. CHOICE: budget split and evidence weights. ESTIMATE: stretch figures, basis on slide one and in the README. "
               "BENCHMARK: Cochrane review of text reminders; PheedLoop event reports.", y)
 
 
@@ -381,18 +382,19 @@ def slide3(c):
         [P("<b>Compete as a crew</b>", T),
          P("Whether crews bring people who would not have come: check-ins from offered against hold-out clubs. Risk: performers come anyway.", T),
          P("Crews registered by week {thr.crew_week}; people confirmed per crew", T),
-         P("<font color='#1b6b3a'><b>Scale</b></font> at {thr.crew_scale} or more crews by week {thr.crew_week}, {thr.crew_conf} or more confirmed each. <font color='#8a5a00'><b>Change</b></font> between {thr.crew_stop} and {thr.crew_scale} crews. <font color='#b3261e'><b>Stop</b></font> under {thr.crew_stop}.", T),
+         P("<font color='#1b6b3a'><b>Scale</b></font> at {thr.crew_scale} or more crews by week {thr.crew_week} (two thirds of the ceiling), {thr.crew_conf} or more confirmed each. <font color='#8a5a00'><b>Change</b></font> between {thr.crew_stop} and {thr.crew_scale} crews. <font color='#b3261e'><b>Stop</b></font> under {thr.crew_stop}.", T),
          P("Open slots to more clubs, keeping the hold-out half / change formats or slot times / money returns to the reserve.", T),
          P("Crews: weekly from week two. Whether additional: event day.", T)],
     ]
-    h = table(c, rows, [96, 200, 128, 212, 160, 104], M, y, pad=(2.6, 2.6))
+    h = table(c, rows, [96, 200, 128, 212, 160, 104], M, y, pad=(2.2, 2.2))
     y -= h + 8
-    h = para(c, "<b>In the product.</b> The Diagnose screen shows every weekly reading and the release test; Execute holds the task each decision creates. The built-in AI analyst answers "
-                "&quot;the budget just went up; where should it go?&quot; from the live data and proposes the task for confirmation. Try &quot;Replay {tg.raise_date} {y.event_year}&quot; on the first screen.",
+    h = para(c, "<b>In the product.</b> Diagnose shows every weekly reading and the release test; Execute holds each decision's task; the AI analyst answers from live data and proposes the task.",
              M, y, CW, S_SMALL)
     y -= h + 3
     footer(c, "Sample sizes: about {pw.big.n} people per arm detects {pw.big.p1} against {pw.big.p2} show-up; {pw.small.p1} against {pw.small.p2} needs about {pw.small.n} per arm, more than the plan has, "
-              "so those ideas are judged on the early signal. The rule reads each channel's blended cost. ASSUMPTION: every threshold. {rule.scale_line} and {rule.stop_line} are flat lines calibrated on {y.event_year}, not validated, and may be strict on early-season spend.", y)
+              "so those ideas are judged on the early signal. ESTIMATES, set from {y.event_year}: {rule.scale_line} is {as.mult_base} the relationship channels' cost; {rule.stop_line} sits under Paid Social's {ch.ps.cpa}; "
+              "reply lines bracket the email open ({eng.email_open}) and click ({eng.email_click}) rates; the opt-out line is under a third of the {eng.optout_rate} email opt-out rate. "
+              "The rule reads each channel's blended cost; its flat lines are not validated and may be strict on early-season spend.", y)
 
 
 def chart_page():
@@ -530,8 +532,8 @@ def write_notes():
         for k in USED[sl]:
             e = NUM[k]
             extrap = e["derivation"].startswith("EXTRAPOLATED")
-            if e["label"] in ("ASSUMPTION", "BENCHMARK") or extrap:
-                if e["unit"] == "text" and e["label"] == "ASSUMPTION": continue
+            if e["label"] in ("ASSUMPTION", "BENCHMARK", "ESTIMATE", "CHOICE") or extrap:
+                if e["unit"] == "text" and e["label"] in ("ASSUMPTION", "CHOICE"): continue
                 rows.append(f"| {e['display']} | {e['label'] + (' (extrapolated)' if extrap else '')} | {e['derivation'].replace('|', '/')} | `{k}` |")
         out = out.replace(f"<<ASSUMPTIONS {sl}>>", "\n".join(rows))
     open(os.path.join(HERE, "SLIDE_NOTES.md"), "w").write(out)
