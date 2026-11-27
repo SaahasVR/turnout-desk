@@ -54,7 +54,7 @@ function targetTopics(clauses: string[]): string[] {
     if (/registration (goal|target)|sign-?up (goal|target)/i.test(c)) t.add('regGoal');
     else if (/visitor|attendee|attendance|\bgoals?\b|\btargets?\b/i.test(c)) t.add(attain ? 'attain' : 'goal');
     if (/\bbudget\b|\bkitty\b|\bmoney\b/i.test(c)) { t.add('budget'); if (/\buse[d]?\b|\bspent\b|\bburn|\bleft\b|remain|how much of|headroom|runway/i.test(c)) t.add('used'); }
-    if (/\bleft\b|\bremaining\b|\bunspent\b|\bkitty\b|headroom|runway/i.test(c)) { t.add('budget'); t.add('used'); }
+    if (/\bleft\b|\bremaining\b|\bunspent\b|\bkitty\b|headroom|runway|\bpercent(?:age)?\b|\bshare\b|\bproportion\b|how much of the budget|did we (?:spend|use)/i.test(c)) { t.add('budget'); t.add('used'); }
     if (/project|forecast/i.test(c)) t.add('projection');
     if (/on track|\bpace\b|behind plan|ahead of plan/i.test(c)) { t.add('regGoal'); t.add('projection'); }
     if (/versions?\b|\bchanged?\b|\braised\b|\brevised\b|history|what'?s (new|different)/i.test(c)) t.add('versions');

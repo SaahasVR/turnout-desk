@@ -106,6 +106,11 @@ function resolveMeasure(key: string, scoped: boolean): { measure: string; eventT
   return { measure: key };
 }
 
+const SHARE_ASK = /\b(?:what|which) (?:share|percent(?:age)?|proportion|fraction)\b|\bshare of\b|\bpercent(?:age)? of\b|\bproportion of\b/i;
+const OVERALL_ASK = /\baverage\b|\boverall\b|\bacross all\b|\ball channels\b|\bblended\b|\bin total\b/i;
+const GAP_ASK = /\bby how (?:much|many)\b|\bhow far (?:short|off|behind|below|above)\b|\bshort(?:fall)? (?:of|by)\b|\bshortfall\b|\bhow many short\b|\bthe gap\b/i;
+const BEFORE_RAISE_ASK = /\bbefore (?:it was |the )?(?:rais|increas|top|chang|revis)\w*|\b(?:original|initial|first|starting|old|earlier) budget\b|\blaunch plan\b/i;
+
 const rangeWords = (env: Env): string => (env.from && env.to ? ` from ${longDate(env.from)} to ${longDate(env.to)}` : env.from ? ` from ${longDate(env.from)} onwards` : env.to ? ` up to ${longDate(env.to)}` : '');
 
 // ============================== handlers ==============================
@@ -162,6 +167,9 @@ const kpi: Handler = async (args, env) => {
       out.say(`${cap(plain(measure))} by channel: ${ids.map((id) => `${env.name(id)} ${out.v(`campaign.${id}.${field}`)}`).join('; ')}.`);
       if (['show_rate', 'show_rate_confirmed', 'cost_per_attendee'].includes(measure)) { await env.call('get_leak_ledger'); if (!eventStarted(env)) out.say('Nobody can have attended yet on this date, so these are not real show-up figures.'); }
       if (measure === 'show_rate') { await env.call('get_funnel'); out.say(`Across all channels: ${out.v('funnel.showRate')} (${out.v('funnel.attendeesRegistered')} of ${out.v('funnel.registrations')} registrations attended).`); }
+      // "average cost per registration across all channels": give the overall figure, not only the list (fresh-question miss, 27 Nov)
+      if (measure === 'cost_per_registration' && OVERALL_ASK.test(env.question)) { await env.call('get_funnel'); if (out.has('funnel.costPerRegistration')) out.say(`Across all channels: ${out.v('funnel.costPerRegistration')} per registration (${out.v('funnel.spend')} / ${out.v('funnel.registrations')}).`); }
+      if ((measure === 'cost_per_attendee' || measure === 'cost_per_verified_attendee') && OVERALL_ASK.test(env.question)) { await env.call('get_funnel'); if (out.num('funnel.verifiedAttendees')) out.say(`Across all channels: ${out.v('funnel.costPerVerifiedAttendee')} per verified attendee (${out.v('funnel.spend')} / ${out.v('funnel.verifiedAttendees')}).`); }
       continue;
     }
 
@@ -201,6 +209,17 @@ const kpi: Handler = async (args, env) => {
         for (const id of item.campaignIds!) {
           const extra = measure === 'show_rate' ? ` (${out.v(`campaign.${id}.attended`)} of ${out.v(`campaign.${id}.regs`)} registrations attended)` : measure === 'cost_per_attendee' || measure === 'cost_per_verified_attendee' ? ` (${out.v(`campaign.${id}.spend`)} / ${out.v(`campaign.${id}.attended`)} registrants who attended)` : '';
           out.say(`${env.name(id)}, ${plain(measure)}: ${out.v(`campaign.${id}.${field}`)}${extra}.`);
+          // "what share of registrations came from X": the channel's count as a share of the total (fresh-question miss, 27 Nov)
+          if (SHARE_ASK.test(env.question) && FUNNEL_MAP[measure] && !info?.isRatio) {
+            await env.call('get_funnel');
+            const sh = await env.call('calculate', { expression: 'c / t', variables: { c: `campaign.${id}.${field}`, t: `funnel.${FUNNEL_MAP[measure]}` }, label: `${env.name(id)}: share of all ${plain(measure)}${rw}`, unit: 'share' });
+            out.say(`That is ${out.v((sh.data as { factId: string }).factId)} of all ${plain(measure)} (${out.v(`funnel.${FUNNEL_MAP[measure]}`)}).`);
+          }
+          // "how many confirmed but never came": the count, not only the rate
+          if (measure === 'show_rate_confirmed' && /\bhow many\b|\bnumber of\b|\bcount\b/i.test(env.question)) {
+            await env.call('get_leak_ledger');
+            if (out.has(`leak.${id}.confirmedNoShow`)) out.say(`${env.name(id)}: ${out.v(`leak.${id}.confirmedNoShow`)} confirmed but did not attend.`);
+          }
         }
         continue;
       }
@@ -490,17 +509,33 @@ const targets: Handler = async (args, env) => {
   if (t.has('goal')) out.say(`Visitor goal: ${out.v('targets.goalVisitors')}${cite()}.`);
   if (t.has('regGoal')) {
     out.say(`Registration goal: ${out.v('targets.goalRegs')}${cite()}; registrations to date: ${out.v('targets.registrations')} (${out.v('targets.attainment.registrations')} of the goal).`);
+    if (started && GAP_ASK.test(env.question) && (out.num('targets.goalRegs') ?? 0) > (out.num('targets.registrations') ?? 0)) {
+      const gr = await env.call('calculate', { expression: 'g - r', variables: { g: 'targets.goalRegs', r: 'targets.registrations' }, label: 'Registrations short of the registration goal', unit: 'count' });
+      out.say(`The registration goal was missed by ${out.v((gr.data as { factId: string }).factId)}.`);
+    }
     if (!started && (out.num('targets.goalRegs') ?? 0) > (out.num('targets.registrations') ?? 0)) {
       const gapCalc = await env.call('calculate', { expression: 'g - r', variables: { g: 'targets.goalRegs', r: 'targets.registrations' }, label: 'Registrations still needed to reach the goal', unit: 'count' });
       out.say(`Still needed: ${out.v((gapCalc.data as { factId: string }).factId)} registrations, with ${out.v('targets.daysToEvent')} days to the event.`);
     }
   }
   if (t.has('attain')) {
-    if (started) out.say(`Verified attendees: ${out.v('targets.verifiedAttendees')}, which is ${out.v('targets.attainment.visitors')} of the visitor goal of ${out.v('targets.goalVisitors')}${cite()}.`);
+    if (started) {
+      out.say(`Verified attendees: ${out.v('targets.verifiedAttendees')}, which is ${out.v('targets.attainment.visitors')} of the visitor goal of ${out.v('targets.goalVisitors')}${cite()}.`);
+      // "by how much did we miss the goal": state the gap (fresh-question miss, 27 Nov)
+      if (GAP_ASK.test(env.question)) {
+        const goal = out.num('targets.goalVisitors') ?? 0; const got = out.num('targets.verifiedAttendees') ?? 0;
+        const g = await env.call('calculate', { expression: goal >= got ? 'g - a' : 'a - g', variables: { g: 'targets.goalVisitors', a: 'targets.verifiedAttendees' }, label: goal >= got ? 'Verified attendees short of the visitor goal' : 'Verified attendees above the visitor goal', unit: 'count' });
+        out.say(goal >= got ? `The goal was missed by ${out.v((g.data as { factId: string }).factId)} verified attendees.` : `The goal was beaten by ${out.v((g.data as { factId: string }).factId)} verified attendees.`);
+      }
+    }
     else out.say(`Nobody has attended yet (the event starts on ${out.v('targets.event.startDay')}), so attainment against the visitor goal of ${out.v('targets.goalVisitors')}${cite()} cannot be measured on this date. Registrations to date: ${out.v('targets.registrations')}, which is ${out.v('targets.attainment.registrations')} of the registration goal.`);
   }
   if (t.has('budget') || t.has('used') || t.has('remaining')) {
     const parts = [`Approved budget: ${out.v('targets.budget')}${cite()}.`];
+    // "what was the budget before it was raised": lead with the earlier version (fresh-question miss, 27 Nov)
+    if (BEFORE_RAISE_ASK.test(env.question) && out.has('targets.v1.budget') && out.has('targets.v2.budget')) {
+      parts.unshift(`Before it was raised, the budget was ${out.v('targets.v1.budget')} under "${out.v('targets.v1.name')}" (from ${out.v('targets.v1.effectiveDay')}); it went to ${out.v('targets.v2.budget')} under "${out.v('targets.v2.name')}" from ${out.v('targets.v2.effectiveDay')}.`);
+    }
     if (t.has('used') || t.has('remaining')) parts.push(`Net spend to date: ${out.v('targets.spend')}, which is ${out.v('targets.usedShare')} of the budget; ${out.v('targets.remaining')} is left.`);
     out.say(parts.join(' '));
   }
