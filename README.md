@@ -10,6 +10,22 @@ Festival growth dashboard, campaign and task manager, and an embedded analyst (U
 
 Three things to try: (1) Diagnose, Original data, date 15 March 2025: the day the budget was raised, with the stop rule's readings as they stood. (2) Switch to the Working copy, change a daily spend row or a goal on Campaigns, and ask Usher the same question again: every screen and the answer recompute. (3) Switch AI wording off: the answers keep their numbers, because the numbers never come from the model.
 
+## Screenshots
+
+The live product, for reviewers who cannot open it. Captured on 27 November 2026 from a local copy of the same build and data.
+
+**Overview:** the funnel, goals against actuals, the budget and the target ladder.
+
+![Overview screen](docs/screenshots/1-overview.png)
+
+**Diagnose, as of 15 March 2025:** the stop rule's weekly readings on the day the budget was raised. Creator Partners has already been stopped (ringed on 2 March).
+
+![Diagnose screen as of 15 March 2025](docs/screenshots/2-diagnose-15-march.png)
+
+**The analyst:** asked "The budget just went up Rs 60,000; where should it go?" with AI wording off. Every figure comes from the same calculations as the dashboard; the evidence card under the answer lists them.
+
+![The analyst answering a budget question](docs/screenshots/3-analyst-answer.png)
+
 ## How well the chatbot answers
 
 Three tests, all run on 27 November 2026. A fixed set of 45 questions has expected answers computed by a separate pandas script. Two batches of new questions (20, then 15) were written after the build and judged by hand. The first-time results on the new questions are the best guide to how the chatbot handles a question it has not seen.
