@@ -55,14 +55,8 @@ Before presenting: put the candidate's name in candidate.json and rebuild; until
 | 10% | ASSUMPTION | share of added relationship-channel attendees removed as overlap (same student reached twice) | `as.overlap_base` |
 | 70% | ASSUMPTION | share of the gate losses a staffed desk recovers | `as.gate_base` |
 | 60% | ASSUMPTION | share of expected attendance realised from stuck registrations once confirmed | `as.stuck_base` |
-| 4 points | ASSUMPTION | show-up lift from the 3-days-before prompt on Paid Social and Creator registrants (benchmark-anchored: Milkman et al. 2011, +4.0 points) | `as.pp_cold_base` |
-| 10% | ASSUMPTION | share of warm non-registrants who register after a personal follow-up | `as.warm_base` |
-| 1.0x | ASSUMPTION | stretch: added spend holds the 2025 average cost | `as.mult_stretch` |
 | 5% | ASSUMPTION | stretch overlap | `as.overlap_stretch` |
 | 90% | ASSUMPTION | stretch gate recovery | `as.gate_stretch` |
-| 8 points | ASSUMPTION | stretch lift on Paid Social and Creator registrants (benchmark only) | `as.pp_cold_stretch` |
-| 2 points | ASSUMPTION | stretch lift on everyone else (benchmark only) | `as.pp_rel_stretch` |
-| 20% | ASSUMPTION | stretch conversion of warm non-registrants | `as.warm_stretch` |
 | Rs 155 | ASSUMPTION | cost of an attendee bought with the second Rs 3 lakh: 1.8 x the relationship channels' 2025 average (rel.cpa), at about four times their 2025 spend; weakest evidence grade | `t2.cost` |
 | Rs 250 | ASSUMPTION | the stop line | `t2.sens.stop.cost` |
 | 4 | ASSUMPTION | first half released at the Sunday close of this week | `rel_test.checkpoint_a` |
@@ -208,8 +202,6 @@ Other judgement calls, all ASSUMPTION: the wording of each test; who owns each i
 | 60% | ASSUMPTION | reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists) | `thr.reply_scale` |
 | 40% | ASSUMPTION | reply rate to the prompt: under this, treat replies as information only | `thr.reply_stop` |
 | 5% | ASSUMPTION | opt-outs above this share: stop the message | `thr.optout` |
-| 0.05 | ASSUMPTION | two-sided significance level | `pw.alpha` |
-| 0.80 | ASSUMPTION | power | `pw.power` |
 | 60% | ASSUMPTION | show rate in the lower arm of the worked example | `pw.big.p1` |
 | 75% | ASSUMPTION | show rate in the higher arm of the worked example | `pw.big.p2` |
 | 70% | ASSUMPTION | show rate in the lower arm of the worked example | `pw.small.p1` |

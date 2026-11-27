@@ -80,6 +80,7 @@ S_HEADC = st(9, 10.6, "LS-B", GREY, align=TA_CENTER)
 S_BIG = st(25, 27, "LS-B", BLUE)
 S_BIG3 = st(25, 23, "LS-B", BLUE)
 S_MID = st(12, 14, "LS-B", INK)
+S_BIGS = st(18, 21, "LS-B", BLUE)
 S_SEC = st(9.5, 11.5, "LS-B", NAVY)
 
 # ---------------------------------------------------------------- templating: numbers only from the JSON
@@ -158,42 +159,40 @@ CH = [("cp", "clubs"), ("sr", "friends"), ("cg", "members"), ("ca", "peers"), ("
 def slide1(c):
     global SLIDE; SLIDE = 1
     y = header(c,
-               "On the same {plan.budget} we commit to {base.att} verified attendees, {base.uplift} more than in {y.event_year}, "
-               "and a second {plan.budget}, released only by rule, can take that to about {t2.att}.",
+               "On the same {plan.budget} we commit to {base.att} verified attendees (+{base.uplift}) and stretch to about {stretch.att} (+{stretch.uplift}); "
+               "a second {plan.budget_lakh}, released only by rule, could reach about {t2.att}.",
                "How high can we aim? Attendee growth for the next edition of the two-day festival in the data, held in Chennai",
                name=CAND)
     # governing thought
-    h = para(c, "Last year the budget went up by {tg.raise} on {tg.raise_date}, and half of all money spent from that day went to the two channels where only "
-                "one in two registrants turned up, against at least three in four everywhere else. This year each channel's money is released week by week, and only "
-                "while its cost per expected attendee stays under a published line; any second {plan.budget_lakh} is released by a rule of the same kind. "
-                "<font color='#5f5f5f'>(Show-up is known only after the event; on the day, Creator Partners had been over the stop line for {m15.cr_over_count} weekly readings running.)</font>",
+    h = para(c, "Last year's budget rose by {tg.raise} to {tg.budget_after} on {tg.raise_date} ({f25.spend} was spent). Half of the money spent from that day went to the two "
+                "channels where only one in two registrants turned up, against at least three in four everywhere else. This year each channel's money is released weekly, "
+                "only while its cost per expected attendee stays under a published line.",
              M + 8, y, CW - 8, S_BODY)
     c.setStrokeColor(BLUE); c.setLineWidth(2); c.line(M + 1, y - 1, M + 1, y - h + 1)
     y -= h + 5
 
     # ladder: the main exhibit
-    hd = [P("Rung", S_HEAD), P("Verified attendees", S_HEAD), P("Money", S_HEADR), P("Cost each", S_HEADR), P("How the number is built", S_HEAD),
+    hd = [P("Target", S_HEAD), P("Verified attendees", S_HEAD), P("Money", S_HEADR), P("Cost each", S_HEADR), P("How the number is built", S_HEAD),
           P("What must be true (ASSUMPTION)", S_HEAD), P("People on day one", S_HEADR)]
     r1 = [P("<b>Base</b>, committed"),
           [P("{base.att}", S_BIG), P("{f25.att} in {y.event_year} (DATA)", st(9, 12, color=GREY))],
           P("{plan.budget}", S_CELLR), P("{base.cpa}", S_CELLR),
           P("<b>{br.start} − {br.print.cuts} + {br.print.rel} + {br.print.leak} = {base.att}</b><br/>"
-            "−{br.print.cuts}: cap Paid Social ({br.cut_ps}), cut Creator fees ({br.cut_cr}). "
-            "+{br.print.rel}: relationship channels ({br.gross} less {br.overlap} overlap). "
-            "+{br.print.leak}: gate desk {br.gate}, stuck {br.stuck}, prompt {br.rsvp}, warm follow-up {br.warm}."),
-          P("Added relationship spend at {as.mult_base} its {y.event_year} cost, {as.overlap_base} overlap; {as.gate_base} of gate losses and "
-            "{as.stuck_base} of stuck registrations recovered; prompt adds {as.pp_cold_base} for Paid Social and Creator registrants; warm follow-up converts {as.warm_base}."),
+            "−{br.print.cuts} from capping Paid Social and ending Creator flat fees; +{br.print.rel} from relationship channels after overlap; "
+            "+{br.print.leak} from the gate desk, unconfirmed registrations, the prompt and follow-up calls."),
+          P("Added relationship spend costs {as.mult_base} its {y.event_year} rate, with {as.overlap_base} overlap; {as.gate_base} of gate losses and "
+            "{as.stuck_base} of unconfirmed registrations are recovered."),
           P("about {d1.base}", S_CELLR)]
     r2 = [P("<b>Stretch</b>, same money"),
-          P("about {stretch.att}", S_MID),
+          P("about {stretch.att}", S_BIGS),
           P("{plan.budget}", S_CELLR), P("{stretch.cpa}", S_CELLR),
-          P("<b>{base.att} + {st.gap_plain} = {st.total_unrounded}, stated as about {stretch.att}</b><br/>"
-            "Relationship channels {st.part.rel}, pay-per-arrival {st.part.bounty}, prompt {st.part.rsvp}, stuck {st.part.stuck}, warm {st.part.warm}, gate {st.part.gate}."),
-          P("Added spend at {y.event_year} cost ({as.mult_stretch}), {as.overlap_stretch} overlap; {as.gate_stretch} of gate and stuck losses recovered; "
-            "prompt adds {as.pp_cold_stretch} there and {as.pp_rel_stretch} elsewhere (benchmark only); warm follow-up converts {as.warm_stretch}; test line fully claimed."),
+          P("<b>{base.att} + {st.gap_plain} = about {stretch.att}</b><br/>"
+            "Relationship channels {st.part.rel}, pay-per-arrival {st.part.bounty}, prompt {st.part.rsvp}, unconfirmed {st.part.stuck}, follow-up {st.part.warm}, gate {st.part.gate}."),
+          P("Added spend holds its {y.event_year} rate, with {as.overlap_stretch} overlap; {as.gate_stretch} of losses are recovered; the prompt lifts show-up "
+            "(benchmark only); the pay-per-arrival budget is fully used."),
           P("about {d1.stretch}", S_CELLR)]
-    r3 = [P("<b>Second {plan.budget_lakh}</b>, only if the first is working; not committed"),
-          [P("up to about", S_SMALLG), P("{t2.att}", S_BIG3)],
+    r3 = [P("<b>Second {plan.budget_lakh}</b>, only if earned; not committed"),
+          P("up to about {t2.att}", S_MID),
           P("{plan.budget_double}", S_CELLR), P("{t2.cost} per added attendee", S_CELLR),
           P("<b>{base.att} + {plan.budget} / {t2.cost} = {t2.line}</b><br/>"
             "{t2.sens.lo.cost} to {t2.sens.stop.cost} per added attendee gives {t2.sens.lo.att} to {t2.sens.stop.att}."),
@@ -201,11 +200,10 @@ def slide1(c):
             "{y.event_year} spend. If it fails, nothing above {plan.budget} is spent."),
           P("about {d1.t2}", S_CELLR)]
     wl = [88, 116, 58, 56, 268, 256, 58]
-    h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(3.2, 3.2))
-    y -= h + 3
-    h = para(c, "Proposed venue (ASSUMPTION: my choice): {@venue}, an open ground. Needs room for about {d1.base}, {d1.stretch} and {d1.t2} people across day one and about "
-                "{pk.base}, {pk.stretch} and {pk.t2} arrivals in the busiest hour (DERIVED from {y.event_year} DATA). Capacity and hire: to agree "
-                "with the venue; hire is outside the {plan.budget} marketing budget.", M, y, CW, S_SMALLG)
+    h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(4.6, 4.6))
+    y -= h + 5
+    h = para(c, "Proposed venue (ASSUMPTION: my choice): {@venue}, an open ground. It needs room for about {d1.base} to {d1.stretch} people on day one "
+                "and {pk.base} to {pk.stretch} arrivals in the busiest hour. Capacity and hire are to be agreed with the venue; hire is outside the marketing budget.", M, y, CW, S_SMALLG)
     y -= h + 7
 
     # funnel rows (left) and audience table (right)
@@ -220,9 +218,8 @@ def slide1(c):
     f2 = [P("<b>Base plan</b>"), P("{bf.reach_lakh}*", S_CELLR), P("{bf.sessions}*", S_CELLR), P("{bf.starts}*", S_CELLR), P("{bf.regs}", S_CELLR),
           P("n/a", S_CELLR), P("{bf.reg_att} ({bf.show})", S_CELLR), P("{bf.walkins}", S_CELLR), P("<b>{base.att}</b>", S_CELLR)]
     hf = table(c, [fh, f1, f2], [50, 50, 48, 38, 58, 54, 68, 40, 42], M, y2, pad=(2.6, 2.6))
-    hn = para(c, "{y.event_year} conversion: {f25.sess_per_reach} of reach became a session, {f25.reg_per_sess} of sessions a registration, {f25.show_per_reg} of registrations an attendee. "
-                 "* Extrapolated at each channel's {y.event_year} ratios per registration; confirmed is not modelled. "
-                 "The plan needs less reach because registrations move to where people turn up: {bf.rel_reg_share} from the five relationship channels, against {f25.rel_reg_share}.",
+    hn = para(c, "{y.event_year}: {f25.sess_per_reach} of reach became a session, {f25.reg_per_sess} of sessions a registration, {f25.show_per_reg} of registrations an attendee. "
+                 "* Extrapolated at {y.event_year} ratios. The plan moves registrations to where people turn up: {bf.rel_reg_share} from the five relationship channels, against {f25.rel_reg_share}.",
               M, y2 - hf - 3, lw, S_SMALLG)
     y_left = y2 - hf - 3 - hn
 
@@ -238,8 +235,7 @@ def slide1(c):
                  "so student supply is not the constraint; I am based in Chennai and can check colleges, venue and commute first-hand.", M, y_left - 5, lw, S_SMALL)
     y_left -= 5 + hc
     footer(c, "{cost.per_verified} per verified attendee = {f25.spend} / {f25.att} (all attendees, including {f25.walkins} walk-ins); {cost.per_campaign} per campaign-attributed attendee = {f25.spend} / {f25.att_reg}. "
-              "DATA: the {y.event_year} workbook, external people, repeated records removed. ASSUMPTION: plan choices, named in the ladder. BENCHMARK: {bm.aishe_edition}; reminder and plan-prompt trials. "
-              "Every figure is regenerated from the raw workbook by one script.", min(y_left, y_right))
+              "DATA: the {y.event_year} workbook. ASSUMPTION: plan choices, named in the table above. Calculations are in the README.", min(y_left, y_right))
 
 
 # ================================================================ SLIDE 2
@@ -258,12 +254,12 @@ def slide2(c):
          "Pilot with captains at {thr.pilot_colleges} colleges; partnerships lead",
          "Colleges offered captains in two random waves",
          "Cost per expected attendee, {rule.scale_line} or under"),
-        ("<b>Nobody left in limbo</b>: confirm stuck registrations, staff a gate desk, call warm non-registrants",
+        ("<b>Nobody left in limbo</b>: chase unconfirmed registrations, staff a gate desk, call interested non-registrants",
          "{stuck.total} never confirmed; {gate.lost} lost at the gate (DATA)",
          "{bud.idea.2}<br/><font color='#5f5f5f'>incl. {plan.reserve} reserve</font>",
          "From week one; desk on event days; registration lead",
          "Before and after against {y.event_year}; calls to a random half",
-         "Stuck registrations, {thr.stuck_target} a week before; unresolved at gate under {thr.gate_target}"),
+         "Unconfirmed registrations, {thr.stuck_target} a week before; unresolved at gate under {thr.gate_target}"),
         ("<b>Bring-two-friends link</b> at confirmation, both rewards paid on the friend's check-in",
          "Referrals are the cheapest channel: {ch.sr.cpa} each, {ch.sr.show} show up (DATA)",
          "{bud.idea.3}",
@@ -285,7 +281,7 @@ def slide2(c):
     ]
     rows = [hd]
     for i, (a, b, bud, when, test, watch) in enumerate(ideas, start=1):
-        rows.append([Paragraph(f"<b>{i}</b>", S_CELL), P(a), P(b), P("<b>{idea.%d.base}</b> / {idea.%d.stretch}" % (i, i), S_CELLR), P(bud, S_CELLR), P(when), P(test), P(watch)])
+        rows.append([Paragraph(f"<b>{i}</b>", S_CELL), P(a), P(b), P("<font color='#0f5bff' size='11'><b>{idea.%d.base}</b></font> / {idea.%d.stretch}" % (i, i), S_CELLR), P(bud, S_CELLR), P(when), P(test), P(watch)])
     g = "<font color='#5f5f5f'>%s</font>"
     rows.append([P(""), P(g % "Also funded: Organic Search top-up"), P(g % "{ch.os.cpa} each; small pool (DATA)"),
                  P(g % "{idea.organic.base} / {idea.organic.stretch}", S_CELLR), P(g % "{bud.os}", S_CELLR), P(""), P(""), P("")])
@@ -296,31 +292,30 @@ def slide2(c):
                    "from rounded lines; {base.att} before rounding.</font>"), P(""), P("")])
     wl = [14, 166, 146, 92, 96, 114, 128, 144]
     n = len(rows)
-    h = table(c, rows, wl, M, y, pad=(2.5, 2.5),
-              extra=[("SPAN", (5, n - 1), (7, n - 1)), ("LINEABOVE", (0, n - 1), (-1, n - 1), 0.9, INK), ("LINEBELOW", (0, 5), (-1, 5), 0.9, INK)])
+    h = table(c, rows, wl, M, y, pad=(4, 4),
+              extra=[("SPAN", (5, n - 1), (7, n - 1)), ("LINEABOVE", (0, n - 1), (-1, n - 1), 0.9, INK), ("LINEBELOW", (0, 5), (-1, 5), 0.9, INK),
+                     ("BACKGROUND", (0, 1), (-1, 2), HexColor("#edf3ff"))])
     y -= h + 8
     lw = (CW - 18) / 2
-    h1 = para(c, "<b>How the ideas are ranked.</b> Added verified attendees after overlap, times strength of evidence ({idea.2.evidence} counted in the data, {idea.1.evidence} extrapolated "
-                 "from an observed channel, {idea.4.evidence} outside benchmark only), then rupees per attendee, then how soon the result can be read. "
-                 "Base scores: {idea.1.score}, {idea.2.score}, {idea.3.score}, {idea.4.score}, {idea.5.score}. "
-                 "Idea five is deliberately counted at zero in the base; its {idea.5.stretch} appears only in the stretch.", M, y, lw, S_SMALL)
-    h1 += 5 + para(c, "<b>Overlap and dependencies.</b> {as.overlap_base} of the attendees added by ideas one and three is removed, because the same students are reached twice. "
-                      "Idea four is sized only on the {br.rsvp_pool} confirmed Paid Social and Creator registrants left after the cuts. Idea three grows with idea one's volume. "
-                      "The data has no college or group field: the contingent effect is inferred from the channel gap, and the pilot tests it.", M, y - h1 - 5, lw, S_SMALL)
-    h2 = para(c, "<b>Double down:</b> ideas one and two. <b>Test small:</b> ideas four and five. <b>Rejected, with the data reason:</b> "
-                 "more cold Paid Social and flat-fee creators past the stop line ({ps.late_cpa} and {ch.cr.cpa} per attendee); "
-                 "scoring each person on engagement, and more nurture email before registration (brochure downloaders show up {eng.bro_pooled_gap} more overall but only "
-                 "{eng.bro_within_gap} more inside a channel; emailed {eng.nurture_yes} against {eng.nurture_no}; the data says nothing about reminders sent after registration); "
-                 "a deposit or paid pass for everyone (payers show up only {bm.pay_lo} to {bm.pay_hi} more at the same event; BENCHMARK).", M + lw + 18, y, lw, S_SMALL)
+    h1 = para(c, "<b>How the ideas are ranked.</b> Attendees added after overlap, times strength of evidence ({idea.2.evidence} counted in the data, {idea.1.evidence} extrapolated "
+                 "from an observed channel, {idea.4.evidence} outside benchmark only). Base scores: {idea.1.score}, {idea.2.score}, {idea.3.score}, {idea.4.score}, {idea.5.score}. "
+                 "Idea five counts as zero in the base; its {idea.5.stretch} is stretch only.", M, y, lw, S_SMALL)
+    h1 += 5 + para(c, "<b>Overlap, dependencies, risk.</b> {as.overlap_base} of what ideas one and three add is removed, because the same students are reached twice; idea three grows with idea one. "
+                      "The data has no college field, so the contingent effect is inferred from the channel gap and the pilot tests it. "
+                      "If referral and college registrations fall in the two weeks after Paid Social is capped, cold reach was feeding them and the cap is revisited.", M, y - h1 - 5, lw, S_SMALL)
+    h2 = para(c, "<b>Double down:</b> ideas one and two (shaded). <b>Test small:</b> ideas four and five. <b>Rejected:</b> "
+                 "more cold Paid Social and flat-fee creators ({ps.late_cpa} and {ch.cr.cpa} per attendee); "
+                 "scoring people on engagement (brochure downloaders show up only {eng.bro_within_gap} more within a channel); "
+                 "more email before registration ({eng.nurture_yes} show-up against {eng.nurture_no} without); "
+                 "a deposit for everyone (payers show up only {bm.pay_lo} to {bm.pay_hi} more; BENCHMARK).", M + lw + 18, y, lw, S_SMALL)
     h2 += 5 + para(c, "<b>Pilot colleges for idea one</b>: {@pilot_colleges}.", M + lw + 18, y - h2 - 5, lw, S_SMALL)
     y -= max(h1, h2)
-    footer(c, "DATA: the {y.event_year} workbook. ASSUMPTION: the budget split by idea (of the {plan.other_lines} outside channel lines, {bud.outside_channels.2} sits with idea two, "
-              "{bud.outside_channels.4} with idea four, {bud.outside_channels.5} with idea five), the evidence weights and every stretch figure. Pilot colleges were chosen on national ranking and "
-              "transport access. BENCHMARK: Cochrane review of text reminders; PheedLoop event reports.", y)
+    footer(c, "DATA: the {y.event_year} workbook. ASSUMPTION: the budget split by idea, the evidence weights and every stretch figure. "
+              "BENCHMARK: Cochrane review of text reminders; PheedLoop event reports.", y)
 
 
 # ================================================================ SLIDE 3
-CHART = dict(x=M, w=470, h=184)        # box in points; top set at draw time
+CHART = dict(x=M, w=470, h=174)        # box in points; top set at draw time
 
 
 def slide3(c):
@@ -347,11 +342,9 @@ def slide3(c):
     yy -= para(c, "Two halves of {rel_test.half}, at the Sunday close of weeks {rel_test.checkpoint_a} and {rel_test.checkpoint_b} of a {season.weeks}-week season; "
                   "a half not released then is never released. <b>Cost:</b> relationship channels pooled, cost per registration over the last {rule.window_weeks} weeks at or under "
                   "its season line two Sundays running: {rel_test.wk3.line}, {rel_test.wk4.line}; then {rel_test.wk5.line}, {rel_test.wk6.line} "
-                  "({y.event_year}: {rel_test.wk3.cpr25}, {rel_test.wk4.cpr25}, {rel_test.wk5.cpr25}, {rel_test.wk6.cpr25}). It is compared with its own season line, "
-                  "not with the per-channel bands. <b>Pace:</b> {rel_test.pace4} of the registration goal by week {rel_test.checkpoint_a}, {rel_test.pace6} by week {rel_test.checkpoint_b}. "
-                  "<font color='#5f5f5f'>The line is {y.event_year} × {rel_test.factor}, so {y.event_year} passes the cost condition by construction; the test is whether the new season is within "
-                  "{rel_test.factor_pct} of {y.event_year}'s cost at the same week, and on pace."
-                  "</font>", rx, yy, rw, S_SMALL)
+                  "({y.event_year}: {rel_test.wk3.cpr25}, {rel_test.wk4.cpr25}, {rel_test.wk5.cpr25}, {rel_test.wk6.cpr25}). "
+                  "<b>Pace:</b> {rel_test.pace4} of the registration goal by week {rel_test.checkpoint_a}, {rel_test.pace6} by week {rel_test.checkpoint_b}. "
+                  "<font color='#5f5f5f'>The line is {y.event_year} × {rel_test.factor}: the test is whether the new season stays within {rel_test.factor_pct} of {y.event_year}'s cost at the same week, and on pace.</font>", rx, yy, rw, S_SMALL)
     y = min(y - CHART["h"] - 6, yy - 4)
 
     T = st(9, 10.3)
@@ -360,45 +353,43 @@ def slide3(c):
     rows = [hd,
         [P("<b>College contingents</b>", T),
          P("Cost of the added spend (plan: {idea.1.cost_lo} to {idea.1.cost_hi} per attendee). Risk: captains recruit sign-ups who do not attend.", T),
-         P("Weekly cost per expected attendee; confirmed members per captain", T),
-         P("<b>Scale</b> at or under " + R + " twice running. <b>Change</b> between " + R + " and " + X + ". <b>Stop</b> over " + X + " two Sundays running.", T),
+         P("Weekly cost per expected attendee; confirmed members per captain (show-up proxy)", T),
+         P("<font color='#1b6b3a'><b>Scale</b></font> at or under " + R + " twice running. <font color='#8a5a00'><b>Change</b></font> between " + R + " and " + X + ". <font color='#b3261e'><b>Stop</b></font> over " + X + " two Sundays running.", T),
          P("Release the next {thr.step} / move money to the strongest channel / freeze added spend.", T),
          P("Cost: from about week {thr.first_reading_week}. Show-up: event day.", T)],
         [P("<b>Nobody left in limbo</b>", T),
-         P("Stuck registrations; unresolved gate scans. Risk: the fix is dropped under event-day pressure.", T),
-         P("Stuck count daily; unresolved scans hourly", T),
-         P("Never stopped. <b>Change</b> if over {thr.stuck_escalate} are stuck on any day, or over {thr.gate_hour} of arrivals are unresolved in an hour ({y.event_year}: {gate.unresolved_rate}).", T),
+         P("Unconfirmed registrations; unresolved gate scans. Risk: the fix is dropped under event-day pressure.", T),
+         P("Unconfirmed count daily; unresolved scans hourly", T),
+         P("Never stopped. <font color='#8a5a00'><b>Change</b></font> if over {thr.stuck_escalate} are unconfirmed on any day, or over {thr.gate_hour} of arrivals are unresolved in an hour ({y.event_year}: {gate.unresolved_rate}).", T),
          P("Escalate the same day; open a second desk within the hour.", T),
-         P("Stuck: daily from week one. Gate: event days.", T)],
+         P("Count: daily from week one. Gate: event days.", T)],
         [P("<b>Bring-two-friends link</b>", T),
          P("Weekly referral registrations per earlier registrant ({y.event_year}: {ref.k_min} to {ref.k_max}). Risk: friends who do not come.", T),
          P("That weekly rate; share of registrants who share", T),
-         P("<b>Scale</b> at {thr.ref_scale} or more for two weeks. <b>Change</b> between {thr.ref_stop} and {thr.ref_scale}. <b>Stop</b> the reward under {thr.ref_stop} by week {thr.ref_stop_week}.", T),
+         P("<font color='#1b6b3a'><b>Scale</b></font> at {thr.ref_scale} or more for two weeks. <font color='#8a5a00'><b>Change</b></font> between {thr.ref_stop} and {thr.ref_scale}. <font color='#b3261e'><b>Stop</b></font> the reward under {thr.ref_stop} by week {thr.ref_stop_week}.", T),
          P("Ask at every confirmation / new reward or wording / keep the link, move the reward money.", T),
          P("Rate: weekly from about week {thr.first_reading_week}. Show-up: event day.", T)],
         [P("<b>Commit-to-come prompt</b>", T),
          P("Show-up gap, prompted against not prompted. Risk: the message annoys committed registrants.", T),
          P("Reply rate {thr.prompt_days} days before, by channel", T),
-         P("<b>Scale</b> at {thr.reply_scale} replies or more. <b>Change</b> between {thr.reply_stop} and {thr.reply_scale}. <b>Stop</b> under {thr.reply_stop}, or opt-outs over {thr.optout}.", T),
+         P("<font color='#1b6b3a'><b>Scale</b></font> at {thr.reply_scale} replies or more. <font color='#8a5a00'><b>Change</b></font> between {thr.reply_stop} and {thr.reply_scale}. <font color='#b3261e'><b>Stop</b></font> under {thr.reply_stop}, or opt-outs over {thr.optout}.", T),
          P("Keep for everyone / one simpler reminder / use replies as information only.", T),
          P("Replies: {thr.prompt_days} days before. Gap: event day.", T)],
         [P("<b>Pay creators for people who walk in</b>", T),
          P("Share of paid arrivals who would not have come anyway. Risk: paying for people already coming.", T),
          P("Registrations on creator codes; creator-line cost per expected attendee", T),
-         P("<b>Scale</b> at or under " + R + ". <b>Change</b> once between " + R + " and " + X + ". <b>Stop</b> over " + X + " two Sundays running, until someone reopens it.", T),
+         P("<font color='#1b6b3a'><b>Scale</b></font> at or under " + R + ". <font color='#8a5a00'><b>Change</b></font> once between " + R + " and " + X + ". <font color='#b3261e'><b>Stop</b></font> over " + X + " two Sundays running, until someone reopens it.", T),
          P("Offer the terms to community admins / change creator or audience / money returns to the reserve.", T),
          P("Registrations: from about week {thr.first_reading_week}. Arrivals: event day.", T)],
     ]
-    h = table(c, rows, [96, 200, 128, 212, 160, 104], M, y, pad=(1.8, 1.8))
+    h = table(c, rows, [96, 200, 128, 212, 160, 104], M, y, pad=(2.6, 2.6))
     y -= h + 8
-    h = para(c, "<b>In the product.</b> Turnout Desk's Diagnose screen shows every stop-rule reading and the release test (week {rel_test.checkpoint_a} and week {rel_test.checkpoint_b} readings against "
-                "their lines); Execute holds the task each decision creates. Usher, its analyst, answers &quot;the budget just went up; where should it go?&quot; and proposes the task for confirmation. "
-                "Start here: &quot;Replay {tg.raise_date} {y.event_year}&quot;, &quot;Change a number and re-ask&quot;, &quot;Switch the AI wording off and ask again&quot;.",
+    h = para(c, "<b>In the product.</b> The Diagnose screen shows every weekly reading and the release test; Execute holds the task each decision creates. The built-in AI analyst answers "
+                "&quot;the budget just went up; where should it go?&quot; from the live data and proposes the task for confirmation. Try &quot;Replay {tg.raise_date} {y.event_year}&quot; on the first screen.",
              M, y, CW, S_SMALL)
     y -= h + 3
-    footer(c, "Sample sizes (two-proportion test, alpha {pw.alpha}, power {pw.power}): about {pw.big.n} people per arm detects {pw.big.p1} against {pw.big.p2} show-up; {pw.small.p1} against {pw.small.p2} needs about "
-              "{pw.small.n} per arm ({pw.small.share_of_confirmed} of all confirmed registrants in the plan), more than the plan has, so those ideas are judged on the early signal. Show rate itself exists only on event day. "
-              "DATA: {y.event_year} workbook. ASSUMPTION: every threshold; {rule.scale_line} and {rule.stop_line} are calibrated on {y.event_year}, not validated.", y)
+    footer(c, "Sample sizes: about {pw.big.n} people per arm detects {pw.big.p1} against {pw.big.p2} show-up; {pw.small.p1} against {pw.small.p2} needs about {pw.small.n} per arm, more than the plan has, "
+              "so those ideas are judged on the early signal. The rule reads each channel's blended cost. ASSUMPTION: every threshold. {rule.scale_line} and {rule.stop_line} are flat lines calibrated on {y.event_year}, not validated, and may be strict on early-season spend.", y)
 
 
 def chart_page():
