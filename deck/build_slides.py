@@ -70,7 +70,7 @@ S_KICK = st(9, 11, color=GREY)
 S_NAME = st(10, 12, "LS-B", align=TA_RIGHT)
 S_BODY = st(10.4, 12.8)
 S_SMALL = st(9, 10.9)
-S_SMALLG = st(9, 10.9, color=GREY)
+S_SMALLG = st(9, 10.9, color=HexColor("#3d3d3d"))
 S_CELL = st(9.2, 11)
 S_CELLR = st(9.2, 11, align=TA_RIGHT)
 S_CELLC = st(9.2, 11, align=TA_CENTER)
@@ -459,7 +459,7 @@ def build():
     c.setTitle("Turnout Desk: growth strategy, three slides"); c.setAuthor(CAND)
     for fn in (slide1, slide2, slide3):
         fn(c)
-        c.setFont("LS", 8); c.setFillColor(LIGHT); c.drawRightString(W - M, 6, str(SLIDE)); c.drawString(M, 6, "RISA Labs Growth APM Assignment | Challenge A: attendee growth | Live product: " + CJ["product_url"]); _lab = "RISA Labs Growth APM Assignment | Challenge A: attendee growth | Live product: "; _x0 = M + c.stringWidth(_lab, "LS", 8); c.linkURL("https://" + CJ["product_url"], (_x0, 4, _x0 + c.stringWidth(CJ["product_url"], "LS", 8), 14), relative=0)
+        c.setFont("LS", 8); c.setFillColor(HexColor("#3d3d3d")); c.drawRightString(W - M, 6, str(SLIDE)); c.drawString(M, 6, "RISA Labs Growth APM Assignment | Challenge A: attendee growth | Live product: "); c.setFillColor(BLUE); c.drawString(M + c.stringWidth("RISA Labs Growth APM Assignment | Challenge A: attendee growth | Live product: ", "LS", 8), 6, CJ["product_url"]); _lab = "RISA Labs Growth APM Assignment | Challenge A: attendee growth | Live product: "; _x0 = M + c.stringWidth(_lab, "LS", 8); c.linkURL("https://" + CJ["product_url"], (_x0, 4, _x0 + c.stringWidth(CJ["product_url"], "LS", 8), 14), relative=0)
         if IS_DRAFT:
             c.setFont("LS-B", 9); c.setFillColor(HexColor("#b00020")); c.drawString(M, 5, "DRAFT: candidate name not confirmed")
         c.showPage()
