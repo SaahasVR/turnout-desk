@@ -8,8 +8,8 @@ import { show } from './format.ts';
 import { KNOWN_GAPS } from './gaps.ts';
 import { ToolContext, runTool, toolDeclarations } from './tools.ts';
 
-export const DEFAULT_MODEL = 'gemini-3.8-flash';
-export const DEFAULT_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+export const DEFAULT_MODEL = 'gemini-3.5-flash-lite'; // first choice: answered live in a few seconds when 3.8 Flash was overloaded
+export const DEFAULT_FALLBACK_MODEL = 'gemini-3.8-flash';
 export const MAX_MODEL_CALLS_PER_TURN = 2;
 export const MODEL_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) > 0 ? Number(process.env.GEMINI_TIMEOUT_MS) : 20000; // live calls took longer than the first 8 s setting
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
