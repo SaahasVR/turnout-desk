@@ -365,10 +365,9 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 41% | `rel_test.pace6` | 0.4100 | ratio | ASSUMPTION | cumulative registrations needed at week 6 as a share of the registration goal in force |
 | 1.17 | `rel_test.factor` | 1.1700 | ratio | ASSUMPTION | plan line = 2025 pooled cost per registration x this factor (= bf.cost_ratio, the base plan's own cost ratio) |
 | 17% | `rel_test.factor_pct` | 0.1700 | ratio | DERIVED | rel_test.factor - 1 |
-| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ASSUMPTION | at or under this: scale; calibrated on 2025, not validated |
-| 9 | `rel_test.flat_first` | 9 | season week | DERIVED | first week in which the 2025 pooled reading was at or under a flat Rs 130 per expected attendee |
 | Rs 121 | `idea.1.cost_lo` | 120.7792 | Rs per attendee | DERIVED | lowest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost) |
 | Rs 162 | `idea.1.cost_hi` | 161.5385 | Rs per attendee | DERIVED | highest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost) |
+| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ASSUMPTION | at or under this: scale; calibrated on 2025, not validated |
 | Rs 250 | `rule.stop_line` | 250 | Rs per expected attendee | ASSUMPTION | over this on two Sundays running: stop; calibrated on 2025, not validated |
 | Rs 10,000 | `thr.step` | 10000 | Rs | ASSUMPTION | next amount released to a channel that reads at or under the scale line twice running |
 | 3 | `thr.first_reading_week` | 3 | season week | ASSUMPTION | earliest week a channel's 28-day window usually holds 50 registrations |

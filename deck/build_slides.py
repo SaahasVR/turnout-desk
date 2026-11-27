@@ -130,21 +130,21 @@ def table(c, rows, widths, x, ytop, head=1, extra=(), pad=(3, 3), valign="TOP", 
 
 
 def header(c, title, kicker, name=None):
-    para(c, kicker, M, H - 16, CW * 0.7, S_KICK)
+    para(c, kicker, M, H - 13, CW * 0.7, S_KICK)
     if name is not None:
-        p = Paragraph(name, S_NAME); _, h = p.wrap(CW * 0.3, 100); p.drawOn(c, W - M - CW * 0.3, H - 15.5 - h + 1)
-    h = para(c, title, M, H - 30, CW, S_TITLE)
+        p = Paragraph(name, S_NAME); _, h = p.wrap(CW * 0.3, 100); p.drawOn(c, W - M - CW * 0.3, H - 12.5 - h + 1)
+    h = para(c, title, M, H - 27, CW, S_TITLE)
     assert h <= 2 * S_TITLE.leading + 1, "title runs past two lines"
-    y = H - 30 - h - 5
+    y = H - 27 - h - 5
     c.setStrokeColor(BLUE); c.setLineWidth(1.2); c.line(M, y, W - M, y)
     return y - 7
 
 
 def footer(c, s, y_top_min):
     p = P(s, S_SMALLG); _, h = p.wrap(CW, 1000)
-    y = 14 + h
+    y = 20 + h
     c.setStrokeColor(RULE); c.setLineWidth(0.5); c.line(M, y + 3, W - M, y + 3)
-    p.drawOn(c, M, 14)
+    p.drawOn(c, M, 20)
     if y + 3 > y_top_min + 0.5:
         print(f"  WARNING slide {SLIDE}: content reaches {y_top_min:.0f} pt, footer starts at {y + 3:.0f} pt (overlap of {y + 3 - y_top_min:.0f} pt)")
     else:
@@ -221,8 +221,8 @@ def slide1(c):
           P("n/a", S_CELLR), P("{bf.reg_att} ({bf.show})", S_CELLR), P("{bf.walkins}", S_CELLR), P("<b>{base.att}</b>", S_CELLR)]
     hf = table(c, [fh, f1, f2], [50, 50, 48, 38, 58, 54, 68, 40, 42], M, y2, pad=(2.6, 2.6))
     hn = para(c, "{y.event_year} conversion: {f25.sess_per_reach} of reach became a session, {f25.reg_per_sess} of sessions a registration, {f25.show_per_reg} of registrations an attendee. "
-                 "* Extrapolated at each channel's {y.event_year} ratios per registration; confirmed is not modelled. Reach is the reported daily sum, "
-                 "not unique people. The plan needs less reach because registrations move to where people turn up: {bf.rel_reg_share} from the five relationship channels, against {f25.rel_reg_share}.",
+                 "* Extrapolated at each channel's {y.event_year} ratios per registration; confirmed is not modelled. "
+                 "The plan needs less reach because registrations move to where people turn up: {bf.rel_reg_share} from the five relationship channels, against {f25.rel_reg_share}.",
               M, y2 - hf - 3, lw, S_SMALLG)
     y_left = y2 - hf - 3 - hn
 
@@ -232,8 +232,7 @@ def slide1(c):
         rows.append([P("<b>{ch.%s.name}</b> (%s)" % (s, desc)), P("{ch.%s.reach_k}" % s, S_CELLR), P("{ch.%s.identified}" % s, S_CELLR), P("{ch.%s.regs}" % s, S_CELLR),
                      P("{ch.%s.show}" % s, S_CELLR), P("{ch.%s.cpa}" % s, S_CELLR), P("{ch.%s.priority}" % s)])
     ha = table(c, rows, [138, 46, 50, 58, 40, 44, rw - 376], M + lw + gap, y2, pad=(1.5, 1.5))
-    hn = para(c, "Reach is reported reach, summed over days and not unique people; how far each audience extends beyond what {y.event_year} reached is not in the data, "
-                 "and the release test is what measures it.", M + lw + gap, y2 - ha - 3, rw, S_SMALLG)
+    hn = para(c, "Reach is summed over days, not unique people; the release test measures how far each audience extends.", M + lw + gap, y2 - ha - 3, rw, S_SMALLG)
     y_right = y2 - ha - 3 - hn
     hc = para(c, "<b>Why Chennai.</b> Tamil Nadu's higher-education gross enrolment ratio is {bm.ger_tn} against {bm.ger_india} for India ({bm.aishe_edition}; BENCHMARK), "
                  "so student supply is not the constraint; I am based in Chennai and can check colleges, venue and commute first-hand.", M, y_left - 5, lw, S_SMALL)
@@ -321,7 +320,7 @@ def slide2(c):
 
 
 # ================================================================ SLIDE 3
-CHART = dict(x=M, w=470, h=192)        # box in points; top set at draw time
+CHART = dict(x=M, w=470, h=184)        # box in points; top set at draw time
 
 
 def slide3(c):
@@ -332,9 +331,9 @@ def slide3(c):
                "How will we know what is working? One weekly rule, replayed on last year, and one line per idea")
     CHART["top"] = y
     para(c, "Cost per expected attendee over the last {rule.window_weeks} weeks, read every Sunday, {y.event_year} (Rs)", CHART["x"], y, CHART["w"], S_SEC)
-    ycap = y - CHART["h"] + 33
+    ycap = y - CHART["h"] + 25
     para(c, "Rule would have frozen {stop.frozen_net} (net of {stop.frozen_credits} later credits). "
-            "Dotted: after the rule would have stopped the channel. Cost per expected attendee = spend / (registrations × planned show-up rate); a reading needs {rule.min_regs} registrations.",
+            "Dotted: after the stop. Cost per expected attendee = spend / (registrations × planned show-up rate); a reading needs {rule.min_regs} registrations.",
          CHART["x"], ycap, CHART["w"], S_SMALLG)
     rx = M + CHART["w"] + 16; rw = W - M - rx
     yy = y
@@ -351,8 +350,8 @@ def slide3(c):
                   "({y.event_year}: {rel_test.wk3.cpr25}, {rel_test.wk4.cpr25}, {rel_test.wk5.cpr25}, {rel_test.wk6.cpr25}). It is compared with its own season line, "
                   "not with the per-channel bands. <b>Pace:</b> {rel_test.pace4} of the registration goal by week {rel_test.checkpoint_a}, {rel_test.pace6} by week {rel_test.checkpoint_b}. "
                   "<font color='#5f5f5f'>The line is {y.event_year} × {rel_test.factor}, so {y.event_year} passes the cost condition by construction; the test is whether the new season is within "
-                  "{rel_test.factor_pct} of {y.event_year}'s cost at the same week, and on pace. A flat {rule.scale_line} line was rejected: {y.event_year} first met it "
-                  "in week {rel_test.flat_first}, too late to spend.</font>", rx, yy, rw, S_SMALL)
+                  "{rel_test.factor_pct} of {y.event_year}'s cost at the same week, and on pace."
+                  "</font>", rx, yy, rw, S_SMALL)
     y = min(y - CHART["h"] - 6, yy - 4)
 
     T = st(9, 10.3)
@@ -391,12 +390,12 @@ def slide3(c):
          P("Registrations: from about week {thr.first_reading_week}. Arrivals: event day.", T)],
     ]
     h = table(c, rows, [96, 200, 128, 212, 160, 104], M, y, pad=(1.8, 1.8))
-    y -= h + 4
+    y -= h + 8
     h = para(c, "<b>In the product.</b> Turnout Desk's Diagnose screen shows every stop-rule reading and the release test (week {rel_test.checkpoint_a} and week {rel_test.checkpoint_b} readings against "
                 "their lines); Execute holds the task each decision creates. Usher, its analyst, answers &quot;the budget just went up; where should it go?&quot; and proposes the task for confirmation. "
                 "Start here: &quot;Replay {tg.raise_date} {y.event_year}&quot;, &quot;Change a number and re-ask&quot;, &quot;Switch the AI wording off and ask again&quot;.",
              M, y, CW, S_SMALL)
-    y -= h
+    y -= h + 3
     footer(c, "Sample sizes (two-proportion test, alpha {pw.alpha}, power {pw.power}): about {pw.big.n} people per arm detects {pw.big.p1} against {pw.big.p2} show-up; {pw.small.p1} against {pw.small.p2} needs about "
               "{pw.small.n} per arm ({pw.small.share_of_confirmed} of all confirmed registrants in the plan), more than the plan has, so those ideas are judged on the early signal. Show rate itself exists only on event day. "
               "DATA: {y.event_year} workbook. ASSUMPTION: every threshold; {rule.scale_line} and {rule.stop_line} are calibrated on {y.event_year}, not validated.", y)
@@ -407,7 +406,7 @@ def chart_page():
     global SLIDE; SLIDE = 3
     fig = plt.figure(figsize=(W / 72, H / 72))
     fig.patch.set_alpha(0)
-    top = CHART["top"] - 14; bottom = CHART["top"] - CHART["h"] + 33 + 18
+    top = CHART["top"] - 14; bottom = CHART["top"] - CHART["h"] + 25 + 18
     ax = fig.add_axes([(CHART["x"] + 30) / W, bottom / H, (CHART["w"] - 34) / W, (top - bottom) / H])
     ax.patch.set_alpha(0)
     yr = val("y.event_year")
@@ -464,7 +463,7 @@ def build():
     c.setTitle("Turnout Desk: growth strategy, three slides"); c.setAuthor(CAND)
     for fn in (slide1, slide2, slide3):
         fn(c)
-        c.setFont("LS", 9); c.setFillColor(LIGHT); c.drawRightString(W - M, 5, str(SLIDE)); c.drawString(M, 5, "RISA Labs Growth APM Assignment | Challenge A: attendee growth")
+        c.setFont("LS", 8); c.setFillColor(LIGHT); c.drawRightString(W - M, 6, str(SLIDE)); c.drawString(M, 6, "RISA Labs Growth APM Assignment | Challenge A: attendee growth")
         if IS_DRAFT:
             c.setFont("LS-B", 9); c.setFillColor(HexColor("#b00020")); c.drawString(M, 5, "DRAFT: candidate name not confirmed")
         c.showPage()
