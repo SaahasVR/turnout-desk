@@ -204,8 +204,8 @@ def slide1(c):
     h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(3.2, 3.2))
     y -= h + 3
     h = para(c, "Proposed venue (ASSUMPTION: my choice): {@venue}, an open ground. Needs room for about {d1.base}, {d1.stretch} and {d1.t2} people across day one and about "
-                "{pk.base}, {pk.stretch} and {pk.t2} arrivals in the busiest hour (DERIVED from {y.event_year} DATA). Capacity is not published; "
-                "hire is outside the {plan.budget} marketing budget, not costed.", M, y, CW, S_SMALLG)
+                "{pk.base}, {pk.stretch} and {pk.t2} arrivals in the busiest hour (DERIVED from {y.event_year} DATA). Capacity and hire: to agree "
+                "with the venue; hire is outside the {plan.budget} marketing budget.", M, y, CW, S_SMALLG)
     y -= h + 7
 
     # funnel rows (left) and audience table (right)
@@ -333,7 +333,7 @@ def slide3(c):
     CHART["top"] = y
     para(c, "Cost per expected attendee over the last {rule.window_weeks} weeks, read every Sunday, {y.event_year} (Rs)", CHART["x"], y, CHART["w"], S_SEC)
     ycap = y - CHART["h"] + 33
-    para(c, "Rule would have frozen {stop.frozen_net} (net of {stop.frozen_credits} later credits); thresholds calibrated on {y.event_year}, not validated. "
+    para(c, "Rule would have frozen {stop.frozen_net} (net of {stop.frozen_credits} later credits). "
             "Dotted: after the rule would have stopped the channel. Cost per expected attendee = spend / (registrations × planned show-up rate); a reading needs {rule.min_regs} registrations.",
          CHART["x"], ycap, CHART["w"], S_SMALLG)
     rx = M + CHART["w"] + 16; rw = W - M - rx
@@ -352,7 +352,7 @@ def slide3(c):
                   "not with the per-channel bands. <b>Pace:</b> {rel_test.pace4} of the registration goal by week {rel_test.checkpoint_a}, {rel_test.pace6} by week {rel_test.checkpoint_b}. "
                   "<font color='#5f5f5f'>The line is {y.event_year} × {rel_test.factor}, so {y.event_year} passes the cost condition by construction; the test is whether the new season is within "
                   "{rel_test.factor_pct} of {y.event_year}'s cost at the same week, and on pace. A flat {rule.scale_line} line was rejected: {y.event_year} first met it "
-                  "in week {rel_test.flat_first}, too late to spend. Calibrated on the {y.event_year} season shape, not validated.</font>", rx, yy, rw, S_SMALL)
+                  "in week {rel_test.flat_first}, too late to spend.</font>", rx, yy, rw, S_SMALL)
     y = min(y - CHART["h"] - 6, yy - 4)
 
     T = st(9, 10.3)
@@ -398,7 +398,7 @@ def slide3(c):
              M, y, CW, S_SMALL)
     y -= h
     footer(c, "Sample sizes (two-proportion test, alpha {pw.alpha}, power {pw.power}): about {pw.big.n} people per arm detects {pw.big.p1} against {pw.big.p2} show-up; {pw.small.p1} against {pw.small.p2} needs about "
-              "{pw.small.n} per arm ({pw.small.share_of_confirmed} of all confirmed registrants in the plan), not reachable, so those tests are read on the early signal and say so. Show rate itself exists only on event day. "
+              "{pw.small.n} per arm ({pw.small.share_of_confirmed} of all confirmed registrants in the plan), more than the plan has, so those ideas are judged on the early signal. Show rate itself exists only on event day. "
               "DATA: {y.event_year} workbook. ASSUMPTION: every threshold; {rule.scale_line} and {rule.stop_line} are calibrated on {y.event_year}, not validated.", y)
 
 
