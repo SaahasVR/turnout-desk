@@ -290,7 +290,7 @@ def slide2(c):
     g = "<font color='#5f5f5f'>%s</font>"
     rows.append([P(""), P(g % "Also funded: Organic Search top-up"), P(g % "{ch.os.cpa} each; small pool (DATA)"),
                  P(g % "{idea.organic.base} / {idea.organic.stretch}", S_CELLR), P(g % "{bud.os}", S_CELLR), P(""), P(""), P("")])
-    rows.append([P(""), P(g % "Cut: Paid Social capped, Creator flat fees ended"), P(g % "{ps.late_cpa} per attendee after {as.ps_cut_date} (DATA)"),
+    rows.append([P(""), P(g % "Reduced: Paid Social capped, Creator flat fees ended"), P(g % "{ps.late_cpa} per attendee after {as.ps_cut_date} (DATA)"),
                  P(g % "−{idea.cuts.base} / −{idea.cuts.base}", S_CELLR), P(g % "{bud.ps}", S_CELLR), P(""), P(""), P("")])
     rows.append([P(""), P("<b>Total</b>"), P("{f25.att} in {y.event_year}"), P("<b>{base.att}</b> / about {stretch.att}", S_CELLR), P("<b>{plan.budget}</b>", S_CELLR),
                  P("<font color='#5f5f5f'>Check: {f25.att} − {idea.cuts.base} + {idea.1.base_plain} + {idea.2.base_plain} + {idea.3.base_plain} + {idea.4.base_plain} + {idea.5.base_plain} + {idea.organic.base_plain} = {idea.check_rounded} "
@@ -383,7 +383,7 @@ def slide3(c):
          P("<b>Scale</b> at {thr.reply_scale} replies or more. <b>Change</b> between {thr.reply_stop} and {thr.reply_scale}. <b>Stop</b> under {thr.reply_stop}, or opt-outs over {thr.optout}.", T),
          P("Keep for everyone / one simpler reminder / use replies as information only.", T),
          P("Replies: {thr.prompt_days} days before. Gap: event day.", T)],
-        [P("<b>Pay for people who walk in</b>", T),
+        [P("<b>Pay creators for people who walk in</b>", T),
          P("Share of paid arrivals who would not have come anyway. Risk: paying for people already coming.", T),
          P("Registrations on creator codes; creator-line cost per expected attendee", T),
          P("<b>Scale</b> at or under " + R + ". <b>Change</b> once between " + R + " and " + X + ". <b>Stop</b> over " + X + " two Sundays running, until someone reopens it.", T),
@@ -476,6 +476,7 @@ def build():
         out.add_page(page)
     assert len(out.pages) == 3, "the deck must be exactly three slides"
     target = DRAFT if IS_DRAFT else FINAL
+    out.add_metadata({"/Title": "Turnout Desk: attendee growth plan, three slides", "/Author": CAND})
     with open(target, "wb") as f: out.write(f)
     if IS_DRAFT:
         print("\n*** WARNING: candidate.json still holds the placeholder name. No final PDF was produced.")
