@@ -49,7 +49,7 @@ The brief says the chatbot "will be tested on unfamiliar questions, changed data
 - Cost per attendee has two valid definitions: Rs 134 on all 2,050; Rs 142 on the 1,925 attributed to a campaign. Both are shown.
 - The 875 registrants who did not attend: 575 confirmed no-shows (60 of them reached the gate and were denied or left unverified, all Campus Ambassadors), 183 cancelled, 88 waitlisted, 29 interested.
 - On 15 March 2025 the budget rose from Rs 2,40,000 to Rs 3,00,000. Of Rs 84,425 spent from that day, Rs 42,100 (49.9%) went to Paid Social and Creator Partners, which produced 161 of the 942 attendees who registered from then (known only after the event).
-- Chennai: Tamil Nadu's gross enrolment ratio is 52.3 against 30.0 for India, on 35.8 lakh enrolled students (AISHE 2023-24). Delhi is marginally higher at 53.0, so the claim is "among the highest", not "the highest". No district-level student count was found; none is claimed.
+- Chennai, top-down: Tamil Nadu enrols 35.8 lakh higher-education students, a gross enrolment ratio of 52.3 against 30.0 for India (AISHE 2023-24; Delhi is marginally higher at 53.0). No district-level student count was found, so the Chennai figure is an estimate: Chennai district holds 6.4% of the state's population and the Chennai urban agglomeration 12.0% (Census 2011: 46,46,732 and 86,53,521 of 7,21,47,030), which gives about 2.3 to 4.3 lakh students. This assumes students are spread like population; colleges cluster in the city, so the true figure is probably higher. The 2,050 attendees of 2025 are 0.9% of the lower estimate and the highest target in the plan (about 4,400) is 1.9%. The number of students is not what limits the plan; budget and show-up are.
 
 ## Model of record (detailed calculations)
 
@@ -82,6 +82,7 @@ Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 
 | Rs 155 per added attendee, second tranche | 1.8 x Rs 86.5 | ASSUMPTION, weakest grade |
 | Stop / scale lines; release lines and pace | Rs 250 / Rs 130; 2025 x 1.17, 22% / 41% | ASSUMPTION, calibrated on 2025, not validated |
 | Tamil Nadu GER 52.3 vs India 30.0 | AISHE 2023-24 | BENCHMARK |
+| Students in Chennai | about 2.3 to 4.3 lakh = 35.8 lakh x 6.4% to 12.0% | ASSUMPTION (population-share estimate from AISHE and Census 2011 figures) |
 | Venue | Holding the festival at YMCA Grounds, Nandanam is my choice; the brief names no venue. It is the open ground of the YMCA College of Physical Education. It has no published capacity, but an organiser reported over 17,000 people at the KYN Live concert there in March 2025, and a 2011 concert is listed at 20,000. The plan needs room for about 1,720 people on day one in the base case and about 3,070 with the second tranche, so the ground is not the constraint. Hire is outside the Rs 3,00,000 marketing budget and is not costed | ASSUMPTION (choice of venue); BENCHMARK (crowd figures from press reports, not verified counts) |
 | Pilot colleges for contingents | Loyola, Presidency, Madras Christian College (NIRF 2025 college ranks 14, 15, 16), Stella Maris, Ethiraj, Women's Christian College, Queen Mary's, College of Engineering Guindy, SRM Kattankulathur, SSN | A shortlist to approach; none has been contacted |
 
@@ -92,6 +93,7 @@ Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 
 - [Cochrane review](https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments): text reminders, attendance 67.8% -> 78.6% (health appointments, not festivals).
 - [BMC Public Health, Punjab trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC11382525): WhatsApp reminders, no significant effect at a low baseline.
 - [Milkman et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3127912): writing down a date and time raised uptake 33.1% -> 37.1%.
+- [Census of India 2011, Tamil Nadu districts](https://www.census2011.co.in/census/state/districtlist/tamil+nadu.html) and [Chennai urban agglomeration](https://www.census2011.co.in/census/metropolitan/435-chennai.html): population shares used for the Chennai student estimate.
 - [Chennaivision, KYN Live at YMCA Grounds](https://chennaivision.com/chennai-grooves-at-the-kyn-live-fusion-music-concert/) and [Wikipedia, Yuvan: Live in Concert](https://en.wikipedia.org/wiki/Yuvan_%E2%80%93_Live_in_Concert): crowd figures at the proposed venue (17,000 and 20,000; organiser and encyclopaedia figures, not audited).
 - [PheedLoop Report #05](https://pheedloop.com/blog/event-data-lab-report-5): median no-show about 28% for free events.
 

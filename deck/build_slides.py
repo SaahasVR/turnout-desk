@@ -200,9 +200,9 @@ def slide1(c):
             "{y.event_year} spend. If it fails, nothing above {plan.budget} is spent."),
           P("about {d1.t2}", S_CELLR)]
     wl = [88, 116, 58, 56, 268, 256, 58]
-    h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(4.6, 4.6))
+    h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(4.0, 4.0))
     y -= h + 5
-    h = para(c, "Capacity. Proposed venue (ASSUMPTION: my choice): {@venue}. This plan needs room for about {d1.base} to {d1.stretch} people on day one "
+    h = para(c, "Capacity. Proposed venue (ASSUMPTION: my choice): {@venue}, where an organiser reported over {bm.venue_crowd} at a concert in March {y.event_year} (BENCHMARK). This plan needs room for about {d1.base} to {d1.stretch} people on day one "
                 "and {pk.base} to {pk.stretch} arrivals in the busiest hour, so the ground is not the constraint. Hire is outside the marketing budget.", M, y, CW, S_SMALLG)
     y -= h + 7
 
@@ -231,8 +231,10 @@ def slide1(c):
     ha = table(c, rows, [138, 46, 50, 58, 40, 44, rw - 376], M + lw + gap, y2, pad=(1.5, 1.5))
     hn = para(c, "Reach is summed over days, not unique people; the release test measures how far each audience extends.", M + lw + gap, y2 - ha - 3, rw, S_SMALLG)
     y_right = y2 - ha - 3 - hn
-    hc = para(c, "<b>Why Chennai.</b> Tamil Nadu's higher-education gross enrolment ratio is {bm.ger_tn} against {bm.ger_india} for India ({bm.aishe_edition}; BENCHMARK), "
-                 "so student supply is not the constraint; I am based in Chennai and can check colleges, venue and commute first-hand.", M, y_left - 5, lw, S_SMALL)
+    hc = para(c, "<b>Why Chennai, and the size of the market.</b> Tamil Nadu enrols {bm.tn_enrol} higher-education students, a gross enrolment ratio of {bm.ger_tn} against {bm.ger_india} "
+                 "for India ({bm.aishe_edition}). Chennai holds {bm.chn_share_lo} to {bm.chn_share_hi} of the state's people ({bm.census_year}), so about {mk.students_lo} to {mk.students_hi} students "
+                 "(ESTIMATE by population share). {y.event_year} drew {mk.share_2025} of the lower figure and the highest target here needs {mk.share_t2}: the limit is budget and show-up, "
+                 "not the number of students. I am based here and can check colleges and venue first-hand.", M, y_left - 5, lw, S_SMALL)
     y_left -= 5 + hc
     footer(c, "{cost.per_verified} per verified attendee = {f25.spend} / {f25.att} (all attendees, including {f25.walkins} walk-ins); {cost.per_campaign} per campaign-attributed attendee = {f25.spend} / {f25.att_reg}. "
               "DATA: the {y.event_year} workbook. ASSUMPTION: plan choices, named in the table above. Calculations are in the README.", min(y_left, y_right))

@@ -152,6 +152,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 6 | `rel_test.checkpoint_b` | 6 | season week | ASSUMPTION | second half released at the Sunday close of this week |
 | about 4 times | `t2.spend_multiple` | 4.0574 | ratio | DERIVED | (bf.rel_spend + second Rs 3,00,000) / rel.spend |
 | 3,070 | `d1.t2` | 3070 | people | DERIVED | rung total x d1.share, to the nearest ten (3073); assumes the 2025 day split |
+| 17,000 | `bm.venue_crowd` | 17000 | people | BENCHMARK | organiser-reported crowd at the KYN Live concert, YMCA Grounds, Nandanam, 29 March 2025: https://chennaivision.com/chennai-grooves-at-the-kyn-live-fusion-music-concert/ |
 | 300 | `pk.base` | 300 | people | DERIVED | rung total x d1.share x pk.share, to the nearest ten (302); assumes the 2025 day and hour pattern |
 | 370 | `pk.stretch` | 370 | people | DERIVED | rung total x d1.share x pk.share, to the nearest ten (367); assumes the 2025 day and hour pattern |
 | 6.66 lakh | `f25.reach_lakh` | 6.6630 | lakh reach events | DERIVED | f25.reach / 1,00,000 |
@@ -222,9 +223,17 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 50.0% | `ch.cr.show` | 0.5000 | ratio | DERIVED | ch.cr.att / ch.cr.regs |
 | Rs 337 | `ch.cr.cpa` | 337.1429 | Rs per attendee | DERIVED | ch.cr.spend / ch.cr.att |
 | 4 test only | `ch.cr.priority` | 4 | rank | ASSUMPTION | priority set by cost per verified attendee and room to grow (judgement) |
+| 35.8 lakh | `bm.tn_enrol` | 3580000 | students | BENCHMARK | Tamil Nadu higher-education enrolment, AISHE 2023-24: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf |
 | 52.3 | `bm.ger_tn` | 52.3000 | gross enrolment ratio | BENCHMARK | Tamil Nadu higher-education gross enrolment ratio (18-23), AISHE 2023-24, as given in the benchmarks report; to be confirmed against the AISHE report: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf |
 | 30.0 | `bm.ger_india` | 30.0000 | gross enrolment ratio | BENCHMARK | All-India higher-education gross enrolment ratio (18-23), AISHE 2023-24, as given in the benchmarks report; to be confirmed against the AISHE report: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf |
 | AISHE 2023-24 | `bm.aishe_edition` | AISHE 2023-24 | text | BENCHMARK | All India Survey on Higher Education 2023-24: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf |
+| 6.4% | `bm.chn_share_lo` | 0.0644 | ratio | BENCHMARK | Chennai district population / Tamil Nadu population, Census 2011 = 4,646,732 / 72,147,030 |
+| 12.0% | `bm.chn_share_hi` | 0.1199 | ratio | BENCHMARK | Chennai urban agglomeration population / Tamil Nadu population, Census 2011 = 8,653,521 / 72,147,030 |
+| Census 2011 | `bm.census_year` | Census 2011 | text | BENCHMARK | Census of India 2011: Tamil Nadu 72,147,030; Chennai district 4,646,732; Chennai urban agglomeration 8,653,521 |
+| 2.3 lakh | `mk.students_lo` | 230574.9878 | students | ASSUMPTION | bm.tn_enrol x bm.chn_share_lo; assumes Chennai holds students in proportion to population, which understates a city where colleges cluster |
+| 4.3 lakh | `mk.students_hi` | 429395.4329 | students | ASSUMPTION | bm.tn_enrol x bm.chn_share_hi; same assumption on the wider metropolitan area |
+| 0.9% | `mk.share_2025` | 0.0089 | ratio | DERIVED | 2025 verified attendees (2,050) / mk.students_lo |
+| 1.9% | `mk.share_t2` | 0.0191 | ratio | DERIVED | second-tranche target (about 4,400) / mk.students_lo |
 | Rs 134 | `cost.per_verified` | 133.6585 | Rs per attendee | DERIVED | f25.spend / f25.att (all verified attendees incl. walk-ins): 2,74,000 / 2,050 |
 | Rs 142 | `cost.per_campaign` | 142.3377 | Rs per attendee | DERIVED | f25.spend / f25.att_reg (campaign-attributed attendees only): 2,74,000 / 1,925 |
 

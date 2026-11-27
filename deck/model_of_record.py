@@ -883,6 +883,18 @@ AISHE = "https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/upload
 N("bm.ger_tn", 52.3, "gross enrolment ratio", "BENCHMARK", "Tamil Nadu higher-education gross enrolment ratio (18-23), AISHE 2023-24, as given in the benchmarks report; to be confirmed against the AISHE report: " + AISHE, "52.3")
 N("bm.ger_india", 30.0, "gross enrolment ratio", "BENCHMARK", "All-India higher-education gross enrolment ratio (18-23), AISHE 2023-24, as given in the benchmarks report; to be confirmed against the AISHE report: " + AISHE, "30.0")
 N("bm.aishe_edition", "AISHE 2023-24", "text", "BENCHMARK", "All India Survey on Higher Education 2023-24: " + AISHE, "AISHE 2023-24")
+# top-down market size for Chennai: state enrolment (AISHE) scaled by Chennai's share of the state's population (Census 2011)
+_tn_enrol = 3580000; _tn_pop = 72147030; _chn_district = 4646732; _chn_ua = 8653521
+N("bm.tn_enrol", _tn_enrol, "students", "BENCHMARK", "Tamil Nadu higher-education enrolment, AISHE 2023-24: " + AISHE, "35.8 lakh")
+N("bm.census_year", "Census 2011", "text", "BENCHMARK", "Census of India 2011: Tamil Nadu 72,147,030; Chennai district 4,646,732; Chennai urban agglomeration 8,653,521", "Census 2011")
+N("bm.chn_share_lo", _chn_district / _tn_pop, "ratio", "BENCHMARK", "Chennai district population / Tamil Nadu population, Census 2011 = 4,646,732 / 72,147,030", "%.1f%%" % (100 * _chn_district / _tn_pop))
+N("bm.chn_share_hi", _chn_ua / _tn_pop, "ratio", "BENCHMARK", "Chennai urban agglomeration population / Tamil Nadu population, Census 2011 = 8,653,521 / 72,147,030", "%.1f%%" % (100 * _chn_ua / _tn_pop))
+_mk_lo = _tn_enrol * _chn_district / _tn_pop; _mk_hi = _tn_enrol * _chn_ua / _tn_pop
+N("mk.students_lo", _mk_lo, "students", "ASSUMPTION", "bm.tn_enrol x bm.chn_share_lo; assumes Chennai holds students in proportion to population, which understates a city where colleges cluster", "%.1f lakh" % (_mk_lo / 1e5))
+N("mk.students_hi", _mk_hi, "students", "ASSUMPTION", "bm.tn_enrol x bm.chn_share_hi; same assumption on the wider metropolitan area", "%.1f lakh" % (_mk_hi / 1e5))
+N("mk.share_2025", 2050 / _mk_lo, "ratio", "DERIVED", "2025 verified attendees (2,050) / mk.students_lo", "%.1f%%" % (100 * 2050 / _mk_lo))
+N("mk.share_t2", 4400 / _mk_lo, "ratio", "DERIVED", "second-tranche target (about 4,400) / mk.students_lo", "%.1f%%" % (100 * 4400 / _mk_lo))
+N("bm.venue_crowd", 17000, "people", "BENCHMARK", "organiser-reported crowd at the KYN Live concert, YMCA Grounds, Nandanam, 29 March 2025: https://chennaivision.com/chennai-grooves-at-the-kyn-live-fusion-music-concert/", "17,000")
 N("bm.sms_without", 0.678, "ratio", "BENCHMARK", "attendance without a text reminder, Cochrane review CD007458 (health appointments, 8 trials, 6,615 people): https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments", "67.8%")
 N("bm.sms_with", 0.786, "ratio", "BENCHMARK", "attendance with a text reminder, same Cochrane review", "78.6%")
 N("bm.plan_prompt", 0.04, "ratio", "BENCHMARK", "writing down a date and time raised follow-through by 4.0 points, Milkman et al., PNAS 2011, n = 3,272: https://pmc.ncbi.nlm.nih.gov/articles/PMC3127912", "4 points")

@@ -5958,6 +5958,78 @@
    "derivation": "All India Survey on Higher Education 2023-24: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf",
    "display": "AISHE 2023-24"
   },
+  "bm.tn_enrol": {
+   "key": "bm.tn_enrol",
+   "value": 3580000,
+   "unit": "students",
+   "label": "BENCHMARK",
+   "derivation": "Tamil Nadu higher-education enrolment, AISHE 2023-24: https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf",
+   "display": "35.8 lakh"
+  },
+  "bm.census_year": {
+   "key": "bm.census_year",
+   "value": "Census 2011",
+   "unit": "text",
+   "label": "BENCHMARK",
+   "derivation": "Census of India 2011: Tamil Nadu 72,147,030; Chennai district 4,646,732; Chennai urban agglomeration 8,653,521",
+   "display": "Census 2011"
+  },
+  "bm.chn_share_lo": {
+   "key": "bm.chn_share_lo",
+   "value": 0.0644064211652233,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "Chennai district population / Tamil Nadu population, Census 2011 = 4,646,732 / 72,147,030",
+   "display": "6.4%"
+  },
+  "bm.chn_share_hi": {
+   "key": "bm.chn_share_hi",
+   "value": 0.11994285835466824,
+   "unit": "ratio",
+   "label": "BENCHMARK",
+   "derivation": "Chennai urban agglomeration population / Tamil Nadu population, Census 2011 = 8,653,521 / 72,147,030",
+   "display": "12.0%"
+  },
+  "mk.students_lo": {
+   "key": "mk.students_lo",
+   "value": 230574.9877714994,
+   "unit": "students",
+   "label": "ASSUMPTION",
+   "derivation": "bm.tn_enrol x bm.chn_share_lo; assumes Chennai holds students in proportion to population, which understates a city where colleges cluster",
+   "display": "2.3 lakh"
+  },
+  "mk.students_hi": {
+   "key": "mk.students_hi",
+   "value": 429395.4329097123,
+   "unit": "students",
+   "label": "ASSUMPTION",
+   "derivation": "bm.tn_enrol x bm.chn_share_hi; same assumption on the wider metropolitan area",
+   "display": "4.3 lakh"
+  },
+  "mk.share_2025": {
+   "key": "mk.share_2025",
+   "value": 0.008890816908690707,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "2025 verified attendees (2,050) / mk.students_lo",
+   "display": "0.9%"
+  },
+  "mk.share_t2": {
+   "key": "mk.share_t2",
+   "value": 0.019082728974750787,
+   "unit": "ratio",
+   "label": "DERIVED",
+   "derivation": "second-tranche target (about 4,400) / mk.students_lo",
+   "display": "1.9%"
+  },
+  "bm.venue_crowd": {
+   "key": "bm.venue_crowd",
+   "value": 17000,
+   "unit": "people",
+   "label": "BENCHMARK",
+   "derivation": "organiser-reported crowd at the KYN Live concert, YMCA Grounds, Nandanam, 29 March 2025: https://chennaivision.com/chennai-grooves-at-the-kyn-live-fusion-music-concert/",
+   "display": "17,000"
+  },
   "bm.sms_without": {
    "key": "bm.sms_without",
    "value": 0.678,
