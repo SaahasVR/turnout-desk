@@ -182,7 +182,7 @@ python3 -I eval/make_expected.py /path/to/Attendee_Dataset.xlsx   # expected ans
 | Neon Postgres (through Vercel's integration) | Free | Data, SQL metric views | Views verified against pandas at several dates |
 | Google Gemini API, `gemini-3.5-flash-lite` then `gemini-3.8-flash` | Free tier, no billing attached; capped in code at 300 calls a day | Maps unfamiliar wording to tools; writes prose | A code check blocks any numeral that is not a tool output or user-typed |
 | pandas | open source | Oracle tests, evaluation answers | Independent of the SQL |
-| Claude (Anthropic), used as a coding and research assistant | Paid subscription | Wrote most of the code, the SQL views, the tests, the slide builder and first drafts of this README under my direction; ran the web research; ran several rounds of adversarial review of the plan | See below |
+| Claude (Anthropic), used as a coding and research assistant | Claude Max | Wrote most of the code, the SQL views, the tests, the slide builder and first drafts of this README under my direction; ran the web research; ran several rounds of adversarial review of the plan | See below |
 | reportlab, matplotlib | open source | Build the three slides from `deck/deck_numbers.json` | Every slide figure is generated from the model script, none typed by hand |
 | `pg`, `geist` (font) | open source | Database driver; typeface | Unmodified |
 
