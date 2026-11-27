@@ -2640,18 +2640,18 @@
   },
   "idea.5.name": {
    "key": "idea.5.name",
-   "value": "Pay for people who walk in, not for reach",
+   "value": "Compete as a crew: open-stage slots, crew lead paid per verified arrival",
    "unit": "text",
    "label": "ASSUMPTION",
    "derivation": "idea as named in the blueprint",
-   "display": "Pay for people who walk in, not for reach"
+   "display": "Compete as a crew: open-stage slots, crew lead paid per verified arrival"
   },
   "idea.5.base": {
    "key": "idea.5.base",
    "value": 0.0,
    "unit": "people",
    "label": "DERIVED",
-   "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch",
+   "derivation": "crew test: zero in the base (no 2025 data), plan.test_line / as.bounty_price in the stretch",
    "display": "0"
   },
   "idea.5.base_plain": {
@@ -2667,7 +2667,7 @@
    "value": 92.3076923076923,
    "unit": "people",
    "label": "DERIVED",
-   "derivation": "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch at the stretch assumptions",
+   "derivation": "crew test: zero in the base (no 2025 data), plan.test_line / as.bounty_price in the stretch at the stretch assumptions",
    "display": "+92"
   },
   "idea.5.evidence": {
@@ -2784,11 +2784,11 @@
   },
   "bud.idea.5": {
    "key": "bud.idea.5",
-   "value": 27000,
+   "value": 12000,
    "unit": "Rs",
    "label": "DERIVED",
-   "derivation": "plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms",
-   "display": "Rs 27,000"
+   "derivation": "plan.test_line only: the crew test. The Rs 15,000 Creator Partners line is shown with the reduced lines (bud.reduced)",
+   "display": "Rs 12,000"
   },
   "bud.ps": {
    "key": "bud.ps",
@@ -2813,6 +2813,62 @@
    "label": "DERIVED",
    "derivation": "bud.ps + bud.os",
    "display": "Rs 71,800"
+  },
+  "bud.reduced": {
+   "key": "bud.reduced",
+   "value": 67800,
+   "unit": "Rs",
+   "label": "DERIVED",
+   "derivation": "reduced lines: Paid Social capped + Creator Partners cut (52,800 + 15,000); their attendees are inside idea.cuts",
+   "display": "Rs 67,800"
+  },
+  "as.crew_size": {
+   "key": "as.crew_size",
+   "value": 10,
+   "unit": "people",
+   "label": "ASSUMPTION",
+   "derivation": "people verified at the gate per crew, members and supporters together",
+   "display": "10"
+  },
+  "as.crews": {
+   "key": "as.crews",
+   "value": 9.23076923076923,
+   "unit": "crews",
+   "label": "DERIVED",
+   "derivation": "ceiling the test buys: plan.test_line / as.bounty_price / as.crew_size",
+   "display": "about 9"
+  },
+  "thr.crew_week": {
+   "key": "thr.crew_week",
+   "value": 4,
+   "unit": "week",
+   "label": "ASSUMPTION",
+   "derivation": "week by which crew registrations are read",
+   "display": "4"
+  },
+  "thr.crew_scale": {
+   "key": "thr.crew_scale",
+   "value": 6,
+   "unit": "crews",
+   "label": "ASSUMPTION",
+   "derivation": "crews registered by thr.crew_week at or above which the test scales",
+   "display": "6"
+  },
+  "thr.crew_stop": {
+   "key": "thr.crew_stop",
+   "value": 3,
+   "unit": "crews",
+   "label": "ASSUMPTION",
+   "derivation": "crews registered by thr.crew_week below which the test stops",
+   "display": "3"
+  },
+  "thr.crew_conf": {
+   "key": "thr.crew_conf",
+   "value": 8,
+   "unit": "people per crew",
+   "label": "ASSUMPTION",
+   "derivation": "people confirmed per crew at or above which a crew counts as strong",
+   "display": "8"
   },
   "bud.outside_channels.2": {
    "key": "bud.outside_channels.2",
@@ -2840,11 +2896,11 @@
   },
   "bud.ideas_total": {
    "key": "bud.ideas_total",
-   "value": 228200,
+   "value": 213200,
    "unit": "Rs",
    "label": "DERIVED",
    "derivation": "sum of the five idea budgets",
-   "display": "Rs 2,28,200"
+   "display": "Rs 2,13,200"
   },
   "idea.1.cost_lo": {
    "key": "idea.1.cost_lo",
@@ -6339,9 +6395,9 @@
    "detail": ""
   },
   {
-   "name": "per-idea budgets + Paid Social + Organic Search = Rs 3,00,000",
+   "name": "per-idea budgets + reduced lines (Paid Social, Creator Partners) + Organic Search = Rs 3,00,000",
    "passed": true,
-   "detail": "142000 + 21200 + 34000 + 4000 + 27000 + 52800 + 19000"
+   "detail": "142000 + 21200 + 34000 + 4000 + 12000 + 52800 + 15000 + 19000"
   },
   {
    "name": "the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)",

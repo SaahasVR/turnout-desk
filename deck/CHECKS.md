@@ -60,7 +60,7 @@ model_of_record.py exits non-zero and writes nothing if any of these fails.
 [PASS] per-idea stretch contributions: +552, +170, +206, +90, +92
 [PASS] framework score order on the base is descending, idea 1 > 2 > 3 > 4 > 5, with idea 5 at zero by choice  (scores 1: 243.6 (stretch 386.4), 2: 112.0 (stretch 170.0), 3: 91.0 (stretch 144.2), 4: 7.6 (stretch 36.0), 5: 0.0 (stretch 36.8))
 [PASS] renumbering ideas 4 and 5 changed no total: base 2,470, stretch 2,993.8, budget Rs 3,00,000
-[PASS] per-idea budgets + Paid Social + Organic Search = Rs 3,00,000  (142000 + 21200 + 34000 + 4000 + 27000 + 52800 + 19000)
+[PASS] per-idea budgets + reduced lines (Paid Social, Creator Partners) + Organic Search = Rs 3,00,000  (142000 + 21200 + 34000 + 4000 + 12000 + 52800 + 15000 + 19000)
 [PASS] the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)
 [PASS] first spend falls on a Monday (week 1 = that Monday to Sunday)  (2025-01-20)
 [PASS] week 12 closes on day 2 of the event
@@ -272,22 +272,21 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | +90 | `idea.4.stretch` | 90.0325 | people | DERIVED | show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch) at the stretch assumptions |
 | Rs 4,000 | `bud.idea.4` | 4000 | Rs | DERIVED | messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION |
 | 60% | `thr.reply_scale` | 0.6000 | ratio | ASSUMPTION | reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists) |
-| Rs 337 | `ch.cr.cpa` | 337.1429 | Rs per attendee | DERIVED | ch.cr.spend / ch.cr.att |
-| 0 | `idea.5.base` | 0.0000 | people | DERIVED | per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch |
-| +92 | `idea.5.stretch` | 92.3077 | people | DERIVED | per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch at the stretch assumptions |
-| Rs 27,000 | `bud.idea.5` | 27000 | Rs | DERIVED | plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms |
-| Rs 15,000 | `plan.cr.spend` | 15000 | Rs | ASSUMPTION | plan allocation for Creator Partners (Proposal A section 3.4) |
-| Rs 12,000 | `plan.test_line` | 12000 | Rs | ASSUMPTION | test line paid per verified arrival (idea 5); counted as zero attendees in the base |
 | Rs 130 | `as.bounty_price` | 130 | Rs per verified arrival | ASSUMPTION | fixed price paid per verified arrival on the test line (= the scale line) |
-| Rs 250 | `rule.stop_line` | 250 | Rs per expected attendee | ASSUMPTION | over this on two Sundays running: stop; calibrated on 2025, not validated |
+| 0 | `idea.5.base` | 0.0000 | people | DERIVED | crew test: zero in the base (no 2025 data), plan.test_line / as.bounty_price in the stretch |
+| +92 | `idea.5.stretch` | 92.3077 | people | DERIVED | crew test: zero in the base (no 2025 data), plan.test_line / as.bounty_price in the stretch at the stretch assumptions |
+| Rs 12,000 | `bud.idea.5` | 12000 | Rs | DERIVED | plan.test_line only: the crew test. The Rs 15,000 Creator Partners line is shown with the reduced lines (bud.reduced) |
+| 4 | `thr.crew_week` | 4 | week | ASSUMPTION | week by which crew registrations are read |
 | Rs 72 | `ch.os.cpa` | 71.7949 | Rs per attendee | DERIVED | ch.os.spend / ch.os.att |
 | +42 | `idea.organic.base` | 41.7857 | people | DERIVED | Organic Search gross add (46.4) less overlap; a reallocation, not an idea |
 | +66 | `idea.organic.stretch` | 66.1607 | people | DERIVED | Organic Search at the stretch assumptions |
 | Rs 19,000 | `bud.os` | 19000 | Rs | ASSUMPTION | Organic Search; a reallocation, not an idea |
 | Rs 394 | `ps.late_cpa` | 394.1176 | Rs per attendee | DERIVED | ps.late_spend / ps.late_att |
-| 3 March | `as.ps_cut_date` | 2025-03-03 | date | ASSUMPTION | Paid Social is capped at what it had spent before this date in 2025 |
+| Rs 337 | `ch.cr.cpa` | 337.1429 | Rs per attendee | DERIVED | ch.cr.spend / ch.cr.att |
 | 233 | `idea.cuts.base` | -232.5085 | people | DERIVED | br.cuts; the same in base and stretch |
+| Rs 67,800 | `bud.reduced` | 67800 | Rs | DERIVED | reduced lines: Paid Social capped + Creator Partners cut (52,800 + 15,000); their attendees are inside idea.cuts |
 | Rs 52,800 | `bud.ps` | 52800 | Rs | ASSUMPTION | Paid Social capped; not an idea |
+| Rs 15,000 | `plan.cr.spend` | 15000 | Rs | ASSUMPTION | plan allocation for Creator Partners (Proposal A section 3.4) |
 | 2,050 | `f25.att` | 2050 | people | DATA | unique external people with an admitted + verified check-in |
 | 2,470 | `base.att` | 2470 | people | DERIVED | br.total_unrounded (2469.7) rounded to a whole person |
 | 2,990 | `stretch.att` | 2990 | people | DERIVED | st.total_unrounded (2993.8) rounded DOWN to the nearest ten and stated as 'about' |
@@ -307,6 +306,8 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 8 | `idea.4.score` | 7.6000 | points | DERIVED | idea.4.base (rounded) x idea.4.evidence |
 | 0 | `idea.5.score` | 0.0000 | points | DERIVED | idea.5.base (rounded) x idea.5.evidence |
 | 10% | `as.overlap_base` | 0.1000 | ratio | ASSUMPTION | share of added relationship-channel attendees removed as overlap (same student reached twice) |
+| Rs 12,000 | `plan.test_line` | 12000 | Rs | ASSUMPTION | test line paid per verified arrival (idea 5); counted as zero attendees in the base |
+| about 9 | `as.crews` | 9.2308 | crews | DERIVED | ceiling the test buys: plan.test_line / as.bounty_price / as.crew_size |
 | 1.2 points | `eng.bro_within_gap` | 0.0120 | ratio | DERIVED | the same gap computed inside each channel, averaged with weights = downloaders per channel, in points |
 | 69.0% | `eng.nurture_yes` | 0.6900 | ratio | DATA | show rate of registrants who had been sent the nurture email (always before registration) |
 | 68.7% | `eng.nurture_no` | 0.6867 | ratio | DATA | show rate of registrants who had not |
@@ -371,6 +372,10 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 60% | `thr.reply_scale` | 0.6000 | ratio | ASSUMPTION | reply rate to the prompt: keep it for everyone at or above this (no 2025 baseline exists) |
 | 40% | `thr.reply_stop` | 0.4000 | ratio | ASSUMPTION | reply rate to the prompt: under this, treat replies as information only |
 | 5% | `thr.optout` | 0.0500 | ratio | ASSUMPTION | opt-outs above this share: stop the message |
+| 4 | `thr.crew_week` | 4 | week | ASSUMPTION | week by which crew registrations are read |
+| 6 | `thr.crew_scale` | 6 | crews | ASSUMPTION | crews registered by thr.crew_week at or above which the test scales |
+| 8 | `thr.crew_conf` | 8 | people per crew | ASSUMPTION | people confirmed per crew at or above which a crew counts as strong |
+| 3 | `thr.crew_stop` | 3 | crews | ASSUMPTION | crews registered by thr.crew_week below which the test stops |
 | 150 | `pw.big.n` | 150 | people per arm | DERIVED | pw.big.n_exact to the nearest ten, stated as 'about' |
 | 60% | `pw.big.p1` | 0.6000 | ratio | ASSUMPTION | show rate in the lower arm of the worked example |
 | 75% | `pw.big.p2` | 0.7500 | ratio | ASSUMPTION | show rate in the higher arm of the worked example |

@@ -566,12 +566,12 @@ def ideas(o):
 IB, IS = ideas(B), ideas(S)
 EVID = {1: 0.7, 2: 1.0, 3: 0.7, 4: 0.4, 5: 0.4}
 IDEA_NAME = {1: "College contingents, captains paid per verified check-in", 2: "Nobody left in limbo", 3: "Bring-two-friends link at confirmation",
-             4: "Commit-to-come prompt 3 days before", 5: "Pay for people who walk in, not for reach"}
+             4: "Commit-to-come prompt 3 days before", 5: "Compete as a crew: open-stage slots, crew lead paid per verified arrival"}
 IDEA_DERIV = {1: "College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap",
               2: "gate desk + stuck registrations confirmed + warm follow-up (42.0 + 50.1 + 20.3 in the base)",
               3: "Student Referrals gross add (144.7 in the base) less overlap",
               4: "show-up lift from the prompt (br.rsvp in the base, st.rsvp in the stretch)",
-              5: "per-arrival test line: zero in the base, plan.test_line / as.bounty_price in the stretch"}
+              5: "crew test: zero in the base (no 2025 data), plan.test_line / as.bounty_price in the stretch"}
 for i in range(1, 6):
     N(f"idea.{i}.name", IDEA_NAME[i], "text", "ASSUMPTION", "idea as named in the blueprint", IDEA_NAME[i])
     N(f"idea.{i}.base", IB[i], "people", "DERIVED", IDEA_DERIV[i], sgn(IB[i]) if rh(IB[i]) else "0")
@@ -609,23 +609,31 @@ check("renumbering ideas 4 and 5 changed no total: base 2,470, stretch 2,993.8, 
 IDEA4_OPS = 4000
 IDEA2_OPS = SHOWUP_OPS - IDEA4_OPS
 N("bud.idea2_ops", IDEA2_OPS, "Rs", "ASSUMPTION", "show-up operations assigned to idea 2: gate desk, rosters, follow-up calls (plan.showup_ops less the idea 4 share)", rs(IDEA2_OPS))
-bud = {1: sum(PLAN[c] for c in I1), 2: IDEA2_OPS + RESERVE, 3: PLAN["Student Referrals"], 4: IDEA4_OPS, 5: PLAN["Creator Partners"] + TEST_LINE}
+bud = {1: sum(PLAN[c] for c in I1), 2: IDEA2_OPS + RESERVE, 3: PLAN["Student Referrals"], 4: IDEA4_OPS, 5: TEST_LINE}
 bud_deriv = {1: "plan lines of College Partnerships + Campus Ambassadors + Community Groups (56,000 + 60,000 + 26,000)",
              2: "bud.idea2_ops + plan.reserve (11,000 + 10,200); split of the show-up operations line is an ASSUMPTION",
              3: "plan line of Student Referrals",
              4: "messaging share of plan.showup_ops (Proposal A section 4.4); split is an ASSUMPTION",
-             5: "plan line of Creator Partners + plan.test_line (15,000 + 12,000), both on per-verified-arrival terms"}
+             5: "plan.test_line only: the crew test. The Rs 15,000 Creator Partners line is shown with the reduced lines (bud.reduced)"}
 for i in range(1, 6):
     N(f"bud.idea.{i}", bud[i], "Rs", "DERIVED", bud_deriv[i], rs(bud[i]))
 N("bud.ps", PLAN["Paid Social"], "Rs", "ASSUMPTION", "Paid Social capped; not an idea", rs(PLAN["Paid Social"]))
 N("bud.os", PLAN["Organic Search"], "Rs", "ASSUMPTION", "Organic Search; a reallocation, not an idea", rs(PLAN["Organic Search"]))
 N("bud.not_idea", PLAN["Paid Social"] + PLAN["Organic Search"], "Rs", "DERIVED", "bud.ps + bud.os", rs(PLAN["Paid Social"] + PLAN["Organic Search"]))
+N("bud.reduced", PLAN["Paid Social"] + PLAN["Creator Partners"], "Rs", "DERIVED", "reduced lines: Paid Social capped + Creator Partners cut (52,800 + 15,000); their attendees are inside idea.cuts", rs(PLAN["Paid Social"] + PLAN["Creator Partners"]))
+CREW_SIZE = 10
+N("as.crew_size", CREW_SIZE, "people", "ASSUMPTION", "people verified at the gate per crew, members and supporters together", str(CREW_SIZE))
+N("as.crews", TEST_LINE / BOUNTY_PRICE / CREW_SIZE, "crews", "DERIVED", "ceiling the test buys: plan.test_line / as.bounty_price / as.crew_size", "about %d" % round(TEST_LINE / BOUNTY_PRICE / CREW_SIZE))
+N("thr.crew_week", 4, "week", "ASSUMPTION", "week by which crew registrations are read", "4")
+N("thr.crew_scale", 6, "crews", "ASSUMPTION", "crews registered by thr.crew_week at or above which the test scales", "6")
+N("thr.crew_stop", 3, "crews", "ASSUMPTION", "crews registered by thr.crew_week below which the test stops", "3")
+N("thr.crew_conf", 8, "people per crew", "ASSUMPTION", "people confirmed per crew at or above which a crew counts as strong", "8")
 N("bud.outside_channels.2", bud[2], "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 2", rs(bud[2]))
 N("bud.outside_channels.4", bud[4], "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 4", rs(bud[4]))
 N("bud.outside_channels.5", TEST_LINE, "Rs", "DERIVED", "part of the Rs 37,200 shown against idea 5", rs(TEST_LINE))
 N("bud.ideas_total", sum(bud.values()), "Rs", "DERIVED", "sum of the five idea budgets", rs(sum(bud.values())))
-check("per-idea budgets + Paid Social + Organic Search = Rs 3,00,000", sum(bud.values()) + PLAN["Paid Social"] + PLAN["Organic Search"] == BUDGET,
-      " + ".join(str(v) for v in bud.values()) + f" + {PLAN['Paid Social']} + {PLAN['Organic Search']}")
+check("per-idea budgets + reduced lines (Paid Social, Creator Partners) + Organic Search = Rs 3,00,000", sum(bud.values()) + PLAN["Paid Social"] + PLAN["Creator Partners"] + PLAN["Organic Search"] == BUDGET,
+      " + ".join(str(v) for v in bud.values()) + f" + {PLAN['Paid Social']} + {PLAN['Creator Partners']} + {PLAN['Organic Search']}")
 check("the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)", bud[2] + bud[4] + TEST_LINE == other_total == 37200)
 N("idea.1.cost_lo", min(g.loc[c, "cpa"] * BASE["mult"] for c in I1), "Rs per attendee", "DERIVED", "lowest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost)", rs(min(g.loc[c, "cpa"] * BASE["mult"] for c in I1)))
 N("idea.1.cost_hi", max(g.loc[c, "cpa"] * BASE["mult"] for c in I1), "Rs per attendee", "DERIVED", "highest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost)", rs(max(g.loc[c, "cpa"] * BASE["mult"] for c in I1)))

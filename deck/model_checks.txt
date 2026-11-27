@@ -48,7 +48,7 @@
 [PASS] per-idea stretch contributions: +552, +170, +206, +90, +92
 [PASS] framework score order on the base is descending, idea 1 > 2 > 3 > 4 > 5, with idea 5 at zero by choice  (scores 1: 243.6 (stretch 386.4), 2: 112.0 (stretch 170.0), 3: 91.0 (stretch 144.2), 4: 7.6 (stretch 36.0), 5: 0.0 (stretch 36.8))
 [PASS] renumbering ideas 4 and 5 changed no total: base 2,470, stretch 2,993.8, budget Rs 3,00,000
-[PASS] per-idea budgets + Paid Social + Organic Search = Rs 3,00,000  (142000 + 21200 + 34000 + 4000 + 27000 + 52800 + 19000)
+[PASS] per-idea budgets + reduced lines (Paid Social, Creator Partners) + Organic Search = Rs 3,00,000  (142000 + 21200 + 34000 + 4000 + 12000 + 52800 + 15000 + 19000)
 [PASS] the Rs 37,200 outside the channel lines is shown against ideas 2, 4 and 5 (21,200 + 4,000 + 12,000)
 [PASS] first spend falls on a Monday (week 1 = that Monday to Sunday)  (2025-01-20)
 [PASS] week 12 closes on day 2 of the event

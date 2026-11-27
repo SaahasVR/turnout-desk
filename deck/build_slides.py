@@ -187,9 +187,9 @@ def slide1(c):
           P("about {stretch.att}", S_BIGS),
           P("{plan.budget}", S_CELLR), P("{stretch.cpa}", S_CELLR),
           P("<b>{base.att} + {st.gap_plain} = about {stretch.att}</b><br/>"
-            "Relationship channels {st.part.rel}, pay-per-arrival {st.part.bounty}, prompt {st.part.rsvp}, unconfirmed {st.part.stuck}, follow-up {st.part.warm}, gate {st.part.gate}."),
+            "Relationship channels {st.part.rel}, crew test {st.part.bounty}, prompt {st.part.rsvp}, unconfirmed {st.part.stuck}, follow-up {st.part.warm}, gate {st.part.gate}."),
           P("Added spend holds its {y.event_year} rate, with {as.overlap_stretch} overlap; {as.gate_stretch} of losses are recovered; the prompt lifts show-up "
-            "(benchmark only); the pay-per-arrival budget is fully used."),
+            "(benchmark only); the crew test budget is fully used."),
           P("about {d1.stretch}", S_CELLR)]
     r3 = [P("<b>Second {plan.budget_lakh}</b>, only if earned; not committed"),
           P("up to about {t2.att}", S_MID),
@@ -274,12 +274,12 @@ def slide2(c):
          "Sent {thr.prompt_days} days before; registration lead",
          "Against a random group that is not prompted",
          "Reply rate, {thr.reply_scale} or more; show-up gap on event day"),
-        ("<b>Pay creators for people who walk in</b>, per verified arrival",
-         "Flat-fee creators cost {ch.cr.cpa} per attendee (DATA)",
-         "{bud.idea.5}<br/><font color='#5f5f5f'>{plan.cr.spend} creator line + {plan.test_line} test</font>",
-         "Terms agreed before first spend; creators lead",
-         "{plan.test_line} line at {as.bounty_price} per verified arrival",
-         "Arrivals claimed; cost per expected attendee under {rule.stop_line}"),
+        ("<b>Compete as a crew</b>: open-stage slots for dance, music, quiz and gaming crews; the lead earns {as.bounty_price} per verified arrival",
+         "A new reason to attend: performing, with supporters in tow (ASSUMPTION: no {y.event_year} data)",
+         "{bud.idea.5}<br/><font color='#5f5f5f'>capped test</font>",
+         "Slots fixed with programming before launch; crews from non-pilot colleges",
+         "Offered to a random half of clubs; check-ins compared with the other half",
+         "Crews registered by week {thr.crew_week}; people confirmed per crew"),
     ]
     rows = [hd]
     for i, (a, b, bud, when, test, watch) in enumerate(ideas, start=1):
@@ -287,24 +287,25 @@ def slide2(c):
     g = "<font color='#5f5f5f'>%s</font>"
     rows.append([P(""), P(g % "Also funded: Organic Search top-up"), P(g % "{ch.os.cpa} each; small pool (DATA)"),
                  P(g % "{idea.organic.base} / {idea.organic.stretch}", S_CELLR), P(g % "{bud.os}", S_CELLR), P(""), P(""), P("")])
-    rows.append([P(""), P(g % "Reduced: Paid Social capped, Creator flat fees ended"), P(g % "{ps.late_cpa} per attendee after {as.ps_cut_date} (DATA)"),
-                 P(g % "−{idea.cuts.base} / −{idea.cuts.base}", S_CELLR), P(g % "{bud.ps}", S_CELLR), P(""), P(""), P("")])
+    rows.append([P(""), P(g % "Reduced: Paid Social capped, creators cut"), P(g % "{ps.late_cpa} and {ch.cr.cpa} per attendee (DATA)"),
+                 P(g % "−{idea.cuts.base} / −{idea.cuts.base}", S_CELLR), P(g % "{bud.reduced}<br/>{bud.ps} + {plan.cr.spend}", S_CELLR), P(""), P(""), P("")])
     rows.append([P(""), P("<b>Total</b>"), P("{f25.att} in {y.event_year}"), P("<b>{base.att}</b> / about {stretch.att}", S_CELLR), P("<b>{plan.budget}</b>", S_CELLR),
                  P("<font color='#5f5f5f'>Check: {f25.att} − {idea.cuts.base} + {idea.1.base_plain} + {idea.2.base_plain} + {idea.3.base_plain} + {idea.4.base_plain} + {idea.5.base_plain} + {idea.organic.base_plain} = {idea.check_rounded} "
                    "from rounded lines; {base.att} before rounding.</font>"), P(""), P("")])
     wl = [14, 166, 146, 92, 96, 114, 128, 144]
     n = len(rows)
-    h = table(c, rows, wl, M, y, pad=(4, 4),
+    h = table(c, rows, wl, M, y, pad=(3, 3),
               extra=[("SPAN", (5, n - 1), (7, n - 1)), ("LINEABOVE", (0, n - 1), (-1, n - 1), 0.9, INK), ("LINEBELOW", (0, 5), (-1, 5), 0.9, INK),
                      ("BACKGROUND", (0, 1), (-1, 2), HexColor("#edf3ff"))])
     y -= h + 8
     lw = (CW - 18) / 2
     h1 = para(c, "<b>How the ideas are ranked.</b> Attendees added after overlap, times strength of evidence ({idea.2.evidence} counted in the data, {idea.1.evidence} extrapolated "
                  "from an observed channel, {idea.4.evidence} outside benchmark only). Base scores: {idea.1.score}, {idea.2.score}, {idea.3.score}, {idea.4.score}, {idea.5.score}. "
-                 "Idea five counts as zero in the base; its {idea.5.stretch} is stretch only.", M, y, lw, S_SMALL)
+                 "Idea five has no {y.event_year} data, so it counts as zero in the base and its loss is capped; its {idea.5.stretch} is stretch only.", M, y, lw, S_SMALL)
     h1 += 5 + para(c, "<b>Overlap, dependencies, risk.</b> {as.overlap_base} of what ideas one and three add is removed, because the same students are reached twice; idea three grows with idea one. "
                       "The data has no college field, so the contingent effect is inferred from the channel gap and the pilot tests it. "
-                      "If referral and college registrations fall in the two weeks after Paid Social is capped, cold reach was feeding them and the cap is revisited.", M, y - h1 - 5, lw, S_SMALL)
+                      "If referral and college registrations fall in the two weeks after Paid Social is capped, cold reach was feeding them and the cap is revisited. "
+                      "Idea five needs stage slots, a programming decision; {plan.test_line} buys {as.crews} crews at most, and each check-in pays out once.", M, y - h1 - 5, lw, S_SMALL)
     h2 = para(c, "<b>Double down:</b> ideas one and two (shaded). <b>Test small:</b> ideas four and five. <b>Rejected:</b> "
                  "more cold Paid Social and flat-fee creators ({ps.late_cpa} and {ch.cr.cpa} per attendee); "
                  "scoring people on engagement (brochure downloaders show up only {eng.bro_within_gap} more within a channel); "
@@ -377,12 +378,12 @@ def slide3(c):
          P("<font color='#1b6b3a'><b>Scale</b></font> at {thr.reply_scale} replies or more. <font color='#8a5a00'><b>Change</b></font> between {thr.reply_stop} and {thr.reply_scale}. <font color='#b3261e'><b>Stop</b></font> under {thr.reply_stop}, or opt-outs over {thr.optout}.", T),
          P("Keep for everyone / one simpler reminder / use replies as information only.", T),
          P("Replies: {thr.prompt_days} days before. Gap: event day.", T)],
-        [P("<b>Pay creators for people who walk in</b>", T),
-         P("Share of paid arrivals who would not have come anyway. Risk: paying for people already coming.", T),
-         P("Registrations on creator codes; creator-line cost per expected attendee", T),
-         P("<font color='#1b6b3a'><b>Scale</b></font> at or under " + R + ". <font color='#8a5a00'><b>Change</b></font> once between " + R + " and " + X + ". <font color='#b3261e'><b>Stop</b></font> over " + X + " two Sundays running, until someone reopens it.", T),
-         P("Offer the terms to community admins / change creator or audience / money returns to the reserve.", T),
-         P("Registrations: from about week {thr.first_reading_week}. Arrivals: event day.", T)],
+        [P("<b>Compete as a crew</b>", T),
+         P("Whether crews bring people who would not have come: check-ins from offered against hold-out clubs. Risk: performers come anyway.", T),
+         P("Crews registered by week {thr.crew_week}; people confirmed per crew", T),
+         P("<font color='#1b6b3a'><b>Scale</b></font> at {thr.crew_scale} or more crews by week {thr.crew_week}, {thr.crew_conf} or more confirmed each. <font color='#8a5a00'><b>Change</b></font> between {thr.crew_stop} and {thr.crew_scale} crews. <font color='#b3261e'><b>Stop</b></font> under {thr.crew_stop}.", T),
+         P("Open slots to more clubs, keeping the hold-out half / change formats or slot times / money returns to the reserve.", T),
+         P("Crews: weekly from week two. Whether additional: event day.", T)],
     ]
     h = table(c, rows, [96, 200, 128, 212, 160, 104], M, y, pad=(2.6, 2.6))
     y -= h + 8

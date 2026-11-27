@@ -62,7 +62,7 @@ Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 
 | Second Rs 3 lakh, conditional | up to about 4,400 | Rs 6,00,000 | 2,470 + 3,00,000 / 155 = 4,405 |
 
 - Base: -233 = cap Paid Social (102) and cut Creator Partners (130.5). +521 = relationship channels funded at 1.5x their 2025 cost per attendee (578.3 gross less 10% overlap, 57.8). +132 = gate desk 42.0, stuck statuses 50.1, commit-to-come prompt 19.2, warm follow-up 20.3.
-- Stretch (+524): relationship channels hold 2025 cost with 5% overlap (+304), per-arrival bounty (+92), prompt lifts show-up 8 points on paid and creator registrants (+71), stuck (+25), warm (+20), gate (+12).
+- Stretch (+524): relationship channels hold 2025 cost with 5% overlap (+304), crew test fully used (+92), prompt lifts show-up 8 points on paid and creator registrants (+71), stuck (+25), warm (+20), gate (+12).
 - Second tranche: Rs 155 per added attendee is an assumption (1.8x the relationship channels' 2025 average of Rs 86.5).
 - Stop rule. Each Sunday, per channel: net spend over the last 28 days / (registrations in those days x planned show-up rate). At or under Rs 130 scale; Rs 130-250 change; over Rs 250 on two Sundays running, with 50+ registrations each, stop until a person reopens it. 2025 replay: Creator Partners reads 312 then 336 and stops 2 March (Rs 34,600 unspent); Paid Social reads 265 then 319 and stops 30 March (Rs 6,600). Total Rs 41,200. No relationship channel fires.
 - Release test for the second Rs 3 lakh, in two halves at weeks 4 and 6: pooled relationship-channel cost per registration at or under the season line (Rs 135, 123, 113, 103 for weeks 3-6) on two Sundays running, and registrations at 22% / 41% of goal. 2025 read Rs 115.4, 105.0, 96.6, 88.2 with pace 625 and 1,174 of 2,800. The line is 2025 x 1.17, so 2025 passes the cost condition by construction; the test asks whether the new season stays within 17% of 2025.
@@ -82,6 +82,7 @@ Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 
 | Rs 155 per added attendee, second tranche | 1.8 x Rs 86.5 | ASSUMPTION, weakest grade |
 | Stop / scale lines; release lines and pace | Rs 250 / Rs 130; 2025 x 1.17, 22% / 41% | ASSUMPTION, calibrated on 2025, not validated |
 | Tamil Nadu GER 52.3 vs India 30.0 | AISHE 2023-24 | BENCHMARK |
+| Crew test | about 9 crews of 10 people; scale at 6 crews by week 4, stop under 3 | ASSUMPTION (no 2025 data) |
 | Students in Chennai | about 2.3 to 4.3 lakh = 35.8 lakh x 6.4% to 12.0% | ASSUMPTION (population-share estimate from AISHE and Census 2011 figures) |
 | Venue | Holding the festival at YMCA Grounds, Nandanam is my choice; the brief names no venue. It is the open ground of the YMCA College of Physical Education. It has no published capacity, but an organiser reported over 17,000 people at the KYN Live concert there in March 2025, and a 2011 concert is listed at 20,000. The plan needs room for about 1,720 people on day one in the base case and about 3,070 with the second tranche, so the ground is not the constraint. Hire is outside the Rs 3,00,000 marketing budget and is not costed | ASSUMPTION (choice of venue); BENCHMARK (crowd figures from press reports, not verified counts) |
 | Pilot colleges for contingents | Loyola, Presidency, Madras Christian College (NIRF 2025 college ranks 14, 15, 16), Stella Maris, Ethiraj, Women's Christian College, Queen Mary's, College of Engineering Guindy, SRM Kattankulathur, SSN | A shortlist to approach; none has been contacted |
@@ -107,9 +108,19 @@ Rank = added verified attendees after overlap x evidence weight, then rupees per
 | 2 | Nobody left in limbo: 117 stuck statuses, gate desk for 60, warm follow-up | +112 | | 1.0 | 112 | 21,200 | Double down |
 | 3 | Bring-two-friends link, paid on the friend's check-in | +130 | | 0.7 | 91 | 34,000 | Fund |
 | 4 | Commit-to-come prompt 3 days before, against a control group | +19 | +90 | 0.4 | 8 | 4,000 | Test small |
-| 5 | Pay creators for people who walk in, per verified arrival | 0 | +92 | n/a | 0 | 27,000 | Test small |
+| 5 | Compete as a crew: open-stage slots for college crews, the crew lead paid Rs 130 per verified arrival | 0 | +92 | 0.4 | 0 | 12,000 | Test small |
 
-The rest of the Rs 3,00,000: Organic Search Rs 19,000 (+42) and Paid Social capped at Rs 52,800. The seven lines sum to Rs 3,00,000. Against 2025, Rs 84,200 moves out of cold reach (Paid Social and flat-fee creators). Cuts cost 233 attendees in the base case. Rejected: cold Paid Social and flat-fee creators past the stop line; per-person engagement scoring; more pre-registration nurture email; a deposit for everyone.
+The rest of the Rs 3,00,000: Organic Search Rs 19,000 (+42), and the reduced lines, Rs 67,800: Paid Social capped at Rs 52,800 and creators cut to Rs 15,000, which stays under the weekly stop rule. The lines sum to Rs 3,00,000. Against 2025, Rs 84,200 moves out of cold reach (Paid Social and flat-fee creators). Cuts cost 233 attendees in the base case. Rejected: cold Paid Social and flat-fee creators past the stop line; per-person engagement scoring; more pre-registration nurture email; a deposit for everyone.
+
+**Why idea five is a crew test.** The other four ideas convert people who would already consider coming; an independent review of the deck said none gives anyone a new reason to attend. Idea five does: a stage. Dance, music, quiz and gaming crews from colleges outside the ten pilot colleges get open-stage slots, and the crew lead earns Rs 130 for each person verified at the gate, members or supporters. What is new is the slot, not the payment, which is how it differs from idea one's captains.
+
+- There is no 2025 data for it, so it counts as zero in the base and the loss is capped at Rs 12,000.
+- The +92 in the stretch is Rs 12,000 / Rs 130: a budget ceiling (about nine crews of ten), not a forecast.
+- It is offered to a random half of the clubs approached, so check-ins can be compared with the half not offered. With about nine crews this shows direction, not significance.
+- Its thresholds are in uptake, not cost: at a fixed Rs 130 per arrival the cost per attendee never moves, so the cost lines could never fire. Scale at 6 or more crews registered by week 4 with 8 or more people confirmed each; stop under 3 crews.
+- It needs stage slots from the programming team, which marketing does not control. A check-in pays out once, even if it also came through a captain or a referral link.
+
+Considered for the same slot and set aside: buses from campuses 30 to 150 km away (a seat costs more than Rs 130, so the arithmetic changes); a day for Class 12 students choosing a college (off-brief for a college festival, and minors need consent); a young-alumni evening (one session only, weak pull). In the version before this change, the Rs 12,000 test paid creators per verified arrival.
 
 ## Setup
 
