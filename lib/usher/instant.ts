@@ -17,6 +17,8 @@ const NO = /^\s*(no|nope|nah|cancel|don'?t|do not|decline|never ?mind|discard|dr
 const CLAUSE_INTENTS: { key: string; re: RegExp }[] = [
   { key: 'quality', re: /duplicat|de-?dup|\binternal\b|\bstaff\b|test (accounts?|people|users?)|\bexclu|\bclean(ing|ed)?\b|raw (rows|counts?)|data quality|\bnaive\b|how (do|did) you count|check-?in rows|why (is|are|isn't|aren't|does|do) .{0,60}\b(count|number|total|figure)s?\b.{0,30}\b(not|different|lower|higher|less|more)\b|\b(instead of|rather than|and not) \d/i },
   { key: 'release', re: /release test|\btranches?\b|second half|extra money|second (rs|₹)|checkpoints?\b|week[- ]?(4|6|four|six)\b|\b(four|six|4|6)[- ]week (mark|point|checkpoint|test|gate|check)|clear(ed)? the bar/i },
+  // "how much of the budget is left unspent" is about the budget, not the stop rule's held-back money (fresh-question miss, 27 Nov)
+  { key: 'targets', re: /\bbudget\b[^?]{0,40}\b(left|remaining|unspent)\b|\b(left|remaining|unspent)\b[^?]{0,30}\bbudget\b/i },
   { key: 'stop', re: /stop rule|\bstopped\b|stop line|scale line|\bunspent\b|held back|hold(s)? back|\bfrozen\b|\bfreeze\b|\breadings?\b|\bfire[ds]?\b|over the line|\breopen(ed)?\b/i },
   { key: 'plan', re: /\bladder\b|base (case|plan|target)|\bstretch\b|plan budget|next (season|edition|year)('s)? (target|plan|goal|budget)|how many (attendees |people )?(could|can|should) we (get|aim|target|reach)/i },
   { key: 'leak', re: /\blos[et]\b|\blosing\b|\bleak|never attended|did(n't| not) (attend|show|turn|come)|no-?shows?|drop(ped|ping)?[- ]off|turned away|at the gate|\bdenied\b|refused entry|not admitted|\bstuck\b|\blimbo\b|not show(ing)? up|failed to (attend|show|turn)/i },
@@ -26,7 +28,7 @@ const CLAUSE_INTENTS: { key: string; re: RegExp }[] = [
   { key: 'hindsight', re: /right call|did (it|that) (work|pay off)|in hindsight|how did (it|that) turn out|was (it|that) (right|correct|a good (call|idea|decision))/i },
   { key: 'tasks', re: /\btasks?\b|to-?dos?\b|action items?|\boverdue\b|who owns/i },
   { key: 'why', re: /worth (scaling|it|keeping|the money)|should we (scale|stop|keep|cut|pause|drop|continue|invest|double down)|^why\b|\bwhy (is|are|did|does|do|has|have|was|were|not|isn't|aren't)\b|what('s| is| was) (wrong|driving|behind|going on)|diagnos|underperform|struggl|what happened|saturat|root cause|what caused/i },
-  { key: 'rank', re: /\bbest\b|\bworst\b|\btop\b|\bbottom\b|\brank|\bhighest\b|\blowest\b|\bmost\b|\bleast\b|cheapest|priciest|expensive|\bcompare[ds]?\b|\bversus\b|\bvs\b\.?|\bagainst\b|\bbetter\b|\bworse\b|which (channel|campaign)|weakest|strongest/i },
+  { key: 'rank', re: /\bbest\b|\bworst\b|\btop\b|\bbottom\b|\brank|\bhighest\b|\blowest\b|\bmost\b|\bleast\b|cheapest|cheaper|dearer|costlier|priciest|expensive|\bcompare[ds]?\b|\bversus\b|\bvs\b\.?|\bagainst\b|\bbetter\b|\bworse\b|which (channel|campaign)|weakest|strongest/i },
   { key: 'summary', re: /\bperform(ed|ing|ance)?\b|how (is|are|did|was|were) .{0,40}\b(doing|do|go|going|fare|faring)\b|\bsummary\b|\bsummari[sz]e\b|\boverview\b|\bsnapshot\b|tell me about|how are we doing|where do we stand|give me the headline/i },
   { key: 'define', re: /what (does|do) .{0,40}\bmean\b|\bdefine\b|\bdefinition|how (is|are|do you|did you) .{0,60}(calculated|computed|defined|worked out|measured)|\bformula\b|what data\b|which fields|what (do|can) you (know|have|answer)/i },
 ];
@@ -52,7 +54,7 @@ function targetTopics(clauses: string[]): string[] {
     if (/registration (goal|target)|sign-?up (goal|target)/i.test(c)) t.add('regGoal');
     else if (/visitor|attendee|attendance|\bgoals?\b|\btargets?\b/i.test(c)) t.add(attain ? 'attain' : 'goal');
     if (/\bbudget\b|\bkitty\b|\bmoney\b/i.test(c)) { t.add('budget'); if (/\buse[d]?\b|\bspent\b|\bburn|\bleft\b|remain|how much of|headroom|runway/i.test(c)) t.add('used'); }
-    if (/\bleft\b|\bremaining\b|\bkitty\b|headroom|runway/i.test(c)) { t.add('budget'); t.add('used'); }
+    if (/\bleft\b|\bremaining\b|\bunspent\b|\bkitty\b|headroom|runway/i.test(c)) { t.add('budget'); t.add('used'); }
     if (/project|forecast/i.test(c)) t.add('projection');
     if (/on track|\bpace\b|behind plan|ahead of plan/i.test(c)) { t.add('regGoal'); t.add('projection'); }
     if (/versions?\b|\bchanged?\b|\braised\b|\brevised\b|history|what'?s (new|different)/i.test(c)) t.add('versions');
@@ -284,7 +286,7 @@ export async function answerInstant(question: string, viewScope: Scope, context:
           if (compareCue && rIds.length === 1 && last?.campaignIds?.length && /\b(that|it|this|those)\b/i.test(text)) rIds = [...last.campaignIds.filter((x) => x !== rIds[0]).slice(0, 1), ...rIds];
           const measure = ms[0] ?? (/\b(that|it|this|those|same)\b/i.test(text) || elliptical ? last?.measures?.[0] ?? null : null);
           const pooled = REST_WORDS.test(text) && rIds.length ? { group: rIds, rest: true } : null;
-          const direction = /\bworst\b|\bbottom\b|weakest|poorest|least effective/i.test(text) ? 'worst' : /\bbest\b|\btop\b|strongest|most effective/i.test(text) ? 'best' : /cheapest|\blowest\b|\bleast\b|\bfewest\b/i.test(text) ? 'low' : /\bhighest\b|\bmost\b|priciest|expensive|costliest/i.test(text) ? 'high' : null;
+          const direction = /\bworst\b|\bbottom\b|weakest|poorest|least effective/i.test(text) ? 'worst' : /\bbest\b|\btop\b|strongest|most effective/i.test(text) ? 'best' : /cheapest|cheaper|\blowest\b|\bleast\b|\bfewest\b/i.test(text) ? 'low' : /\bhighest\b|\bmost\b|priciest|expensive|costliest/i.test(text) ? 'high' : null;
           plans.push({ intent: 'rank', args: { measure, campaignIds: rIds, pooled, direction } });
           break;
         }

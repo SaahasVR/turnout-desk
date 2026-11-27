@@ -156,7 +156,7 @@ export function findAmount(textWithDateTokens: string): number | null {
 export function splitClauses(text: string): string[] {
   const parts = text
     .replace(/\s+/g, ' ')
-    .split(/\s*(?:,(?!\d)|[;?!]|\.(?=\s|$)|\band\b|\bplus\b|\bthen\b)\s*/i)
+    .split(/\s*(?:,(?!\d)|[;?!]|\.(?=\s|$)|\band\b(?!\s+(?:then\s+|also\s+)?(?:actually|really|eventually)\s+(?:came|come|attended|showed up|turned up|made it)\b)|\bplus\b|\bthen\b)\s*/i)
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
   const INTRO = /^(out of|of the|of all|of everyone|for|among|amongst|with|in total|overall|as of|as at|if|given|since|from|during|in|on|at|by|before|after|today|right now|so far|now|altogether|there)\b/i;
@@ -181,9 +181,11 @@ const RATE = "fraction|share|percent(?:age)?|proportion|ratio|rate|out of|%|turn
 interface MeasurePattern { key: string; re: RegExp }
 /** Ordered: the first pattern to match a span claims it. Keys are measure keys in the catalogue, or 'attended' (resolved by scope). */
 const MEASURE_PATTERNS: MeasurePattern[] = [
+  // "registered through X and actually came" asks for registrants who attended, not registrations (fresh-question miss, 27 Nov)
+  { key: 'attended', re: /\bregistered\b[^,;?]{0,60}\band (?:then |also )?(?:actually |really |eventually )?(?:came|come|attended|showed up|turned up|made it)\b/i },
   { key: 'cost_per_expected_attendee', re: /(?:cost|spend|rs|rupees) per expected (?:attendee|visitor)|per expected attendee/i },
-  { key: 'cost_per_registration', re: new RegExp(`(?:cost|spend|spent|pay(?:ing)?|paid|price|rupees|rs)\\b[^,;?]{0,25}\\b(?:per|for each|for every|an?|each) (?:${REG})|\\bcpr\\b|each (?:${REG}) cost|cost of (?:an?|each|one) (?:${REG})`, 'i') },
-  { key: 'cost_per_attendee', re: new RegExp(`(?:cost|spend|spent|pay(?:ing)?|paid|price|rupees|rs)\\b[^,;?]{0,25}\\b(?:per|for each|for every|an?|each) (?:verified |actual |real )?(?:attendee|head|person|visitor|arrival|body|show-?up)|\\bper head\\b|\\bcac\\b|\\bcpa\\b|each (?:verified |actual )?(?:attendee|visitor|person|head) cost|cost of (?:an?|each|one) (?:verified )?(?:attendee|visitor)|acquisition cost|cost per (?:${ATT})`, 'i') },
+  { key: 'cost_per_registration', re: new RegExp(`(?:cost|spend|spent|pay(?:ing)?|paid|price|rupees|rs|cheaper|dearer|costlier|(?:more|less) expensive)\\b[^,;?]{0,25}\\b(?:per|for each|for every|an?|each) (?:${REG})|\\bcpr\\b|each (?:${REG}) cost|cost of (?:an?|each|one) (?:${REG})`, 'i') },
+  { key: 'cost_per_attendee', re: new RegExp(`(?:cost|spend|spent|pay(?:ing)?|paid|price|rupees|rs|cheaper|dearer|costlier|(?:more|less) expensive)\\b[^,;?]{0,25}\\b(?:per|for each|for every|an?|each) (?:verified |actual |real )?(?:attendee|head|person|visitor|arrival|body|show-?up)|\\bper head\\b|\\bcac\\b|\\bcpa\\b|each (?:verified |actual )?(?:attendee|visitor|person|head) cost|cost of (?:an?|each|one) (?:verified )?(?:attendee|visitor)|acquisition cost|cost per (?:${ATT})`, 'i') },
   { key: 'show_rate_confirmed', re: /show-?(?: |-)?up rate (?:of|for|among) (?:the )?confirmed|confirmed (?:registrants?|registrations?|people|sign-?ups?|ones)?[^,;?]{0,30}(?:show(?:ed)? up|attend(?:ed)?|turn(?:ed)? up|came|come|made it)/i },
   { key: 'show_rate', re: new RegExp(`show(?:-| )?up rates?|\\bshow-up\\b|show rates?|turn-?out rates?|attendance rates?|no-?show rates?|(?:${RATE})\\b[^,;?]{0,60}(?:${REG})[^,;?]{0,60}(?:${ATT})|(?:${REG})[^,;?]{0,60}(?:${RATE})[^,;?]{0,60}(?:${ATT})|(?:${RATE})\\b[^,;?]{0,60}(?:${ATT})`, 'i') },
   { key: 'confirm_rate', re: /confirm(?:ation)? rates?|(?:share|fraction|percent(?:age)?|proportion)[^,;?]{0,40}confirmed/i },
