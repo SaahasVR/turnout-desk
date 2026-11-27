@@ -208,3 +208,7 @@ svg.chart .gridline { stroke: var(--line-soft); stroke-width: 1; }
 .top nav a[aria-current="page"] { color: #ffffff; border-bottom-color: #0f5bff; }
 .top { border-bottom-color: #000000; }
 h1, h2 { letter-spacing: -0.02em; font-weight: 600; }
+
+/* ---- the analyst is a floating panel, so no column is reserved for it and the page uses the full width ---- */
+.app { grid-template-columns: minmax(0, 1fr); }
+.usher-dock { position: static; height: auto; overflow: visible; border: 0; background: transparent; }
