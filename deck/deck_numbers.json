@@ -1283,7 +1283,7 @@
    "value": 1.5,
    "unit": "ratio",
    "label": "ESTIMATE",
-   "derivation": "Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed",
+   "derivation": "The dearest relationship channel in 2025 cost Rs 108 per attendee, 1.25 x the Rs 86.5 average. Added spend reaches students those channels did not, so it is set higher again: 1.5 x the average, about Rs 130",
    "display": "1.5x"
   },
   "as.mult_stretch": {
@@ -1331,7 +1331,7 @@
    "value": 0.6,
    "unit": "ratio",
    "label": "ESTIMATE",
-   "derivation": "2025 confirmed 89% of registrations; these 117 already failed to confirm once, so two thirds of that rate, about 60%",
+   "derivation": "Of the 117, 88 were waitlisted by the organiser (from the 81st registration onwards and all season, so not a venue limit) and 29 never moved past interested. Confirming four in five of the waitlisted and none of the interested recovers about 60%; some waitlisted people will have made other plans",
    "display": "60%"
   },
   "as.stuck_stretch": {
@@ -1339,7 +1339,7 @@
    "value": 0.9,
    "unit": "ratio",
    "label": "ESTIMATE",
-   "derivation": "Stretch: unconfirmed registrations confirm at the 2025 rate (89%), about 90%",
+   "derivation": "Stretch: all 88 waitlisted and half of the 29 interested, about 90%",
    "display": "90%"
   },
   "as.pp_cold_base": {
@@ -2085,6 +2085,22 @@
    "label": "DERIVED",
    "derivation": "2025 share of registrations from the five relationship channels",
    "display": "63%"
+  },
+  "attr.pre": {
+   "key": "attr.pre",
+   "value": 74,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "College Partnerships + Student Referrals registrations in the two weeks before 3 March 2025 (17 Feb to 2 Mar)",
+   "display": "74"
+  },
+  "attr.post": {
+   "key": "attr.post",
+   "value": 125,
+   "unit": "registrations",
+   "label": "DATA",
+   "derivation": "the same channels in the two weeks from 3 March 2025, when Paid Social's results fell (3 to 16 Mar)",
+   "display": "125"
   },
   "bf.rel_spend": {
    "key": "bf.rel_spend",
@@ -2955,7 +2971,7 @@
    "value": 130,
    "unit": "Rs per expected attendee",
    "label": "ESTIMATE",
-   "derivation": "1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan",
+   "derivation": "The cost the plan assumes for added spend: 1.5 x the relationship channels' 2025 average (Rs 86.5), set above the dearest channel's Rs 108. A channel reading under it is beating the plan",
    "display": "Rs 130"
   },
   "rule.stop_line": {

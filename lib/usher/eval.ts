@@ -53,7 +53,7 @@ export interface EvalResult {
 
 export interface EvalReport {
   runAt: string;
-  mode: 'instant';
+  mode: 'instant' | 'ai';
   where: string;
   dataVersionAtStart: number;
   total: { n: number; passed: number; skipped: number };
@@ -134,6 +134,8 @@ export interface RunOptions {
   where: string;
   only?: string[];
   onResult?: (r: EvalResult) => void;
+  /** true = ask with AI wording on (the live model); the instant-mode check is then skipped. */
+  ai?: boolean;
 }
 
 export async function runEval(questions: EvalQuestion[], opts: RunOptions): Promise<EvalReport> {
@@ -163,7 +165,7 @@ export async function runEval(questions: EvalQuestion[], opts: RunOptions): Prom
       let before = await counts();
       for (const step of chain) {
         if (step === q) before = await counts();
-        r = await opts.ask({ question: step.question, workspace, asOf, context, ai: false });
+        r = await opts.ask({ question: step.question, workspace, asOf, context, ai: opts.ai ?? false });
         context = r.context;
       }
       const resp = r as UsherResponse;
@@ -172,7 +174,7 @@ export async function runEval(questions: EvalQuestion[], opts: RunOptions): Prom
       res.evidenceCard = { asOfMatches: resp.evidence.asOf === asOf, workspaceMatches: resp.evidence.workspace === workspace, rowCountsPresent: Object.keys(resp.evidence.rowCounts).length > 0, tools: resp.evidence.tools.map((t) => t.tool) };
       const n = normalise(resp.answer, asOf);
       const ex = q.expected;
-      if (resp.mode !== 'instant') fail('mode', `expected instant answers, got ${resp.mode}`);
+      if (!opts.ai && resp.mode !== 'instant') fail('mode', `expected instant answers, got ${resp.mode}`);
       // rule 2
       if (ex.type !== 'refusal' && ex.type !== 'task_proposal') for (const v of ex.values ?? []) if (!valueFound(v, n)) fail('2 number match', `${v.label}: expected ${v.value} (tolerance ${v.tolerance}) not found`);
       // rule 3
@@ -204,7 +206,7 @@ export async function runEval(questions: EvalQuestion[], opts: RunOptions): Prom
           const en = normalise(evText, asOf);
           for (const v of p.evidence_values) if (!valueFound(v, en)) fail('6 proposal evidence', `${v.label}: expected ${v.value} not in the evidence snapshot`);
         }
-        const r2 = await opts.ask({ question: p.second_turn, workspace, asOf, context, ai: false });
+        const r2 = await opts.ask({ question: p.second_turn, workspace, asOf, context, ai: opts.ai ?? false });
         const afterSecond = await counts();
         if (afterSecond.tasks - before.tasks !== p.tasks_added_after_second_turn) fail('6 second turn', `tasks added ${afterSecond.tasks - before.tasks}, expected ${p.tasks_added_after_second_turn} (answer: ${r2.answer.slice(0, 80)})`);
         if (afterSecond.audit - before.audit !== p.audit_log_rows_after_second_turn) fail('6 second turn', `audit rows added ${afterSecond.audit - before.audit}, expected ${p.audit_log_rows_after_second_turn}`);
@@ -236,7 +238,7 @@ export async function runEval(questions: EvalQuestion[], opts: RunOptions): Prom
     const rs = results.filter((r) => r.category === category);
     return { category, n: rs.length, passed: rs.filter((r) => r.passed).length, skipped: rs.filter((r) => r.skipped).length };
   });
-  return { runAt: new Date().toISOString(), mode: 'instant', where: opts.where, dataVersionAtStart: start, total: { n: results.length, passed: results.filter((r) => r.passed).length, skipped: results.filter((r) => r.skipped).length }, byCategory, results };
+  return { runAt: new Date().toISOString(), mode: opts.ai ? 'ai' : 'instant', where: opts.where, dataVersionAtStart: start, total: { n: results.length, passed: results.filter((r) => r.passed).length, skipped: results.filter((r) => r.skipped).length }, byCategory, results };
 }
 
 export function reportMarkdown(rep: EvalReport, commit = ''): string {

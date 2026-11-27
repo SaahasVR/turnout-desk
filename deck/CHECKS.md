@@ -125,14 +125,15 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 233 | `br.print.cuts` | -233 | people | DERIVED | br.cuts (-232.51) as printed |
 | 521 | `br.print.rel` | 521 | people | DERIVED | br.rel_net (520.4999) as printed; the three printed lines are rounded so that they add to base.att (largest-remainder rounding), which takes this line up from 520.50 |
 | 132 | `br.print.leak` | 132 | people | DERIVED | br.leakfix (131.67) as printed |
-| 1.5x | `as.mult_base` | 1.5000 | ratio | ESTIMATE | Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed |
-| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan |
+| 1.5x | `as.mult_base` | 1.5000 | ratio | ESTIMATE | The dearest relationship channel in 2025 cost Rs 108 per attendee, 1.25 x the Rs 86.5 average. Added spend reaches students those channels did not, so it is set higher again: 1.5 x the average, about Rs 130 |
+| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | The cost the plan assumes for added spend: 1.5 x the relationship channels' 2025 average (Rs 86.5), set above the dearest channel's Rs 108. A channel reading under it is beating the plan |
+| Rs 108 | `ch.ca.cpa` | 107.6923 | Rs per attendee | DERIVED | ch.ca.spend / ch.ca.att |
 | 10% | `as.overlap_base` | 0.1000 | ratio | ESTIMATE | Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students |
 | 70% | `as.gate_base` | 0.7000 | ratio | ESTIMATE | Of the 60 people lost at the gate, 30 were left unverified (a desk can resolve these) and 30 were denied; recovering all 30 unverified and a third of the denied gives 40 of 60, about 70% |
 | 30 | `gate.lost_pending` | 30 | people | DATA | of gate.lost: left pending and unverified |
 | 30 | `gate.lost_denied` | 30 | people | DATA | of gate.lost: denied and never admitted |
-| 60% | `as.stuck_base` | 0.6000 | ratio | ESTIMATE | 2025 confirmed 89% of registrations; these 117 already failed to confirm once, so two thirds of that rate, about 60% |
-| 89.3% | `f25.confirm_share` | 0.8929 | ratio | DATA | 2025 confirmed registrations / registrations (2,500 / 2,800) |
+| 60% | `as.stuck_base` | 0.6000 | ratio | ESTIMATE | Of the 117, 88 were waitlisted by the organiser (from the 81st registration onwards and all season, so not a venue limit) and 29 never moved past interested. Confirming four in five of the waitlisted and none of the interested recovers about 60%; some waitlisted people will have made other plans |
+| 88 | `stuck.waitlisted` | 88 | registrations | DATA | latest status waitlisted |
 | 1,720 | `d1.base` | 1720 | people | DERIVED | rung total x d1.share, to the nearest ten (1723); assumes the 2025 day split |
 | Rs 100 | `stretch.cpa` | 100.2055 | Rs per attendee | DERIVED | plan.budget / st.total_unrounded |
 | 524 | `st.gap_plain` | 524.1885 | people | DERIVED | st.gap without its sign |
@@ -204,7 +205,6 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 600 | `ch.ca.identified` | 600 | people | DATA | external people whose first campaign is Campus Ambassadors |
 | 520 | `ch.ca.regs` | 520 | registrations | DATA | external registrations attributed to Campus Ambassadors |
 | 75.0% | `ch.ca.show` | 0.7500 | ratio | DERIVED | ch.ca.att / ch.ca.regs |
-| Rs 108 | `ch.ca.cpa` | 107.6923 | Rs per attendee | DERIVED | ch.ca.spend / ch.ca.att |
 | 1 grow | `ch.ca.priority` | 1 | rank | CHOICE | Ranked by 2025 cost per verified attendee and show rate, then by room to grow (reported reach left untapped) |
 | Organic Search | `ch.os.name` | Organic Search | text | DATA | Campaigns sheet, campaign_name |
 | 45,000 | `ch.os.reach_k` | 45000 | reach events | DERIVED | ch.os.reach rounded to the nearest thousand |
@@ -254,7 +254,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | +552 | `idea.1.stretch` | 551.7141 | people | DERIVED | College Partnerships + Campus Ambassadors + Community Groups gross adds (207.0 + 111.4 + 68.8) less overlap at the stretch assumptions |
 | Rs 1,42,000 | `bud.idea.1` | 142000 | Rs | DERIVED | plan lines of College Partnerships + Campus Ambassadors + Community Groups (56,000 + 60,000 + 26,000) |
 | 10 | `thr.pilot_colleges` | 10 | colleges | CHOICE | pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available) |
-| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan |
+| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | The cost the plan assumes for added spend: 1.5 x the relationship channels' 2025 average (Rs 86.5), set above the dearest channel's Rs 108. A channel reading under it is beating the plan |
 | 117 | `stuck.total` | 117 | registrations | DERIVED | stuck.waitlisted + stuck.interested |
 | 60 | `gate.lost` | 60 | people | DATA | people with a check-in record but no admitted + verified check-in |
 | +170 | `idea.2.stretch` | 169.8921 | people | DERIVED | gate desk + stuck registrations confirmed + warm follow-up (42.0 + 50.1 + 20.3 in the base) at the stretch assumptions |
@@ -311,6 +311,8 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 8 | `idea.4.score` | 7.6000 | points | DERIVED | idea.4.base (rounded) x idea.4.evidence |
 | 0 | `idea.5.score` | 0.0000 | points | DERIVED | idea.5.base (rounded) x idea.5.evidence |
 | 10% | `as.overlap_base` | 0.1000 | ratio | ESTIMATE | Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students |
+| 74 | `attr.pre` | 74 | registrations | DATA | College Partnerships + Student Referrals registrations in the two weeks before 3 March 2025 (17 Feb to 2 Mar) |
+| 125 | `attr.post` | 125 | registrations | DATA | the same channels in the two weeks from 3 March 2025, when Paid Social's results fell (3 to 16 Mar) |
 | Rs 12,000 | `plan.test_line` | 12000 | Rs | CHOICE | Crew test, paid per verified arrival; counted as zero attendees in the base |
 | about 9 | `as.crews` | 9.2308 | crews | DERIVED | ceiling the test buys: plan.test_line / as.bounty_price / as.crew_size |
 | 1.2 points | `eng.bro_within_gap` | 0.0120 | ratio | DERIVED | the same gap computed inside each channel, averaged with weights = downloaders per channel, in points |
@@ -361,7 +363,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 17% | `rel_test.factor_pct` | 0.1700 | ratio | DERIVED | rel_test.factor - 1 |
 | Rs 121 | `idea.1.cost_lo` | 120.7792 | Rs per attendee | DERIVED | lowest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost) |
 | Rs 162 | `idea.1.cost_hi` | 161.5385 | Rs per attendee | DERIVED | highest planned cost of added spend among the three idea-1 channels (1.5 x 2025 cost) |
-| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan |
+| Rs 130 | `rule.scale_line` | 130 | Rs per expected attendee | ESTIMATE | The cost the plan assumes for added spend: 1.5 x the relationship channels' 2025 average (Rs 86.5), set above the dearest channel's Rs 108. A channel reading under it is beating the plan |
 | Rs 250 | `rule.stop_line` | 250 | Rs per expected attendee | ESTIMATE | Just under Paid Social's 2025 cost per attendee (Rs 274), so that channel's level is caught; two Sundays running are required so that a one-week spike (Campus Ambassadors read Rs 274 once) does not stop a good channel |
 | Rs 10,000 | `thr.step` | 10000 | Rs | ESTIMATE | About the size of the reserve (Rs 10,200), so one scale step can be funded without cutting another line |
 | 3 | `thr.first_reading_week` | 3 | season week | ESTIMATE | earliest week a channel's 28-day window usually holds 50 registrations (2025 data) |
@@ -387,7 +389,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 70% | `pw.small.p1` | 0.7000 | ratio | CHOICE | Worked example for the sample-size note |
 | 75% | `pw.small.p2` | 0.7500 | ratio | CHOICE | Worked example for the sample-size note |
 | 1,250 | `pw.small.n` | 1250 | people per arm | DERIVED | pw.small.n_exact to the nearest ten, stated as 'about' |
-| 1.5x | `as.mult_base` | 1.5000 | ratio | ESTIMATE | Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed |
+| 1.5x | `as.mult_base` | 1.5000 | ratio | ESTIMATE | The dearest relationship channel in 2025 cost Rs 108 per attendee, 1.25 x the Rs 86.5 average. Added spend reaches students those channels did not, so it is set higher again: 1.5 x the average, about Rs 130 |
 | Rs 274 | `ch.ps.cpa` | 273.5294 | Rs per attendee | DERIVED | ch.ps.spend / ch.ps.att |
 | 70.9% | `eng.email_open` | 0.7086 | ratio | DATA | 2025 nurture emails opened / sent (992 / 1400) |
 | 29.2% | `eng.email_click` | 0.2921 | ratio | DATA | 2025 nurture emails clicked / sent (409 / 1400) |

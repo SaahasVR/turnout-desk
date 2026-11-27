@@ -51,11 +51,11 @@ Before presenting: put the candidate's name in candidate.json and rebuild; until
 | Shown as | Label | What it is | Key |
 |---|---|---|---|
 | Rs 3,00,000 | CHOICE | Same total as 2025's revised budget (Rs 3,00,000), so the plan is judged on the same money | `plan.budget` |
-| 1.5x | ESTIMATE | Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed | `as.mult_base` |
-| Rs 130 | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan | `rule.scale_line` |
+| 1.5x | ESTIMATE | The dearest relationship channel in 2025 cost Rs 108 per attendee, 1.25 x the Rs 86.5 average. Added spend reaches students those channels did not, so it is set higher again: 1.5 x the average, about Rs 130 | `as.mult_base` |
+| Rs 130 | ESTIMATE | The cost the plan assumes for added spend: 1.5 x the relationship channels' 2025 average (Rs 86.5), set above the dearest channel's Rs 108. A channel reading under it is beating the plan | `rule.scale_line` |
 | 10% | ESTIMATE | Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students | `as.overlap_base` |
 | 70% | ESTIMATE | Of the 60 people lost at the gate, 30 were left unverified (a desk can resolve these) and 30 were denied; recovering all 30 unverified and a third of the denied gives 40 of 60, about 70% | `as.gate_base` |
-| 60% | ESTIMATE | 2025 confirmed 89% of registrations; these 117 already failed to confirm once, so two thirds of that rate, about 60% | `as.stuck_base` |
+| 60% | ESTIMATE | Of the 117, 88 were waitlisted by the organiser (from the 81st registration onwards and all season, so not a venue limit) and 29 never moved past interested. Confirming four in five of the waitlisted and none of the interested recovers about 60%; some waitlisted people will have made other plans | `as.stuck_base` |
 | 5% | ESTIMATE | Stretch overlap, half the base guard | `as.overlap_stretch` |
 | 90% | ESTIMATE | Stretch: all 30 unverified and 80% of the 30 denied, 54 of 60, about 90% | `as.gate_stretch` |
 | Rs 155 | ESTIMATE | cost of an attendee bought with the second Rs 3 lakh: 1.8 x the relationship channels' 2025 average (rel.cpa), at about four times their 2025 spend; weakest evidence grade | `t2.cost` |
@@ -123,7 +123,7 @@ Other judgement calls on this slide (CHOICE or ESTIMATE): walk-ins held at 125; 
 |---|---|---|---|
 | Rs 3,00,000 | CHOICE | Same total as 2025's revised budget (Rs 3,00,000), so the plan is judged on the same money | `plan.budget` |
 | 10 | CHOICE | pilot for idea 1: captains at this many colleges (named in candidate.json; chosen on national ranking and transport access; enrolment figures were not available) | `thr.pilot_colleges` |
-| Rs 130 | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan | `rule.scale_line` |
+| Rs 130 | ESTIMATE | The cost the plan assumes for added spend: 1.5 x the relationship channels' 2025 average (Rs 86.5), set above the dearest channel's Rs 108. A channel reading under it is beating the plan | `rule.scale_line` |
 | Rs 10,200 | CHOICE | Money held back for scale steps; about one step (thr.step) | `plan.reserve` |
 | 0 | CHOICE | Every registration resolved before the event (2025 left 117 unresolved) | `thr.stuck_target` |
 | 0.5% | ESTIMATE | A sixth of 2025's 3.0% | `thr.gate_target` |
@@ -169,7 +169,7 @@ Other judgement calls (CHOICE): the wording of each test; who owns each idea (ro
 
 - **The rule.** "Every Sunday, for each channel: spend over the last 4 weeks, divided by registrations in those weeks times the planned show-up rate. Rs 130 or under, scale. Between Rs 130 and Rs 250, make one change and read again. Over Rs 250 on 2 Sundays running, stop, and it stays stopped until someone reopens it." A reading counts only with 50 or more registrations in the window. No gate data is used, so the rule could have been run last year as it happened.
 - **Rs 41,200.** "Creator Partners would have stopped on 2 March with Rs 34,600 still to be spent, and Paid Social on 30 March with Rs 6,600. That is net of Rs 5,000 of later credits; before credits it is Rs 46,200. Rs 22,900 of it falls after 15 March." It is 15% of last year's spend.
-- **The chart.** Black is Paid Social, blue is Creator Partners, light blue is the other five. Solid lines run to the day the rule would have stopped the channel; dotted lines are what was spent afterwards. No grey line stops: the highest reading that counts in a relationship channel was Rs 274 (Campus Ambassadors, one week only).
+- **The chart.** Black is Paid Social, blue is Creator Partners, light blue is the other five channels. Solid lines run to the day the rule would have stopped the channel; dotted lines are what was spent afterwards. No grey line stops: the highest reading that counts in a relationship channel was Rs 274 (Campus Ambassadors, one week only).
 - **15 March.** "The day the budget went up, Creator Partners had been over the line on 3 readings running. Paid Social's last reading was Rs 178 on 9 March; it was Rs 210 a week later. So cost alone did not single out Paid Social in mid-March." This is the stated limit: the replay proves the stop side only.
 - **161 of 942.** "Of the attendees who registered from 15 March, 17.1% came from the two channels that took 49.9% of the money." Known only after the event; say so.
 - **Release test for the second Rs 3 lakh.** "Two halves of Rs 1,50,000, at the close of week 4 and week 6. Each needs the pooled relationship-channel cost per registration to be at or under its line on two Sundays running (Rs 135 and Rs 123; Rs 113 and Rs 103) and registrations at 22% and 41% of goal." Last year's readings were Rs 115.4, Rs 105.0, Rs 96.6 and Rs 88.2, and its pace 22.3% and 41.9% (625 and 1,174 of 2,800).
@@ -198,7 +198,7 @@ Other judgement calls (CHOICE): the wording of each test; who owns each idea (ro
 | 22% | ESTIMATE | 2025's own pace at week 4 (22.3% of the registration goal), rounded down | `rel_test.pace4` |
 | 41% | ESTIMATE | 2025's own pace at week 6 (41.9% of the registration goal), rounded down | `rel_test.pace6` |
 | 1.17 | ESTIMATE | plan line = 2025 pooled cost per registration x this factor (= bf.cost_ratio, the base plan's own cost ratio) | `rel_test.factor` |
-| Rs 130 | ESTIMATE | 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan | `rule.scale_line` |
+| Rs 130 | ESTIMATE | The cost the plan assumes for added spend: 1.5 x the relationship channels' 2025 average (Rs 86.5), set above the dearest channel's Rs 108. A channel reading under it is beating the plan | `rule.scale_line` |
 | Rs 250 | ESTIMATE | Just under Paid Social's 2025 cost per attendee (Rs 274), so that channel's level is caught; two Sundays running are required so that a one-week spike (Campus Ambassadors read Rs 274 once) does not stop a good channel | `rule.stop_line` |
 | Rs 10,000 | ESTIMATE | About the size of the reserve (Rs 10,200), so one scale step can be funded without cutting another line | `thr.step` |
 | 3 | ESTIMATE | earliest week a channel's 28-day window usually holds 50 registrations (2025 data) | `thr.first_reading_week` |
@@ -219,7 +219,7 @@ Other judgement calls (CHOICE): the wording of each test; who owns each idea (ro
 | 75% | CHOICE | Worked example for the sample-size note | `pw.big.p2` |
 | 70% | CHOICE | Worked example for the sample-size note | `pw.small.p1` |
 | 75% | CHOICE | Worked example for the sample-size note | `pw.small.p2` |
-| 1.5x | ESTIMATE | Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed | `as.mult_base` |
+| 1.5x | ESTIMATE | The dearest relationship channel in 2025 cost Rs 108 per attendee, 1.25 x the Rs 86.5 average. Added spend reaches students those channels did not, so it is set higher again: 1.5 x the average, about Rs 130 | `as.mult_base` |
 
 Other judgement calls: every threshold in the table is an ESTIMATE with its basis in the table above; Rs 130 and Rs 250 are calibrated on 2025 and not validated; the release-test lines are calibrated on the 2025 season shape and not validated; week 1 is the week of first spend (20 January, 2025).
 

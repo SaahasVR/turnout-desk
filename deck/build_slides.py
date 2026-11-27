@@ -180,9 +180,9 @@ def slide1(c):
           P("<b>{br.start} − {br.print.cuts} + {br.print.rel} + {br.print.leak} = {base.att}</b><br/>"
             "−{br.print.cuts} from capping Paid Social and ending Creator flat fees; +{br.print.rel} from relationship channels after overlap; "
             "+{br.print.leak} from the gate desk, unconfirmed registrations, the prompt and follow-up calls."),
-          P("Added relationship spend costs {as.mult_base} its {y.event_year} rate, about {rule.scale_line}, the scale line; {as.overlap_base} overlap as a guard; "
+          P("Added relationship spend costs {as.mult_base} its {y.event_year} rate, about {rule.scale_line} (the dearest channel was {ch.ca.cpa}); {as.overlap_base} overlap as a guard; "
             "{as.gate_base} of gate losses recovered (all {gate.lost_pending} unverified, a third of {gate.lost_denied} denied); {as.stuck_base} of unconfirmed registrations "
-            "(two thirds of the {f25.confirm_share} confirm rate)."),
+            "(four in five of the {stuck.waitlisted} waitlisted)."),
           P("about {d1.base}", S_CELLR)]
     r2 = [P("<b>Stretch</b>, same money"),
           P("about {stretch.att}", S_BIGS),
@@ -220,7 +220,7 @@ def slide1(c):
           P("n/a", S_CELLR), P("{bf.reg_att} ({bf.show})", S_CELLR), P("{bf.walkins}", S_CELLR), P("<b>{base.att}</b>", S_CELLR)]
     hf = table(c, [fh, f1, f2], [50, 50, 48, 38, 58, 54, 68, 40, 42], M, y2, pad=(2.6, 2.6))
     hn = para(c, "{y.event_year}: {f25.sess_per_reach} of reach became a session, {f25.reg_per_sess} of sessions a registration, {f25.show_per_reg} of registrations an attendee. "
-                 "* Extrapolated at {y.event_year} ratios. The plan moves registrations to where people turn up: {bf.rel_reg_share} from the five relationship channels, against {f25.rel_reg_share}.",
+                 "* Extrapolated at {y.event_year} ratios. The plan moves registrations to where people turn up: {bf.rel_reg_share} from the five channels outside cold reach, against {f25.rel_reg_share}.",
               M, y2 - hf - 3, lw, S_SMALLG)
     y_left = y2 - hf - 3 - hn
 
@@ -305,7 +305,7 @@ def slide2(c):
                  "Idea five has no {y.event_year} data, so it counts as zero in the base and its loss is capped; its {idea.5.stretch} is stretch only.", M, y, lw, S_SMALL)
     h1 += 5 + para(c, "<b>Overlap, dependencies, risk.</b> {as.overlap_base} of what ideas one and three add is removed, because the same students are reached twice; idea three grows with idea one. "
                       "The data has no college field, so the contingent effect is inferred from the channel gap and the pilot tests it. "
-                      "If referral and college registrations fall in the two weeks after Paid Social is capped, cold reach was feeding them and the cap is revisited. "
+                      "If referral and college registrations drop in the two weeks after the cap (in {y.event_year} the same weeks rose, {attr.pre} to {attr.post}), the cap is revisited. "
                       "Idea five needs stage slots, a programming decision; {plan.test_line} buys {as.crews} crews at most, and each check-in pays out once.", M, y - h1 - 5, lw, S_SMALL)
     h2 = para(c, "<b>Double down:</b> ideas one and two (shaded). <b>Test small:</b> ideas four and five. <b>Rejected:</b> "
                  "more cold Paid Social and flat-fee creators ({ps.late_cpa} and {ch.cr.cpa} per attendee); "
@@ -431,7 +431,7 @@ def chart_page():
         ax.plot([fired], [ys[k]], marker="o", ms=7.5, mfc="white", mec=col, mew=2, zorder=5)
         ax.text(mdates.date2num(xs[0]) - 1.2, ys[0] + (9 if slug == "cr" else 6), name, color=col, fontsize=9.5, fontweight="bold", ha="right" if slug == "cr" else "left", va="bottom")
         CHART[slug] = (fired, ys[k])
-    ax.text(mdates.date2num(x1) + 1.5, 62, "five relationship\nchannels", color="#6f6f6f", fontsize=9, ha="left", va="center", linespacing=1.05)
+    ax.text(mdates.date2num(x1) + 1.5, 62, "other five\nchannels", color="#6f6f6f", fontsize=9, ha="left", va="center", linespacing=1.05)
     # the three labels
     f, yv = CHART["cr"]
     ax.annotate(fill("{stop.cr.fired_short}: Creators stopped"), xy=(f, yv), xytext=(mdates.date2num(f) - 4, 412), fontsize=9.5, fontweight="bold", color=C_CR, ha="center", va="bottom",

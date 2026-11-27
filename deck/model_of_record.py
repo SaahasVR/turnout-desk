@@ -268,14 +268,14 @@ check("allocation adds to Rs 3,00,000 (channel lines Rs 2,62,800 + other lines R
 check("money moved out of the two cold channels = Rs 84,200", freed == 84200)
 
 for k, v, d, disp in [
-    ("as.mult_base", BASE["mult"], "ESTIMATE. Added relationship-channel spend costs 1.5 x the 2025 average (Rs 86.5), i.e. about Rs 130: the scale line, the most the weekly rule keeps funding. The dearest relationship channel in 2025 was Rs 108, so 1.5x allows for diminishing returns beyond anything observed", "1.5x"),
+    ("as.mult_base", BASE["mult"], "ESTIMATE. The dearest relationship channel in 2025 cost Rs 108 per attendee, 1.25 x the Rs 86.5 average. Added spend reaches students those channels did not, so it is set higher again: 1.5 x the average, about Rs 130", "1.5x"),
     ("as.mult_stretch", STRETCH["mult"], "ESTIMATE. Stretch: added spend holds the 2025 average cost (Rs 86.5), which four of the five relationship channels met or beat in 2025", "1.0x"),
     ("as.overlap_base", BASE["overlap"], "ESTIMATE. Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students", "10%"),
     ("as.overlap_stretch", STRETCH["overlap"], "ESTIMATE. Stretch overlap, half the base guard", "5%"),
     ("as.gate_base", BASE["gate"], "ESTIMATE. Of the 60 people lost at the gate, 30 were left unverified (a desk can resolve these) and 30 were denied; recovering all 30 unverified and a third of the denied gives 40 of 60, about 70%", "70%"),
     ("as.gate_stretch", STRETCH["gate"], "ESTIMATE. Stretch: all 30 unverified and 80% of the 30 denied, 54 of 60, about 90%", "90%"),
-    ("as.stuck_base", BASE["stuck"], "ESTIMATE. 2025 confirmed 89% of registrations; these 117 already failed to confirm once, so two thirds of that rate, about 60%", "60%"),
-    ("as.stuck_stretch", STRETCH["stuck"], "ESTIMATE. Stretch: unconfirmed registrations confirm at the 2025 rate (89%), about 90%", "90%"),
+    ("as.stuck_base", BASE["stuck"], "ESTIMATE. Of the 117, 88 were waitlisted by the organiser (from the 81st registration onwards and all season, so not a venue limit) and 29 never moved past interested. Confirming four in five of the waitlisted and none of the interested recovers about 60%; some waitlisted people will have made other plans", "60%"),
+    ("as.stuck_stretch", STRETCH["stuck"], "ESTIMATE. Stretch: all 88 waitlisted and half of the 29 interested, about 90%", "90%"),
     ("as.pp_cold_base", BASE["pp_cold"], "show-up lift from the 3-days-before prompt on Paid Social and Creator registrants (benchmark-anchored: Milkman et al. 2011, +4.0 points)", "4 points"),
     ("as.pp_cold_stretch", STRETCH["pp_cold"], "BENCHMARK-based. Stretch: 8 points on Paid Social and Creator registrants, about three quarters of the 10.8-point gain from text reminders in the Cochrane review", "8 points"),
     ("as.pp_rel_stretch", STRETCH["pp_rel"], "BENCHMARK-based. Stretch: 2 points on registrants who already show up at 75-86%, where there is little room left", "2 points"),
@@ -473,6 +473,11 @@ N("bf.sessions", B["sess"], "sessions", "DERIVED", "EXTRAPOLATED: plan registrat
 N("bf.starts", B["starts"], "registration starts", "DERIVED", "EXTRAPOLATED: plan registrations per channel x that channel's 2025 starts per registration", ind(rh(B["starts"] / 100) * 100))
 N("bf.rel_reg_share", sum(B["ch_regs"][c] for c in REL) / sum(B["ch_regs"].values()), "ratio", "DERIVED", "share of channel registrations from the five relationship channels", pct(sum(B["ch_regs"][c] for c in REL) / sum(B["ch_regs"].values()), 0))
 N("f25.rel_reg_share", rel_regs / T.regs, "ratio", "DERIVED", "2025 share of registrations from the five relationship channels", pct(rel_regs / T.regs, 0))
+_cs = reg[reg.campaign_name.isin(["College Partnerships", "Student Referrals"])]
+_pre = int(((_cs.d >= pd.Timestamp("2025-02-17")) & (_cs.d < pd.Timestamp("2025-03-03"))).sum())
+_post = int(((_cs.d >= pd.Timestamp("2025-03-03")) & (_cs.d < pd.Timestamp("2025-03-17"))).sum())
+N("attr.pre", _pre, "registrations", "DATA", "College Partnerships + Student Referrals registrations in the two weeks before 3 March 2025 (17 Feb to 2 Mar)")
+N("attr.post", _post, "registrations", "DATA", "the same channels in the two weeks from 3 March 2025, when Paid Social's results fell (3 to 16 Mar)")
 check("base funnel: 3,013 registrations, 2,345 registered attendees, 77.8%", (rh(B["regs"]), rh(B["reg_att"]), rh(100 * B["reg_att"] / B["regs"], 1)) == (3013, 2345, 77.8))
 check("base funnel: registered attendees + walk-ins = base total", abs(B["reg_att"] + walk - B["total"]) < 1e-6 and rh(B["reg_att"]) + walk == BASE_T)
 check("next season's plan show rate = 82.0%", rh(100 * BASE_T / rh(B["regs"]), 1) == 82.0)
@@ -652,7 +657,7 @@ N("idea.1.cost_hi", max(g.loc[c, "cpa"] * BASE["mult"] for c in I1), "Rs per att
 # 8. stop rule replay on 2025
 # ----------------------------------------------------------------------------
 SCALE_LINE, STOP_LINE, MIN_REGS, WINDOW_DAYS = 130, 250, 50, 28
-N("rule.scale_line", SCALE_LINE, "Rs per expected attendee", "ASSUMPTION", "ESTIMATE. 1.5 x the relationship channels' 2025 average cost per attendee (Rs 86.5 x 1.5 = Rs 130): the same rate the base plan assumes for added spend, so a channel reading under it is beating the plan", rs(SCALE_LINE))
+N("rule.scale_line", SCALE_LINE, "Rs per expected attendee", "ASSUMPTION", "ESTIMATE. The cost the plan assumes for added spend: 1.5 x the relationship channels' 2025 average (Rs 86.5), set above the dearest channel's Rs 108. A channel reading under it is beating the plan", rs(SCALE_LINE))
 N("rule.stop_line", STOP_LINE, "Rs per expected attendee", "ASSUMPTION", "ESTIMATE. Just under Paid Social's 2025 cost per attendee (Rs 274), so that channel's level is caught; two Sundays running are required so that a one-week spike (Campus Ambassadors read Rs 274 once) does not stop a good channel", rs(STOP_LINE))
 N("rule.min_regs", MIN_REGS, "registrations", "ASSUMPTION", "ESTIMATE. Below 50 registrations, one registration moves a reading by more than 2%")
 N("rule.window_days", WINDOW_DAYS, "days", "ASSUMPTION", "window = the Sunday plus the 27 days before it")
