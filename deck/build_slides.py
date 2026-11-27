@@ -178,9 +178,9 @@ def slide1(c):
           [P("{base.att}", S_BIG), P("{f25.att} in {y.event_year} (DATA)", st(9, 12, color=GREY))],
           P("{plan.budget}", S_CELLR), P("{base.cpa}", S_CELLR),
           P("<b>{br.start} − {br.print.cuts} + {br.print.rel} + {br.print.leak} = {base.att}</b><br/>"
-            "−{br.print.cuts} from capping Paid Social and ending Creator flat fees; +{br.print.rel} from relationship channels after overlap; "
+            "−{br.print.cuts} from capping Paid Social and ending Creator flat fees; +{br.print.rel} from the five channels outside cold reach after overlap; "
             "+{br.print.leak} from the gate desk, unconfirmed registrations, the prompt and follow-up calls."),
-          P("Added relationship spend costs {as.mult_base} its {y.event_year} rate, about {rule.scale_line} (the dearest channel was {ch.ca.cpa}); {as.overlap_base} overlap as a guard; "
+          P("Added spend in those channels costs {as.mult_base} its {y.event_year} rate, about {rule.scale_line} (the dearest channel was {ch.ca.cpa}); {as.overlap_base} overlap as a guard; "
             "{as.gate_base} of gate losses recovered (all {gate.lost_pending} unverified, a third of {gate.lost_denied} denied); {as.stuck_base} of unconfirmed registrations "
             "(four in five of the {stuck.waitlisted} waitlisted)."),
           P("about {d1.base}", S_CELLR)]
@@ -188,7 +188,7 @@ def slide1(c):
           P("about {stretch.att}", S_BIGS),
           P("{plan.budget}", S_CELLR), P("{stretch.cpa}", S_CELLR),
           P("<b>{base.att} + {st.gap_plain} = about {stretch.att}</b><br/>"
-            "Relationship channels {st.part.rel}, crew test {st.part.bounty}, prompt {st.part.rsvp}, unconfirmed {st.part.stuck}, follow-up {st.part.warm}, gate {st.part.gate}."),
+            "Those five channels {st.part.rel}, crew test {st.part.bounty}, prompt {st.part.rsvp}, unconfirmed {st.part.stuck}, follow-up {st.part.warm}, gate {st.part.gate}."),
           P("Added spend holds its {y.event_year} rate, {as.overlap_stretch} overlap, {as.gate_stretch} of losses recovered; the prompt adds about three quarters "
             "of the reminder gain in clinic trials (BENCHMARK); the crew test budget is fully used."),
           P("about {d1.stretch}", S_CELLR)]
@@ -197,7 +197,7 @@ def slide1(c):
           P("{plan.budget_double}", S_CELLR), P("{t2.cost} per added attendee", S_CELLR),
           P("<b>{base.att} + {plan.budget} / {t2.cost} = {t2.line}</b><br/>"
             "{t2.sens.lo.cost} to {t2.sens.stop.cost} per added attendee gives {t2.sens.lo.att} to {t2.sens.stop.att}."),
-          P("Release test passes at weeks {rel_test.checkpoint_a} and {rel_test.checkpoint_b} (slide three); relationship channels absorb {t2.spend_multiple} their "
+          P("Release test passes at weeks {rel_test.checkpoint_a} and {rel_test.checkpoint_b} (slide three); the five channels absorb {t2.spend_multiple} their "
             "{y.event_year} spend. If it fails, nothing above {plan.budget} is spent."),
           P("about {d1.t2}", S_CELLR)]
     wl = [88, 116, 58, 56, 268, 256, 58]
@@ -305,7 +305,7 @@ def slide2(c):
                  "Idea five has no {y.event_year} data, so it counts as zero in the base and its loss is capped; its {idea.5.stretch} is stretch only.", M, y, lw, S_SMALL)
     h1 += 5 + para(c, "<b>Overlap, dependencies, risk.</b> {as.overlap_base} of what ideas one and three add is removed, because the same students are reached twice; idea three grows with idea one. "
                       "The data has no college field, so the contingent effect is inferred from the channel gap and the pilot tests it. "
-                      "If referral and college registrations drop in the two weeks after the cap (in {y.event_year} the same weeks rose, {attr.pre} to {attr.post}), the cap is revisited. "
+                      "If referral and college registrations rise by less than {attr.half_gain} in the two weeks after the cap (half of {y.event_year}'s rise, {attr.pre} to {attr.post}), the cap is revisited. "
                       "Idea five needs stage slots, a programming decision; {plan.test_line} buys {as.crews} crews at most, and each check-in pays out once.", M, y - h1 - 5, lw, S_SMALL)
     h2 = para(c, "<b>Double down:</b> ideas one and two (shaded). <b>Test small:</b> ideas four and five. <b>Rejected:</b> "
                  "more cold Paid Social and flat-fee creators ({ps.late_cpa} and {ch.cr.cpa} per attendee); "
@@ -337,14 +337,14 @@ def slide3(c):
     rx = M + CHART["w"] + 16; rw = W - M - rx
     yy = y
     yy -= para(c, "What the replay shows", rx, yy, rw, S_SEC) + 1
-    yy -= para(c, "Creator Partners stops on {stop.cr.fired} with {stop.cr.unspent} unspent, Paid Social on {stop.ps.fired} with {stop.ps.unspent}; no relationship channel stops. "
+    yy -= para(c, "Creator Partners stops on {stop.cr.fired} with {stop.cr.unspent} unspent, Paid Social on {stop.ps.fired} with {stop.ps.unspent}; none of the other five channels stops. "
                   "From {tg.raise_date}, {m15.spent_from_cold} of the {m15.spent_from} spent ({m15.spent_share}) went to these two channels, for {m15.att_from_cold} of the "
                   "{m15.att_from} attendees who registered from then ({m15.att_share}; known only after the event). "
                   "<b>Limit:</b> the replay proves the stop side only. Paid Social read {m15.ps_last} on {m15.ps_last_date}, under the stop line, and "
                   "{stop.frozen_after_raise} of the frozen money falls after {tg.raise_date}.", rx, yy, rw, S_SMALL) + 5
     yy -= para(c, "Release test for the second {plan.budget_lakh}", rx, yy, rw, S_SEC) + 1
     yy -= para(c, "Two halves of {rel_test.half}, at the Sunday close of weeks {rel_test.checkpoint_a} and {rel_test.checkpoint_b} of a {season.weeks}-week season; "
-                  "a half not released then is never released. <b>Cost:</b> relationship channels pooled, cost per registration over the last {rule.window_weeks} weeks at or under "
+                  "a half not released then is never released. <b>Cost:</b> the other five channels pooled, cost per registration over the last {rule.window_weeks} weeks at or under "
                   "its season line two Sundays running: {rel_test.wk3.line}, {rel_test.wk4.line}; then {rel_test.wk5.line}, {rel_test.wk6.line} "
                   "({y.event_year}: {rel_test.wk3.cpr25}, {rel_test.wk4.cpr25}, {rel_test.wk5.cpr25}, {rel_test.wk6.cpr25}). "
                   "<b>Pace:</b> {rel_test.pace4} of the registration goal by week {rel_test.checkpoint_a}, {rel_test.pace6} by week {rel_test.checkpoint_b}. "
@@ -392,7 +392,7 @@ def slide3(c):
              M, y, CW, S_SMALL)
     y -= h + 3
     footer(c, "Sample sizes: about {pw.big.n} people per arm detects {pw.big.p1} against {pw.big.p2} show-up; {pw.small.p1} against {pw.small.p2} needs about {pw.small.n} per arm, more than the plan has, "
-              "so those ideas are judged on the early signal. ESTIMATES, set from {y.event_year}: {rule.scale_line} is {as.mult_base} the relationship channels' cost; {rule.stop_line} sits under Paid Social's {ch.ps.cpa}; "
+              "so those ideas are judged on the early signal. ESTIMATES, set from {y.event_year}: {rule.scale_line} is {as.mult_base} the other five channels' cost; {rule.stop_line} sits under Paid Social's {ch.ps.cpa}; "
               "reply lines bracket the email open ({eng.email_open}) and click ({eng.email_click}) rates; the opt-out line is under a third of the {eng.optout_rate} email opt-out rate. "
               "The rule reads each channel's blended cost; its flat lines are not validated and may be strict on early-season spend.", y)
 

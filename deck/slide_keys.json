@@ -201,6 +201,7 @@
   "idea.4.score",
   "idea.5.score",
   "as.overlap_base",
+  "attr.half_gain",
   "attr.pre",
   "attr.post",
   "plan.test_line",

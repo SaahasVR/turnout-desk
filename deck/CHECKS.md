@@ -311,6 +311,7 @@ PDF built: `Turnout_Desk_3_slides.pdf`
 | 8 | `idea.4.score` | 7.6000 | points | DERIVED | idea.4.base (rounded) x idea.4.evidence |
 | 0 | `idea.5.score` | 0.0000 | points | DERIVED | idea.5.base (rounded) x idea.5.evidence |
 | 10% | `as.overlap_base` | 0.1000 | ratio | ESTIMATE | Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students |
+| 34% | `attr.half_gain` | 0.3446 | ratio | ESTIMATE | Half of the rise the same two channels showed over the same weeks in 2025 (74 to 125, +69%): a smaller rise means cold reach was feeding them |
 | 74 | `attr.pre` | 74 | registrations | DATA | College Partnerships + Student Referrals registrations in the two weeks before 3 March 2025 (17 Feb to 2 Mar) |
 | 125 | `attr.post` | 125 | registrations | DATA | the same channels in the two weeks from 3 March 2025, when Paid Social's results fell (3 to 16 Mar) |
 | Rs 12,000 | `plan.test_line` | 12000 | Rs | CHOICE | Crew test, paid per verified arrival; counted as zero attendees in the base |

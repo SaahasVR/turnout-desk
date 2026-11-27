@@ -142,6 +142,7 @@ Other judgement calls on this slide (CHOICE or ESTIMATE): walk-ins held at 125; 
 | 0.7 | CHOICE | Ranking framework: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only | `idea.1.evidence` |
 | 0.4 | CHOICE | Ranking framework: 1.0 counted in the data, 0.7 extrapolated from an observed channel, 0.4 outside benchmark only | `idea.4.evidence` |
 | 10% | ESTIMATE | Overlap cannot be measured: the workbook credits each person to exactly one campaign (0 of 2,800 registrants touched by two). 10% is a guard for contingents and referrals reaching the same students | `as.overlap_base` |
+| 34% | ESTIMATE | Half of the rise the same two channels showed over the same weeks in 2025 (74 to 125, +69%): a smaller rise means cold reach was feeding them | `attr.half_gain` |
 | Rs 12,000 | CHOICE | Crew test, paid per verified arrival; counted as zero attendees in the base | `plan.test_line` |
 | 2 | BENCHMARK | paying registrants show up 2 to 4 points more than non-paying ones at the same event, PheedLoop Event Data Lab Report #06 (195 events): https://pheedloop.com/blog/event-data-lab-report-06 | `bm.pay_lo` |
 | 4 points | BENCHMARK | upper end of the same range, PheedLoop Report #06 | `bm.pay_hi` |
@@ -222,6 +223,18 @@ Other judgement calls (CHOICE): the wording of each test; who owns each idea (ro
 | 1.5x | ESTIMATE | The dearest relationship channel in 2025 cost Rs 108 per attendee, 1.25 x the Rs 86.5 average. Added spend reaches students those channels did not, so it is set higher again: 1.5 x the average, about Rs 130 | `as.mult_base` |
 
 Other judgement calls: every threshold in the table is an ESTIMATE with its basis in the table above; Rs 130 and Rs 250 are calibrated on 2025 and not validated; the release-test lines are calibrated on the 2025 season shape and not validated; week 1 is the week of first spend (20 January, 2025).
+
+
+---
+
+## Likely questions, with a one-line answer each
+
+- **"Why was there a waitlist in 2025 if the ground holds 17,000?"** "The data does not say why, but it rules out the venue: waitlisting started at the 81st registration and ran all season, so it was an organiser hold, not a capacity limit. That is why the 88 waitlisted are the easiest people in the plan to recover: confirming them is our own decision."
+- **"Your stop rule reads blended cost, but idea one's risk is the cost of the added spend."** "Idea one is released in Rs 10,000 steps, so each step's effect shows in the next readings, and the Diagnose screen's week-on-week table shows the latest week's cost per registration on its own. If the blended line drifts up after a step, that step was the expensive one."
+- **"Idea two has weight 1.0, but its recovery rates are estimates."** "Fair. Its losses are counted; its recovery is not. At 0.7 it scores 79, just below the referral link's 91. I would still run it first because it costs Rs 21,200 and is readable from week one."
+- **"How many colleges does 4,400 imply?"** "If all 1,935 added attendees came through contingents at the pilot's about 35 per college, about 55 colleges. That is why it is conditional: the release test checks at weeks 4 and 6 that the channels can absorb the money before any of it is spent."
+- **"Why isn't idea five bigger?"** "There is no 2025 data for it, so I capped the loss at Rs 12,000 and counted it as zero in the base. The 92 in the stretch is the budget ceiling, not a forecast."
+- **"How good is the chatbot?"** "On 20 questions written after the build it got 13 right with AI wording on, 4 partial and 3 wrong; the README lists the misses. On the fixed set of 45 it scored 42 on the first live run."
 
 ---
 

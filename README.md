@@ -202,8 +202,8 @@ Nothing was reused from another project, and no code was taken from other candid
 - The second-tranche figure rests on one assumed cost (Rs 155). At Rs 250 it is 3,670, not 4,400.
 - Channel overlap is assumed, not measured; attribution is the one campaign on the registration row. "Relationship channels" in this submission means the five channels outside cold reach, which includes Organic Search: it is not a relationship channel in the usual sense, but its registrants show up at the same high rate (78%).
 - The weekly rule reads a channel's blended cost over four weeks, which can hide a rising cost on the added spend. The Diagnose screen's week-on-week table shows each channel's latest-week cost per registration for that.
-- The attribution check on the Paid Social cap compares College Partnerships and Student Referrals registrations in the two weeks after the cap with the two weeks before. In 2025 the same weeks rose from 74 to 125, so a drop is a signal; the check cannot separate cold reach from seasonality.
-- The evidence weight of 1.0 for idea two reflects that its losses are counted in the data; its recovery rates are estimates. At 0.7 its score would be 78, below the referral link's 91.
+- The attribution check on the Paid Social cap compares College Partnerships and Student Referrals registrations in the two weeks after the cap with the two weeks before. In 2025 the same weeks rose from 74 to 125 (+69%), so the cap is revisited if they rise by less than 34%, half of that; the check cannot separate cold reach from seasonality.
+- The evidence weight of 1.0 for idea two reflects that its losses are counted in the data; its recovery rates are estimates. At 0.7 its score would be 79, below the referral link's 91.
 - No college, city, gender, age or group field exists, so contingent and commute mechanisms are inferences to test. The venue has no published capacity; the crowd figures cited for it are press reports.
 - Reported reach is summed over days; it is not unique people.
 - No sign-in. The Working copy is shared by all visitors; edits carry a daily write limit.

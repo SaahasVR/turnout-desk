@@ -2102,6 +2102,14 @@
    "derivation": "the same channels in the two weeks from 3 March 2025, when Paid Social's results fell (3 to 16 Mar)",
    "display": "125"
   },
+  "attr.half_gain": {
+   "key": "attr.half_gain",
+   "value": 0.3445945945945946,
+   "unit": "ratio",
+   "label": "ESTIMATE",
+   "derivation": "Half of the rise the same two channels showed over the same weeks in 2025 (74 to 125, +69%): a smaller rise means cold reach was feeding them",
+   "display": "34%"
+  },
   "bf.rel_spend": {
    "key": "bf.rel_spend",
    "value": 195000,
@@ -6189,6 +6197,30 @@
    "label": "BENCHMARK",
    "derivation": "median show rate at free events (28% no-show), PheedLoop Event Data Lab Report #05, 1,070 events: https://pheedloop.com/blog/event-data-lab-report-5",
    "display": "72%"
+  },
+  "idea.2.score_at_07": {
+   "key": "idea.2.score_at_07",
+   "value": 78.73569619447032,
+   "unit": "score",
+   "label": "DERIVED",
+   "derivation": "idea 2's base attendees x 0.7, the weight it would get if its recovery rates were treated as extrapolated",
+   "display": "79"
+  },
+  "t2.colleges_equiv": {
+   "key": "t2.colleges_equiv",
+   "value": 55.545361218427175,
+   "unit": "colleges",
+   "label": "DERIVED",
+   "derivation": "second-tranche added attendees / idea 1's base yield per pilot college (348 / 10): the colleges needed if all of it came through contingents",
+   "display": "about 55"
+  },
+  "idea.1.per_college": {
+   "key": "idea.1.per_college",
+   "value": 34.845103686635944,
+   "unit": "attendees",
+   "label": "DERIVED",
+   "derivation": "idea 1 base attendees / pilot colleges",
+   "display": "about 35"
   }
  },
  "checks": [

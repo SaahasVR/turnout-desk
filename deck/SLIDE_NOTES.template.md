@@ -131,6 +131,18 @@ Other judgement calls (CHOICE): the wording of each test; who owns each idea (ro
 
 Other judgement calls: every threshold in the table is an ESTIMATE with its basis in the table above; {rule.scale_line} and {rule.stop_line} are calibrated on {y.event_year} and not validated; the release-test lines are calibrated on the {y.event_year} season shape and not validated; week 1 is the week of first spend ({season.first_spend}, {y.event_year}).
 
+
+---
+
+## Likely questions, with a one-line answer each
+
+- **"Why was there a waitlist in 2025 if the ground holds 17,000?"** "The data does not say why, but it rules out the venue: waitlisting started at the 81st registration and ran all season, so it was an organiser hold, not a capacity limit. That is why the {stuck.waitlisted} waitlisted are the easiest people in the plan to recover: confirming them is our own decision."
+- **"Your stop rule reads blended cost, but idea one's risk is the cost of the added spend."** "Idea one is released in {thr.step} steps, so each step's effect shows in the next readings, and the Diagnose screen's week-on-week table shows the latest week's cost per registration on its own. If the blended line drifts up after a step, that step was the expensive one."
+- **"Idea two has weight 1.0, but its recovery rates are estimates."** "Fair. Its losses are counted; its recovery is not. At 0.7 it scores {idea.2.score_at_07}, just below the referral link's {idea.3.score}. I would still run it first because it costs {bud.idea.2} and is readable from week one."
+- **"How many colleges does 4,400 imply?"** "If all {t2.added} added attendees came through contingents at the pilot's {idea.1.per_college} per college, {t2.colleges_equiv} colleges. That is why it is conditional: the release test checks at weeks {rel_test.checkpoint_a} and {rel_test.checkpoint_b} that the channels can absorb the money before any of it is spent."
+- **"Why isn't idea five bigger?"** "There is no {y.event_year} data for it, so I capped the loss at {plan.test_line} and counted it as zero in the base. The {st.bounty} in the stretch is the budget ceiling, not a forecast."
+- **"How good is the chatbot?"** "On 20 questions written after the build it got 13 right with AI wording on, 4 partial and 3 wrong; the README lists the misses. On the fixed set of 45 it scored 42 on the first live run."
+
 ---
 
 ## Rounding statements (all asserted by model_of_record.py)

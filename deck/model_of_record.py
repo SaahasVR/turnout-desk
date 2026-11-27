@@ -478,6 +478,7 @@ _pre = int(((_cs.d >= pd.Timestamp("2025-02-17")) & (_cs.d < pd.Timestamp("2025-
 _post = int(((_cs.d >= pd.Timestamp("2025-03-03")) & (_cs.d < pd.Timestamp("2025-03-17"))).sum())
 N("attr.pre", _pre, "registrations", "DATA", "College Partnerships + Student Referrals registrations in the two weeks before 3 March 2025 (17 Feb to 2 Mar)")
 N("attr.post", _post, "registrations", "DATA", "the same channels in the two weeks from 3 March 2025, when Paid Social's results fell (3 to 16 Mar)")
+N("attr.half_gain", 0.5 * (_post / _pre - 1), "ratio", "ESTIMATE", "Half of the rise the same two channels showed over the same weeks in 2025 (74 to 125, +69%): a smaller rise means cold reach was feeding them", "%d%%" % round(50 * (_post / _pre - 1)))
 check("base funnel: 3,013 registrations, 2,345 registered attendees, 77.8%", (rh(B["regs"]), rh(B["reg_att"]), rh(100 * B["reg_att"] / B["regs"], 1)) == (3013, 2345, 77.8))
 check("base funnel: registered attendees + walk-ins = base total", abs(B["reg_att"] + walk - B["total"]) < 1e-6 and rh(B["reg_att"]) + walk == BASE_T)
 check("next season's plan show rate = 82.0%", rh(100 * BASE_T / rh(B["regs"]), 1) == 82.0)
@@ -951,6 +952,10 @@ print("\n" + summary)
 if n_fail:
     print("FAILED: deck_numbers.json was NOT written."); sys.exit(1)
 
+N("idea.2.score_at_07", NUM["idea.2.base"]["value"] * 0.7, "score", "DERIVED", "idea 2's base attendees x 0.7, the weight it would get if its recovery rates were treated as extrapolated", "%d" % round(NUM["idea.2.base"]["value"] * 0.7))
+_per_col = NUM["idea.1.base"]["value"] / NUM["thr.pilot_colleges"]["value"]
+N("t2.colleges_equiv", NUM["t2.added"]["value"] / _per_col, "colleges", "DERIVED", "second-tranche added attendees / idea 1's base yield per pilot college (348 / 10): the colleges needed if all of it came through contingents", "about %d" % (5 * round(NUM["t2.added"]["value"] / _per_col / 5)))
+N("idea.1.per_college", _per_col, "attendees", "DERIVED", "idea 1 base attendees / pilot colleges", "about %d" % round(_per_col))
 # Every value that is not data gets a kind and a basis: ESTIMATE (reasoned from 2025 data or a benchmark) or CHOICE (a plan decision).
 RELABEL = {
     "thr.stuck_target": ("CHOICE", "Every registration resolved before the event (2025 left 117 unresolved)"),
