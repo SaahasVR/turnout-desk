@@ -218,7 +218,7 @@ def slide1(c):
     f1 = [P("<b>{y.event_year}</b>"), P("{f25.reach_lakh}", S_CELLR), P("{f25.sessions}", S_CELLR), P("{f25.starts}", S_CELLR), P("{f25.regs}", S_CELLR),
           P("{f25.confirmed}", S_CELLR), P("{f25.att_reg} ({f25.show_per_reg})", S_CELLR), P("{f25.walkins}", S_CELLR), P("<b>{f25.att}</b>", S_CELLR)]
     f2 = [P("<b>Base plan</b>"), P("{bf.reach_lakh}*", S_CELLR), P("{bf.sessions}*", S_CELLR), P("{bf.starts}*", S_CELLR), P("{bf.regs}", S_CELLR),
-          P("–", S_CELLR), P("{bf.reg_att} ({bf.show})", S_CELLR), P("{bf.walkins}", S_CELLR), P("<b>{base.att}</b>", S_CELLR)]
+          P("n/a", S_CELLR), P("{bf.reg_att} ({bf.show})", S_CELLR), P("{bf.walkins}", S_CELLR), P("<b>{base.att}</b>", S_CELLR)]
     hf = table(c, [fh, f1, f2], [50, 50, 48, 38, 58, 54, 68, 40, 42], M, y2, pad=(2.6, 2.6))
     hn = para(c, "{y.event_year} conversion: {f25.sess_per_reach} of reach became a session, {f25.reg_per_sess} of sessions a registration, {f25.show_per_reg} of registrations an attendee. "
                  "* Extrapolated at each channel's {y.event_year} ratios per registration; confirmed is not modelled. Reach is the reported daily sum, "
@@ -277,7 +277,7 @@ def slide2(c):
          "Sent {thr.prompt_days} days before; registration lead",
          "Against a random group that is not prompted",
          "Reply rate, {thr.reply_scale} or more; show-up gap on event day"),
-        ("<b>Pay for people who walk in</b>, not for reach",
+        ("<b>Pay creators for people who walk in</b>, per verified arrival",
          "Flat-fee creators cost {ch.cr.cpa} per attendee (DATA)",
          "{bud.idea.5}<br/><font color='#5f5f5f'>{plan.cr.spend} creator line + {plan.test_line} test</font>",
          "Terms agreed before first spend; creators lead",
@@ -288,9 +288,9 @@ def slide2(c):
     for i, (a, b, bud, when, test, watch) in enumerate(ideas, start=1):
         rows.append([Paragraph(f"<b>{i}</b>", S_CELL), P(a), P(b), P("<b>{idea.%d.base}</b> / {idea.%d.stretch}" % (i, i), S_CELLR), P(bud, S_CELLR), P(when), P(test), P(watch)])
     g = "<font color='#5f5f5f'>%s</font>"
-    rows.append([P(""), P(g % "Not an idea: Organic Search top-up"), P(g % "{ch.os.cpa} each; small pool (DATA)"),
+    rows.append([P(""), P(g % "Also funded: Organic Search top-up"), P(g % "{ch.os.cpa} each; small pool (DATA)"),
                  P(g % "{idea.organic.base} / {idea.organic.stretch}", S_CELLR), P(g % "{bud.os}", S_CELLR), P(""), P(""), P("")])
-    rows.append([P(""), P(g % "Not an idea: Paid Social capped, Creator flat fees cut"), P(g % "{ps.late_cpa} per attendee after {as.ps_cut_date} (DATA)"),
+    rows.append([P(""), P(g % "Cut: Paid Social capped, Creator flat fees ended"), P(g % "{ps.late_cpa} per attendee after {as.ps_cut_date} (DATA)"),
                  P(g % "−{idea.cuts.base} / −{idea.cuts.base}", S_CELLR), P(g % "{bud.ps}", S_CELLR), P(""), P(""), P("")])
     rows.append([P(""), P("<b>Total</b>"), P("{f25.att} in {y.event_year}"), P("<b>{base.att}</b> / about {stretch.att}", S_CELLR), P("<b>{plan.budget}</b>", S_CELLR),
                  P("<font color='#5f5f5f'>Check: {f25.att} − {idea.cuts.base} + {idea.1.base_plain} + {idea.2.base_plain} + {idea.3.base_plain} + {idea.4.base_plain} + {idea.5.base_plain} + {idea.organic.base_plain} = {idea.check_rounded} "
@@ -304,7 +304,7 @@ def slide2(c):
     h1 = para(c, "<b>How the ideas are ranked.</b> Added verified attendees after overlap, times strength of evidence ({idea.2.evidence} counted in the data, {idea.1.evidence} extrapolated "
                  "from an observed channel, {idea.4.evidence} outside benchmark only), then rupees per attendee, then how soon the result can be read. "
                  "Base scores: {idea.1.score}, {idea.2.score}, {idea.3.score}, {idea.4.score}, {idea.5.score}. "
-                 "Idea five is counted at zero in the base on purpose and earns its place only in the stretch.", M, y, lw, S_SMALL)
+                 "Idea five is deliberately counted at zero in the base; its {idea.5.stretch} appears only in the stretch.", M, y, lw, S_SMALL)
     h1 += 5 + para(c, "<b>Overlap and dependencies.</b> {as.overlap_base} of the attendees added by ideas one and three is removed, because the same students are reached twice. "
                       "Idea four is sized only on the {br.rsvp_pool} confirmed Paid Social and Creator registrants left after the cuts. Idea three grows with idea one's volume. "
                       "The data has no college or group field: the contingent effect is inferred from the channel gap, and the pilot tests it.", M, y - h1 - 5, lw, S_SMALL)
@@ -360,7 +360,7 @@ def slide3(c):
     R = "{rule.scale_line}"; X = "{rule.stop_line}"
     rows = [hd,
         [P("<b>College contingents</b>", T),
-         P("Cost of the added spend (plan: {idea.1.cost_lo} to {idea.1.cost_hi} per attendee). Risk: captains recruit sign-ups, not attendees.", T),
+         P("Cost of the added spend (plan: {idea.1.cost_lo} to {idea.1.cost_hi} per attendee). Risk: captains recruit sign-ups who do not attend.", T),
          P("Weekly cost per expected attendee; confirmed members per captain", T),
          P("<b>Scale</b> at or under " + R + " twice running. <b>Change</b> between " + R + " and " + X + ". <b>Stop</b> over " + X + " two Sundays running.", T),
          P("Release the next {thr.step} / move money to the strongest channel / freeze added spend.", T),
@@ -393,8 +393,8 @@ def slide3(c):
     h = table(c, rows, [96, 200, 128, 212, 160, 104], M, y, pad=(1.8, 1.8))
     y -= h + 4
     h = para(c, "<b>In the product.</b> Turnout Desk's Diagnose screen shows every stop-rule reading and the release test (week {rel_test.checkpoint_a} and week {rel_test.checkpoint_b} readings against "
-                "their lines); Execute holds the task each decision creates. Usher, its analyst, answers “the budget just went up; where should it go?” and proposes the task for confirmation. "
-                "Start here: “Replay {tg.raise_date} {y.event_year}”, “Change a number and re-ask”, “Switch the AI wording off and ask again”.",
+                "their lines); Execute holds the task each decision creates. Usher, its analyst, answers &quot;the budget just went up; where should it go?&quot; and proposes the task for confirmation. "
+                "Start here: &quot;Replay {tg.raise_date} {y.event_year}&quot;, &quot;Change a number and re-ask&quot;, &quot;Switch the AI wording off and ask again&quot;.",
              M, y, CW, S_SMALL)
     y -= h
     footer(c, "Sample sizes (two-proportion test, alpha {pw.alpha}, power {pw.power}): about {pw.big.n} people per arm detects {pw.big.p1} against {pw.big.p2} show-up; {pw.small.p1} against {pw.small.p2} needs about "

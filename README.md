@@ -104,7 +104,7 @@ Rank = added verified attendees after overlap x evidence weight, then rupees per
 | 2 | Nobody left in limbo: 117 stuck statuses, gate desk for 60, warm follow-up | +112 | | 1.0 | 112 | 21,200 | Double down |
 | 3 | Bring-two-friends link, paid on the friend's check-in | +130 | | 0.7 | 91 | 34,000 | Fund |
 | 4 | Commit-to-come prompt 3 days before, against a control group | +19 | +90 | 0.4 | 8 | 4,000 | Test small |
-| 5 | Pay for people who walk in, not for reach | 0 | +92 | n/a | 0 | 27,000 | Test small |
+| 5 | Pay creators for people who walk in, per verified arrival | 0 | +92 | n/a | 0 | 27,000 | Test small |
 
 The rest of the Rs 3,00,000: Organic Search Rs 19,000 (+42) and Paid Social capped at Rs 52,800. The seven lines sum to Rs 3,00,000. Against 2025, Rs 84,200 moves out of cold reach (Paid Social and flat-fee creators). Cuts cost 233 attendees in the base case. Rejected: cold Paid Social and flat-fee creators past the stop line; per-person engagement scoring; more pre-registration nurture email; a deposit for everyone.
 
