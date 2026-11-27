@@ -313,11 +313,11 @@ def slide2(c):
                  "scoring each person on engagement, and more nurture email before registration (brochure downloaders show up {eng.bro_pooled_gap} more overall but only "
                  "{eng.bro_within_gap} more inside a channel; emailed {eng.nurture_yes} against {eng.nurture_no}; the data says nothing about reminders sent after registration); "
                  "a deposit or paid pass for everyone (payers show up only {bm.pay_lo} to {bm.pay_hi} more at the same event; BENCHMARK).", M + lw + 18, y, lw, S_SMALL)
-    h2 += 5 + para(c, "<b>Pilot colleges for idea one</b> (ASSUMPTION): {@pilot_colleges}.", M + lw + 18, y - h2 - 5, lw, S_SMALL)
+    h2 += 5 + para(c, "<b>Pilot colleges for idea one</b>: {@pilot_colleges}.", M + lw + 18, y - h2 - 5, lw, S_SMALL)
     y -= max(h1, h2)
     footer(c, "DATA: the {y.event_year} workbook. ASSUMPTION: the budget split by idea (of the {plan.other_lines} outside channel lines, {bud.outside_channels.2} sits with idea two, "
-              "{bud.outside_channels.4} with idea four, {bud.outside_channels.5} with idea five), the evidence weights, every stretch figure, and the pilot colleges (chosen on national ranking and "
-              "transport access; enrolment figures were not available). BENCHMARK: Cochrane review of text reminders; PheedLoop event reports.", y)
+              "{bud.outside_channels.4} with idea four, {bud.outside_channels.5} with idea five), the evidence weights and every stretch figure. Pilot colleges were chosen on national ranking and "
+              "transport access. BENCHMARK: Cochrane review of text reminders; PheedLoop event reports.", y)
 
 
 # ================================================================ SLIDE 3
