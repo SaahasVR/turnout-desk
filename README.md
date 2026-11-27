@@ -12,19 +12,23 @@ Three things to try: (1) Diagnose, Original data, date 15 March 2025: the day th
 
 ## How well the chatbot answers
 
-Two tests, both run on 27 November 2026. The first is a fixed set of 45 questions with expected answers computed by a separate pandas script. The second is 20 new questions written afterwards and judged by hand. The second is the better guide to how it handles a question it has not seen.
+Three tests, all run on 27 November 2026. A fixed set of 45 questions has expected answers computed by a separate pandas script. Two batches of new questions (20, then 15) were written after the build and judged by hand. The first-time results on the new questions are the best guide to how the chatbot handles a question it has not seen.
 
-**Fresh questions (20, written after the build, judged by hand on the live site)**
+**New questions, first time asked (judged by hand)**
 
-| | Right | Partial or off target | Wrong |
-|---|---|---|---|
-| Instant answers (no model) | 12 | 5 | 3 |
-| AI wording on | 13 | 4 | 3 |
+| Batch | Mode | Right | Partial | Wrong |
+|---|---|---|---|---|
+| First 20 | Instant answers (no model) | 12 | 5 | 3 |
+| First 20 | AI wording on | 13 | 4 | 3 |
+| Next 15, after fixing the first batch's misses | Instant answers (no model) | 11 | 2 | 2 |
 
-- The three wrong answers were pattern misreads, in both modes. "Registered through Student Referrals and actually came" returned registrations (350) instead of attendees (275). "How much of the budget is left" returned the money the stop rule would have held back (Rs 41,200) instead of Rs 26,000. "Was Student Referrals cheaper per attendee" returned attendee counts, not costs. All three are now fixed with general patterns and covered by tests; re-asked, the 20 give 15 right and 5 partial in instant mode. Because those fixes were made with these questions in view, the table above (before the fixes) is the honest held-out figure.
-- The partial answers give the parts but not the result asked for: Paid Social's 680 registrations but not its 24.3% share; each channel's cost per registration but not the overall average; 2,050 against a goal of 2,200 but not the 150 gap; Creator Partners' 60.3% show-up of confirmed but not the 115 who confirmed and stayed away.
-- AI wording fixed one answer the instant reader got wrong-footed on: asked for the budget before it was raised, it led with Rs 2,40,000 rather than Rs 3,00,000.
-- **A fault found and fixed during this test.** Before the fix, AI wording three times said the data could not answer when the figures had been found (for example "the data does not contain the total registrations"). The product now discards AI wording that claims missing data when the tools returned figures, and shows the instant answer instead. The table above counts the answers after the fix; before it, AI wording had 4 wrong answers.
+What went wrong the first time, and what changed:
+
+- **Misreads.** "Registered through Student Referrals and actually came" returned registrations (350), not attendees (275). "How much of the budget is left" returned the stop rule's held-back money (Rs 41,200), not Rs 26,000. "Cheaper per attendee" and "most expensive per registration" ranked the wrong measure. "What share of attendees came from College Partnerships" returned its show-up rate.
+- **Partial answers.** These gave the parts but not the result asked for: a channel's count but not its share of the total, a goal and an actual but not the gap, each channel's cost but not the overall average, a show-up rate but not the count of no-shows, the current budget when asked for the one before the raise.
+- **The fix.** Each was fixed with a general rule (share of a total, overall average, gap to a goal, the earlier budget version, no-shows as a count, and the misread phrasings). Twelve regression tests cover them.
+- **After the fixes.** All 35 new questions are answered correctly, in instant mode locally and with AI wording on against the live site. Because the fixes were made with these questions in view, that is not a held-out score; the first-time rows above are.
+- **A fault found in AI wording.** Before a fix, the model three times said the data could not answer when the figures had been found (for example "the data does not contain the total registrations"). The product now discards AI wording that claims missing data when the tools returned figures, and shows the instant answer instead. The first-batch AI row counts the answers after that fix; before it, AI wording had 4 wrong.
 
 **The fixed set of 45**
 
@@ -41,7 +45,7 @@ Two tests, both run on 27 November 2026. The first is a fixed set of 45 question
 | Total | 45 | 45/45 | 42/45 |
 
 - **Instant answers, 45/45, is an upper bound.** The set was visible while the reader was built; the first run scored 42/45 and the three failures were fixed with general rules, not answers keyed to questions.
-- **AI wording, 42/45**, run against the live site (model `gemini-3.5-flash-lite`, the live database, the Working copy edited and reset for the changed-data questions). 38 of the 45 answers were reworded by the model; refusals and task proposals are never reworded, by design. The three failures: one dropped two of the figures asked for; one was the false "cannot answer" fixed above (it passes now); one names a weekly reading's date that the scoring rule forbids because it is also the stop date in the unedited data. Re-run after the fix, two of the three pass. Model output varies from run to run, so expect a point or two either way.
+- **AI wording, 42/45**, run against the live site (model `gemini-3.5-flash-lite`, the live database, the Working copy edited and reset for the changed-data questions). 38 of the 45 answers were reworded by the model; refusals and task proposals are never reworded, by design. The three failures: one dropped two of the figures asked for; one was the false "cannot answer" fixed above (it passes now); one names a weekly reading's date that the scoring rule forbids because it is also the stop date in the unedited data. Re-run after the fix, two of the three pass. A second full run that evening, after the fixes from the new questions, scored 44/45; the one failure was again the answer that drops two of the figures asked for, which makes it the most likely AI-wording failure. Model output varies from run to run, so expect a point or two either way.
 - Questions, expected answers and scoring rules: `eval/EVAL_README.md`. Expected values come from `eval/make_expected.py`, which shares no code with the product and reproduces 87 of 87 reference figures from the raw workbook. The instant run is `npm run eval`; the AI run is the `/api/usher/eval` endpoint with `{ "ai": true, "ids": [...] }`.
 
 ## What the 2025 data says (research)
@@ -207,8 +211,8 @@ Nothing was reused from another project, and no code was taken from other candid
 - No college, city, gender, age or group field exists, so contingent and commute mechanisms are inferences to test. The venue has no published capacity; the crowd figures cited for it are press reports.
 - Reported reach is summed over days; it is not unique people.
 - No sign-in. The Working copy is shared by all visitors; edits carry a daily write limit.
-- AI wording scored 42/45 on the fixed set and 13 of 20 right on fresh questions (see the evaluation section). It can be slow: Google's larger model returned "high demand" errors during testing, which is why the smaller model is tried first and the timeout is 20 seconds. When the model fails, is slow, or writes a number that is not in the facts, Usher shows the instant answer and says why.
-- Instant answers match questions by pattern. A question that resembles a known pattern can get a confident answer to a slightly different question; the evidence card shows which figures were used. Known misses, from the fresh questions and earlier checks: a share of a total ("what share of registrations came from Paid Social") returns the count, not the share; a gap to a goal returns both figures, not the difference; "confirmed but never came" for one channel returns its show-up rate, not the count; "average spend per day" lists the days without the average; "registered but never confirmed" gives both counts but not the difference; "impressions per rupee" gives impressions only; "when did Paid Social start" is not understood; judgement questions ("is the stop rule too strict") return the status without a judgement.
+- AI wording scored 42/45 on the fixed set and 13 of 20 right on the first batch of new questions (see the chatbot section). With AI wording on, answers sometimes carry stiff filler such as "this figure is data"; the figures are checked, the prose is not polished. It can be slow: Google's larger model returned "high demand" errors during testing, which is why the smaller model is tried first and the timeout is 20 seconds. When the model fails, is slow, or writes a number that is not in the facts, Usher shows the instant answer and says why.
+- Instant answers match questions by pattern. A question that resembles a known pattern can get a confident answer to a slightly different question; the evidence card shows which figures were used. Known misses from earlier checks: "average spend per day" lists the days without the average; "registered but never confirmed" gives both counts but not the difference; "impressions per rupee" gives impressions only; "when did Paid Social start" is not understood; judgement questions ("is the stop rule too strict") return the status without a judgement.
 - "Attendees by day" counts each person on their first day only.
 - There are no automated browser tests; pages and edit routes are checked over HTTP, and the chat panel was checked by hand.
 - The site's first request after a quiet period takes about three seconds while the database wakes.

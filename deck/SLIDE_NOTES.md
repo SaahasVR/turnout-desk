@@ -234,7 +234,7 @@ Other judgement calls: every threshold in the table is an ESTIMATE with its basi
 - **"Idea two has weight 1.0, but its recovery rates are estimates."** "Fair. Its losses are counted; its recovery is not. At 0.7 it scores 79, just below the referral link's 91. I would still run it first because it costs Rs 21,200 and is readable from week one."
 - **"How many colleges does 4,400 imply?"** "If all 1,935 added attendees came through contingents at the pilot's about 35 per college, about 55 colleges. That is why it is conditional: the release test checks at weeks 4 and 6 that the channels can absorb the money before any of it is spent."
 - **"Why isn't idea five bigger?"** "There is no 2025 data for it, so I capped the loss at Rs 12,000 and counted it as zero in the base. The 92 in the stretch is the budget ceiling, not a forecast."
-- **"How good is the chatbot?"** "On 20 questions written after the build it got 13 right with AI wording on, 4 partial and 3 wrong; the README lists the misses. On the fixed set of 45 it scored 42 on the first live run."
+- **"How good is the chatbot?"** "On the first 20 questions written after the build it got 13 right with AI wording on, 4 partial and 3 wrong. I fixed those with general rules, then a second batch of 15 new questions got 11 right first time. Every number comes from the same calculations as the dashboard, and the model is not allowed to write a figure that is not in them. On the fixed set of 45 it scored 42 on the first live run."
 
 ---
 

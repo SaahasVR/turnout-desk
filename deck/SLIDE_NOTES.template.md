@@ -141,7 +141,7 @@ Other judgement calls: every threshold in the table is an ESTIMATE with its basi
 - **"Idea two has weight 1.0, but its recovery rates are estimates."** "Fair. Its losses are counted; its recovery is not. At 0.7 it scores {idea.2.score_at_07}, just below the referral link's {idea.3.score}. I would still run it first because it costs {bud.idea.2} and is readable from week one."
 - **"How many colleges does 4,400 imply?"** "If all {t2.added} added attendees came through contingents at the pilot's {idea.1.per_college} per college, {t2.colleges_equiv} colleges. That is why it is conditional: the release test checks at weeks {rel_test.checkpoint_a} and {rel_test.checkpoint_b} that the channels can absorb the money before any of it is spent."
 - **"Why isn't idea five bigger?"** "There is no {y.event_year} data for it, so I capped the loss at {plan.test_line} and counted it as zero in the base. The {st.bounty} in the stretch is the budget ceiling, not a forecast."
-- **"How good is the chatbot?"** "On 20 questions written after the build it got 13 right with AI wording on, 4 partial and 3 wrong; the README lists the misses. On the fixed set of 45 it scored 42 on the first live run."
+- **"How good is the chatbot?"** "On the first 20 questions written after the build it got 13 right with AI wording on, 4 partial and 3 wrong. I fixed those with general rules, then a second batch of 15 new questions got 11 right first time. Every number comes from the same calculations as the dashboard, and the model is not allowed to write a figure that is not in them. On the fixed set of 45 it scored 42 on the first live run."
 
 ---
 
