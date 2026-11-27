@@ -342,7 +342,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
           </>
         ) : null}
         <p className="note">
-          Planned show-up rate for the next season: {pct(plan.planShowRate)} ({num(baseRung?.attendees ?? null)} attendees on {num(plan.baseRegistrations)} registrations, {num(plan.walkinsAssumed)} walk-ins assumed).
+          Planned show-up for the next season: {pct(baseRung?.attendees != null && plan.walkinsAssumed != null && plan.baseRegistrations ? (baseRung.attendees - plan.walkinsAssumed) / plan.baseRegistrations : null)} of registrants attend ({num(baseRung?.attendees != null && plan.walkinsAssumed != null ? baseRung.attendees - plan.walkinsAssumed : null)} of {num(plan.baseRegistrations)} registrations, the same definition as this season&apos;s show-up rate). With {num(plan.walkinsAssumed)} walk-ins assumed, that is {num(baseRung?.attendees ?? null)} attendees, or {pct(plan.planShowRate)} per registration; the stop rule uses this per-registration figure.
         </p>
       </section>
 

@@ -621,6 +621,42 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
+    name: 'summarise_values',
+    description: 'Median, mean, minimum or maximum of a list of facts from this turn (for example the daily rows of a query). Returns a calculated fact.',
+    parameters: {
+      type: 'object',
+      properties: {
+        stat: { type: 'string', enum: ['median', 'mean', 'min', 'max'], description: 'Which statistic.' },
+        fact_ids: { type: 'array', items: { type: 'string' }, description: 'Fact ids from earlier tool results.' },
+        label: { type: 'string', description: 'Plain-words label of the result.' },
+        unit: { type: 'string', enum: ['count', 'inr', 'share', 'inr_per_unit', 'ratio'], description: 'Unit of the result.' },
+      },
+      required: ['stat', 'fact_ids', 'label', 'unit'],
+    },
+    async run(scope, args, ctx) {
+      const ids = (args.fact_ids as unknown[]) ?? [];
+      const vals: number[] = [];
+      const basis = new Set<FactKind>();
+      for (const ref of ids) {
+        const f = typeof ref === 'string' ? ctx.facts.get(ref) : undefined;
+        if (!f || typeof f.value !== 'number') throw new ValidationError(`"${String(ref)}" is not a numeric fact from this conversation turn.`, 'fact_ids');
+        vals.push(f.value);
+        basis.add(f.kind);
+      }
+      if (!vals.length) throw new ValidationError('summarise_values needs at least one fact.', 'fact_ids');
+      const stat = String(args.stat);
+      const sorted = [...vals].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      const value = stat === 'median' ? (sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2) : stat === 'mean' ? vals.reduce((a, b) => a + b, 0) / vals.length : stat === 'min' ? sorted[0] : sorted[sorted.length - 1];
+      let dataVersion = 0;
+      for (const c of ctx.calls) dataVersion = Math.max(dataVersion, c.meta.dataVersion);
+      const id = ctx.next('calc');
+      const fact: Fact = { id, label: String(args.label), value, unit: args.unit as FactUnit, kind: 'derived', source: 'calculate', filters: [], asOf: scope.asOf, workspace: scope.workspace, basis: [...basis] };
+      fact.formula = `${stat} of ${vals.length} values = ${show(fact)}`;
+      return { data: { value, formula: fact.formula, factId: id }, facts: [fact], meta: { tool: 'summarise_values', args, workspace: scope.workspace, asOf: scope.asOf, dataVersion, rowCounts: {}, filters: ['Statistic over the facts above; no new data read'] } };
+    },
+  },
+  {
     name: 'simulate_reallocation',
     description: 'What-if: move an amount of rupees from one campaign to another, or add new money to one (omit from). Values each channel at its own cost per expected attendee to date. The result is an assumption-based estimate, not a forecast. Writes nothing.',
     parameters: { type: 'object', properties: { from: { type: 'string', description: 'Campaign to take money from; omit for new money.' }, to: { type: 'string', description: 'Campaign to give money to.' }, amount_inr: { type: 'number', description: 'Rupees to move.' } }, required: ['to', 'amount_inr'] },

@@ -256,6 +256,13 @@ const kpi: Handler = async (args, env) => {
         const sorted = [...rows].sort((a, b) => (b.value as number) - (a.value as number));
         out.say(`Highest: ${rowLabel(sorted[0])} (${out.v(`${p}.${String(sorted[0].key ?? 'none')}`)}); lowest: ${rowLabel(sorted[sorted.length - 1])} (${out.v(`${p}.${String(sorted[sorted.length - 1].key ?? 'none')}`)}).`);
       }
+      // "median daily spend": the statistic itself, not only the list (blind review, 27 Nov)
+      const statM = /\bmedian\b|\b(?:average|mean|typical)\b/i.exec(env.question);
+      if (statM && ['day', 'week', 'month'].includes(dimension) && rows.length > 1 && !info.isRatio) {
+        const stat = /median/i.test(statM[0]) ? 'median' : 'mean';
+        const sr = await env.call('summarise_values', { stat, fact_ids: rows.slice(0, 120).map((x) => `${p}.${String(x.key ?? 'none')}`), label: `${stat === 'median' ? 'Median' : 'Average'} ${dimWord === 'day' ? 'daily' : dimWord === 'week' ? 'weekly' : 'monthly'} ${plain(measure)}${cid ? ` (${env.name(cid)})` : ''}${rw}`, unit: info.unit === 'inr' ? 'inr' : 'count' });
+        out.say(`${stat === 'median' ? 'Median' : 'Average'} per ${dimWord}: ${out.v((sr.data as { factId: string }).factId)} (over every ${dimWord} in the period${stat === 'median' ? ', the middle value when sorted' : ''}${rows.some((x) => x.value === 0) ? ', zero days included' : ''}).`);
+      }
       if (['verified_attendees', 'walk_in_attendees'].includes(measure) && ['day', 'week', 'month'].includes(dimension)) out.say('Each person is counted once, on the first day they were admitted; someone who came on both days appears only under the first.');
     }
   }
@@ -286,6 +293,7 @@ const rank: Handler = async (args, env) => {
   const ids = (args.campaignIds as string[]) ?? [];
   const pooled = args.pooled as { group: string[]; rest: boolean } | null;
   let key = args.measure as string | null;
+  if (args.change) { await rankChange({ ...args, measure: key }, env); return; }
   if (!key) {
     await env.call('get_leak_ledger');
     key = eventStarted(env) ? 'cost_per_attendee' : 'cost_per_expected_attendee';
@@ -379,6 +387,12 @@ const rank: Handler = async (args, env) => {
   const other = wantHigh ? lows : highs;
   const word = (hi: boolean) => (info.better ? (hi === !lowerBetter ? 'best' : 'worst') : hi ? 'highest' : 'lowest');
   const withDen = (id: string) => `${out.v(fid(id))}${info.isRatio && out.has(fid(id, 'den')) ? ` (${out.v(fid(id, 'num'))} / ${out.v(fid(id, 'den'))})` : ''}`;
+  if (args.yesNo && ids.length === 1) {
+    const target = ids[0];
+    const pos = (wantHigh ? [...have].reverse() : have).indexOf(target) + 1;
+    if (pick.includes(target)) out.say(`Yes: ${env.name(target)} is ${pick.length > 1 ? 'tied for ' : ''}the ${word(wantHigh) === 'best' || word(wantHigh) === 'worst' ? word(wantHigh) : wantHigh ? 'highest' : 'lowest'} on ${plain(measure)}${rw}, at ${out.v(fid(target))}.`);
+    else if (pos > 0) out.say(`No: ${env.name(target)} is at ${out.v(fid(target))} on ${plain(measure)}${rw}; ${env.name(pick[0])} is ${wantHigh ? 'higher' : 'lower'} at ${out.v(fid(pick[0]))}.`);
+  }
   out.say(`${cap(word(wantHigh))} on ${plain(measure)}${rw}: ${pick.length > 1 ? `${list(pick.map(env.name))}, tied at ${out.v(fid(pick[0]))} (${pick.map((id) => `${env.name(id)} ${withDen(id).replace(/^[^(]*\(|\)$/g, '')}`).join('; ')})` : `${env.name(pick[0])} at ${withDen(pick[0])}`}.`);
   out.say(`${cap(word(!wantHigh))}: ${list(other.map(env.name))} at ${out.v(fid(other[0]))}.`);
   const order = wantHigh ? [...have].reverse() : have;
@@ -386,6 +400,110 @@ const rank: Handler = async (args, env) => {
   if (['show_rate', 'show_rate_confirmed', 'cost_per_attendee'].includes(measure)) out.caveat('Show-up is known only after the event; this ranking could not have been seen during the campaign.');
   out.focus.push(...pick);
   out.suggest(`Why is ${env.name(pick[0])} ${word(wantHigh) === 'worst' ? 'underperforming' : 'doing well'}?`, 'What should we scale, change or stop?', 'In total, how much money would the stop rule have held back?');
+};
+
+/** "Which channel improved most": ranks the change between two equal windows, not the level (blind review, 27 Nov). */
+async function rankChange(args: Record<string, any>, env: Env): Promise<void> {
+  const { out } = env;
+  let key = args.measure as string | null;
+  if (!key) { key = 'registrations'; out.say('You did not name a measure, so I used registrations (the measure every channel has every week).'); }
+  const { measure } = resolveMeasure(key, true);
+  const info = M.METRIC_CATALOG[measure];
+  if (!info || !info.dimensions.includes('campaign')) { out.say(`${info?.label ?? key} cannot be compared across channels.`); return; }
+  if (!out.measures.includes(measure)) out.measures.push(measure);
+  const to = env.to ?? env.scope.asOf;
+  const from = env.from ?? addDays(to, -13);
+  const days = Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1;
+  const pTo = addDays(from, -1);
+  const pFrom = addDays(pTo, -(days - 1));
+  const cur = await env.call('query_measure', { measure, dimension: 'campaign', from, to });
+  const prev = await env.call('query_measure', { measure, dimension: 'campaign', from: pFrom, to: pTo });
+  const cp = (cur.data as { factPrefix: string }).factPrefix;
+  const pp = (prev.data as { factPrefix: string }).factPrefix;
+  const unit = info.unit === 'share' ? 'share' : info.unit === 'inr_per_unit' ? 'inr_per_unit' : info.unit === 'inr' ? 'inr' : 'count';
+  const rows: { id: string; d: string; diff: number }[] = [];
+  for (const c of env.campaigns) {
+    const a = `${cp}.${c.campaignId}`; const b = `${pp}.${c.campaignId}`;
+    if (out.num(a) == null || out.num(b) == null) continue;
+    const r = await env.call('calculate', { expression: 'a - b', variables: { a, b }, label: `${c.campaignName}: change in ${plain(measure)} (${longDate(from)} to ${longDate(to)} against the same number of days before)`, unit });
+    rows.push({ id: c.campaignId, d: (r.data as { factId: string }).factId, diff: (r.data as { value: number }).value });
+  }
+  if (!rows.length) { out.say(`No channel has ${plain(measure)} in both periods, so there is no change to rank.`); return; }
+  const lowerBetter = info.better === 'lower';
+  const worse = /\bworsen\w*|\bdeteriorat\w*|\bdeclin\w*|\bfell\b|\bfallen\b|\bslipped\b|\bgot worse\b|\b(?:biggest|largest|most) (?:fall|decline)\b/i.test(env.question);
+  rows.sort((x, y) => (lowerBetter ? x.diff - y.diff : y.diff - x.diff));
+  if (worse) rows.reverse();
+  const fmtRow = (r: { id: string; d: string }) => `${env.name(r.id)} ${out.v(`${pp}.${r.id}`)} to ${out.v(`${cp}.${r.id}`)} (change ${out.v(r.d)})`;
+  const noneBetter = !worse && (lowerBetter ? rows[0].diff >= 0 : rows[0].diff <= 0);
+  out.say(`${worse ? 'Worst change' : noneBetter ? 'No channel improved; the smallest fall' : 'Most improved'} on ${plain(measure)}, ${longDate(from)} to ${longDate(to)} against the same number of days before (${longDate(pFrom)} to ${longDate(pTo)}): ${fmtRow(rows[0])}.`);
+  out.say(`All channels, ${worse ? 'worst' : 'best'} change first: ${rows.map(fmtRow).join('; ')}.`);
+  if (lowerBetter) out.say(`For ${plain(measure)} a fall is an improvement.`);
+  if (days < 21) out.caveat('Two short windows: small counts move a lot from week to week, so read this as a signal, not a trend.');
+  out.focus.push(rows[0].id);
+  out.suggest(`Why did ${env.name(rows[0].id)} change?`, 'Show weekly registrations by channel.', 'What should we scale, change or stop?');
+}
+
+/** "How many registrations do we need for 3,000 attendees?" Back-solves from a show-up rate, with the working shown. */
+const need: Handler = async (args, env) => {
+  const { out } = env;
+  const target = args.target as number;
+  const cid = (args.campaignId as string | null) ?? null;
+  await env.call('get_funnel');
+  if (cid) await env.call('get_campaign_metrics');
+  const rateRef: string | number = args.rate != null ? (args.rate as number) : cid ? `campaign.${cid}.showRate` : 'funnel.showRate';
+  if (typeof rateRef === 'string' && !out.num(rateRef)) { out.say('There is no observed show-up rate on this date (the event has not happened yet), so I cannot work back from attendees to registrations. Name a show-up rate, for example "at 70% show-up".'); return; }
+  const rateWords = typeof rateRef === 'number' ? `the ${Math.round(rateRef * 1000) / 10}% show-up rate you gave` : cid ? `${env.name(cid)}'s show-up rate of ${out.v(rateRef)}` : `this season's show-up rate of ${out.v(rateRef)} (${out.v('funnel.attendeesRegistered')} of ${out.v('funnel.registrations')} registrations attended)`;
+  const plain1 = await env.call('calculate', { expression: 't / s', variables: { t: target, s: rateRef }, label: `Registrations needed for ${target} attendees, all from registrations`, unit: 'count', decimals: 0 });
+  const n1 = (plain1.data as { factId: string }).factId;
+  out.say(`About ${out.v(n1)} registrations: ${target.toLocaleString('en-IN')} attendees / ${rateWords} = ${out.v(n1)}.`);
+  let used = n1;
+  if (!cid && out.num('funnel.attendeesWalkin')) {
+    const w = await env.call('calculate', { expression: '(t - w) / s', variables: { t: target, w: 'funnel.attendeesWalkin', s: rateRef }, label: `Registrations needed for ${target} attendees if walk-ins repeat`, unit: 'count', decimals: 0 });
+    used = (w.data as { factId: string }).factId;
+    out.say(`If walk-ins repeat this season's ${out.v('funnel.attendeesWalkin')}, about ${out.v(used)}: (${target.toLocaleString('en-IN')} − ${out.v('funnel.attendeesWalkin')}) / ${typeof rateRef === 'number' ? `${Math.round(rateRef * 1000) / 10}%` : out.v(rateRef)}.`);
+  }
+  const have = cid ? `campaign.${cid}.regs` : 'funnel.registrations';
+  const gap = await env.call('calculate', { expression: 'n - h', variables: { n: used, h: have }, label: 'Registrations needed beyond this season', unit: 'count', decimals: 0 });
+  out.say(`That is ${out.v((gap.data as { factId: string }).factId)} more than the ${out.v(have)} registrations ${cid ? env.name(cid) + ' brought' : 'this season brought'}.`);
+  const cpr = cid ? `campaign.${cid}.costPerRegistration` : 'funnel.costPerRegistration';
+  if (out.num(cpr)) {
+    const money = await env.call('calculate', { expression: 'n * c', variables: { n: used, c: cpr }, label: 'Marketing spend at this season\'s cost per registration', unit: 'inr' });
+    out.say(`At this season's ${out.v(cpr)} per registration that is about ${out.v((money.data as { factId: string }).factId)} of marketing spend (straight-line; cost per registration usually rises as a channel is pushed harder).`);
+  }
+  out.assume('Back-solved at a fixed show-up rate and a fixed cost per registration; both are this season\'s figures, not forecasts.');
+  out.suggest('What if show-up were 75%?', 'What does the target ladder look like?', 'Show me the show-up rate for every channel.');
+};
+
+/** "What if show-up were 75%?" Attendees and cost per attendee at a different show-up rate. */
+const showup: Handler = async (args, env) => {
+  const { out } = env;
+  const rate = args.rate as number;
+  const cid = (args.campaignId as string | null) ?? null;
+  await env.call('get_funnel');
+  await env.call('get_leak_ledger');
+  if (cid) await env.call('get_campaign_metrics');
+  const pct = `${Math.round(rate * 1000) / 10}%`;
+  if (cid) {
+    const a = await env.call('calculate', { expression: 'r * s', variables: { r: `campaign.${cid}.regs`, s: rate }, label: `${env.name(cid)} attendees at ${pct} show-up`, unit: 'count', decimals: 0 });
+    const aId = (a.data as { factId: string }).factId;
+    out.say(`Hypothetical: at ${pct} show-up, ${env.name(cid)}'s ${out.v(`campaign.${cid}.regs`)} registrations give about ${out.v(aId)} attendees, against ${out.v(`campaign.${cid}.attended`)} actual (${out.v(`campaign.${cid}.showRate`)}).`);
+    const c = await env.call('calculate', { expression: 'm / a', variables: { m: `campaign.${cid}.spend`, a: aId }, label: `${env.name(cid)} cost per attendee at ${pct} show-up`, unit: 'inr_per_unit' });
+    out.say(`Cost per attendee would be ${out.v((c.data as { factId: string }).factId)} (${out.v(`campaign.${cid}.spend`)} / ${out.v(aId)}), against ${out.v(`campaign.${cid}.costPerAttendee`)} actual.`);
+    out.focus.push(cid);
+  } else {
+    const a = await env.call('calculate', { expression: 'r * s + w', variables: { r: 'funnel.registrations', s: rate, w: 'funnel.attendeesWalkin' }, label: `Verified attendees at ${pct} show-up, walk-ins unchanged`, unit: 'count', decimals: 0 });
+    const aId = (a.data as { factId: string }).factId;
+    out.say(`Hypothetical: at ${pct} show-up, ${out.v('funnel.registrations')} registrations x ${pct} + ${out.v('funnel.attendeesWalkin')} walk-ins = about ${out.v(aId)} verified attendees, against ${out.v('funnel.verifiedAttendees')} actual (show-up was ${out.v('funnel.showRate')}).`);
+    const d = await env.call('calculate', { expression: 'a - v', variables: { a: aId, v: 'funnel.verifiedAttendees' }, label: 'Change in verified attendees', unit: 'count', decimals: 0 });
+    const dv = (d.data as { value: number }).value;
+    if (dv < 0) { const f = await env.call('calculate', { expression: 'v - a', variables: { a: aId, v: 'funnel.verifiedAttendees' }, label: 'Fewer verified attendees', unit: 'count', decimals: 0 }); out.say(`That is ${out.v((f.data as { factId: string }).factId)} fewer.`); }
+    else out.say(`That is ${out.v((d.data as { factId: string }).factId)} more.`);
+    const c = await env.call('calculate', { expression: 'm / a', variables: { m: 'funnel.spend', a: aId }, label: `Cost per verified attendee at ${pct} show-up`, unit: 'inr_per_unit' });
+    out.say(`Cost per verified attendee would be ${out.v((c.data as { factId: string }).factId)} (${out.v('funnel.spend')} / ${out.v(aId)}), against ${out.v('funnel.costPerVerifiedAttendee')} actual.`);
+  }
+  out.say('This is a what-if on the same registrations and spend, not a forecast.');
+  out.assume(`Hypothetical show-up rate of ${pct}, typed in the question.`);
+  out.suggest('How many registrations do we need for 3,000 attendees?', 'Show me the show-up rate for every channel.', 'Where did we lose the registrants who never attended?');
 };
 
 function validReadings(env: Env, id: string): string[] {
@@ -707,9 +825,25 @@ const why: Handler = async (args, env) => {
   out.suggest('What should we scale, change or stop?', ids[0] ? `Create a task to review ${env.name(ids[0])} spend.` : 'Which channel is worst at turning registrations into attendees?', 'In total, how much money would the stop rule have held back?');
 };
 
+/** After a what-if: warn when the amount is large against what the channel has spent, and give the observed-cost version once attendance exists (blind review, 27 Nov). */
+async function absorbAndObserved(env: Env, p: string, to: string): Promise<void> {
+  const { out } = env;
+  const spent = out.num(`campaign.${to}.spend`);
+  const amt = out.num(`${p}.amount`);
+  if (spent && amt && amt > spent) {
+    const x = await env.call('calculate', { expression: 'a / s', variables: { a: `${p}.amount`, s: `campaign.${to}.spend` }, label: `Amount as a multiple of ${env.name(to)}'s spend to date`, unit: 'ratio' });
+    out.say(`Caution: that is ${out.v((x.data as { factId: string }).factId)} what ${env.name(to)} has spent to date (${out.v(`campaign.${to}.spend`)}). A channel rarely takes that much more money at the same cost, so read the estimate as an upper bound.`);
+  }
+  await env.call('get_leak_ledger');
+  if (eventStarted(env) && out.num(`campaign.${to}.costPerAttendee`) && amt) {
+    const o = await env.call('calculate', { expression: 'a / c', variables: { a: `${p}.amount`, c: `campaign.${to}.costPerAttendee` }, label: `${env.name(to)}: attendees at its actual cost per attendee`, unit: 'count', decimals: 0 });
+    out.say(`At its actual cost per attendee this season (${out.v(`campaign.${to}.costPerAttendee`)}, real show-up rather than the planned rate), the same money would bring about ${out.v((o.data as { factId: string }).factId)} attendees.`);
+  }
+}
+
 const whatif: Handler = async (args, env) => {
   const { out } = env;
-  const amount = (args.amount as number | null) ?? null;
+  let amount = (args.amount as number | null) ?? null;
   const to = (args.to as string | null) ?? null;
   const from = (args.from as string | null) ?? null;
   await env.call('get_stop_rule');
@@ -721,6 +855,12 @@ const whatif: Handler = async (args, env) => {
   const cost = (id: string) => out.num(`campaign.${id}.costPerExpectedAttendee`);
   const open = all.filter((id) => !stopped.includes(id) && !over.includes(id) && cost(id) != null && (cost(id) as number) > 0).sort((a, b) => (cost(a) as number) - (cost(b) as number));
 
+  if (to && args.multiple && !amount) {
+    const sp = out.num(`campaign.${to}.spend`);
+    if (!sp) { out.say(`${env.name(to)} has no spend to date, so there is nothing to double.`); return; }
+    amount = sp * ((args.multiple as number) - 1);
+    out.say(`${env.name(to)} has spent ${out.v(`campaign.${to}.spend`)} to date; ${args.multiple === 3 ? 'tripling' : 'doubling'} it means ${args.multiple === 3 ? 'twice that again' : 'the same again'} on top.`);
+  }
   if (to && amount) {
     let r: ToolResult;
     try { r = await env.call('simulate_reallocation', { to, amount_inr: amount, ...(from ? { from } : {}) }); } catch (e) { if (e instanceof ValidationError) { out.say(e.message); return; } throw e; }
@@ -729,6 +869,7 @@ const whatif: Handler = async (args, env) => {
     out.say(from ? `Estimate (assumption, not a forecast): moving ${out.v(`${p}.amount`)} from ${env.name(from)} to ${env.name(to)} gives a net change of about ${out.v(`${p}.net`)} expected attendees. ${env.name(to)} changes by about ${out.v(`${p}.to.change`)} (at ${out.v(`${p}.to.costPerExpected`)} per expected attendee); ${env.name(from)} by about ${out.v(`${p}.from.change`)} (at ${out.v(`${p}.from.costPerExpected`)}).` : `Estimate (assumption, not a forecast): ${out.v(`${p}.amount`)} of new money in ${env.name(to)} would add about ${out.v(`${p}.to.change`)} expected attendees, if it kept its cost of ${out.v(`${p}.to.costPerExpected`)} per expected attendee.`);
     if (out.has(`stop.${to}.firedOn`)) out.say(`Evidence against: ${env.name(to)} is stopped by the stop rule (since ${out.v(`stop.${to}.firedOn`)}).`);
     for (const w of d.warnings) out.say(`Warning: ${w.replace(/\(Rs [\d,.]+\)/, '').trim()}`);
+    await absorbAndObserved(env, p, to);
     for (const s of d.assumptions) out.assume(s);
     out.focus.push(to, ...(from ? [from] : []));
     out.taskHint = from ? `Move budget from ${env.name(from)} to ${env.name(to)}` : `Put the extra budget into ${env.name(to)}`;
@@ -750,6 +891,7 @@ const whatif: Handler = async (args, env) => {
       const r = await env.call('simulate_reallocation', { to: top[0], amount_inr: amount });
       const p = (r.data as { factPrefix: string }).factPrefix;
       out.say(`Estimate (assumption): if ${env.name(top[0])} kept its cost, ${out.v(`${p}.amount`)} there would add about ${out.v(`${p}.to.change`)} expected attendees.`);
+      await absorbAndObserved(env, p, top[0]);
       for (const s of (r.data as M.ReallocationResult).assumptions) out.assume(s);
     } catch (e) { if (!(e instanceof ValidationError)) throw e; }
   }
@@ -795,7 +937,18 @@ const counterfactual: Handler = async (args, env) => {
   if (!eventStarted(env)) { out.say('Nobody has attended yet on this date, so there is no show-up rate to borrow. This what-if can be answered from the event dates onwards.'); return; }
   const would = await env.call('calculate', { expression: 'r * s', variables: { r: `campaign.${a}.regs`, s: `campaign.${b}.showRate` }, label: `${env.name(a)} registrations x ${env.name(b)} show-up rate`, unit: 'count', decimals: 0 });
   const extra = await env.call('calculate', { expression: 'r * s - x', variables: { r: `campaign.${a}.regs`, s: `campaign.${b}.showRate`, x: `campaign.${a}.attended` }, label: `Extra attendees if ${env.name(a)} registrants had shown up at the ${env.name(b)} rate (hypothetical)`, unit: 'count', decimals: 0 });
-  out.say(`Hypothetical: about ${out.v((extra.data as { factId: string }).factId)} more attendees. ${env.name(a)} had ${out.v(`campaign.${a}.regs`)} registrations; at the ${env.name(b)} show-up rate of ${out.v(`campaign.${b}.showRate`)} that would be ${out.v((would.data as { factId: string }).factId)} attendees, against the ${out.v(`campaign.${a}.attended`)} who actually attended (${out.v(`campaign.${a}.showRate`)}).`);
+  let diffId = (extra.data as { factId: string }).factId;
+  let diffWord = 'more';
+  if (((extra.data as { value: number }).value ?? 0) < 0) {
+    const fewer = await env.call('calculate', { expression: 'x - r * s', variables: { r: `campaign.${a}.regs`, s: `campaign.${b}.showRate`, x: `campaign.${a}.attended` }, label: `Fewer attendees if ${env.name(a)} registrants had shown up at the ${env.name(b)} rate (hypothetical)`, unit: 'count', decimals: 0 });
+    diffId = (fewer.data as { factId: string }).factId;
+    diffWord = 'fewer';
+  }
+  out.say(`Hypothetical: about ${out.v(diffId)} ${diffWord} attendees. ${env.name(a)} had ${out.v(`campaign.${a}.regs`)} registrations; at the ${env.name(b)} show-up rate of ${out.v(`campaign.${b}.showRate`)} that would be ${out.v((would.data as { factId: string }).factId)} attendees, against the ${out.v(`campaign.${a}.attended`)} who actually attended (${out.v(`campaign.${a}.showRate`)}).`);
+  if (/\bcost\b|\bper attendee\b|\bcac\b/i.test(env.question) && out.num(`campaign.${a}.spend`)) {
+    const c = await env.call('calculate', { expression: 'm / (r * s)', variables: { m: `campaign.${a}.spend`, r: `campaign.${a}.regs`, s: `campaign.${b}.showRate` }, label: `${env.name(a)} cost per attendee at the ${env.name(b)} show-up rate (hypothetical)`, unit: 'inr_per_unit' });
+    out.say(`Its cost per attendee would be ${out.v((c.data as { factId: string }).factId)} (${out.v(`campaign.${a}.spend`)} / ${out.v((would.data as { factId: string }).factId)}), against ${out.v(`campaign.${a}.costPerAttendee`)} actual.`);
+  }
   out.say('This is a what-if, not a forecast: show-up depends on who registers, and the data cannot show that these registrants would have behaved like the other channel\'s.');
   out.assume(`Hypothetical: ${env.name(a)} registrants showing up at the ${env.name(b)} rate.`);
   out.focus.push(a);
@@ -995,4 +1148,4 @@ const change: Handler = async (args, env) => {
   out.say('Shall I save it? Use Confirm or Decline below, or reply yes or no. The Original stays unchanged.');
 };
 
-export const HANDLERS: Record<string, Handler> = { owner, summary, kpi, rank, stop, release, targets, funnel, leak, quality, tasks, why, whatif, plan, counterfactual, define, gap, outOfRange, help, task, change };
+export const HANDLERS: Record<string, Handler> = { need, showup, owner, summary, kpi, rank, stop, release, targets, funnel, leak, quality, tasks, why, whatif, plan, counterfactual, define, gap, outOfRange, help, task, change };

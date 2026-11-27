@@ -56,7 +56,7 @@ export const KNOWN_GAPS: Gap[] = [
   {
     key: 'demographics',
     missing: 'gender and age (or date of birth) of each person',
-    pattern: /\bgenders?\b|\bage\b|\bages\b|\bage[- ]?(group|split|band|range)|\bdemograph|\bmale\b|\bfemale\b|\bwomen\b|\bmen\b|\bboys\b|\bgirls\b|\bdate of birth|\bhow old\b/i,
+    pattern: /\bgenders?\b|\bage\b|\bages\b|\baged\b|\byears? old\b|\bteen(?:ager)?s?\b|\b(?:under|over|above|below|older than|younger than)[- ]\d{2}s?\b(?! (?:rs|registrations?|attendees|people|channels?|days?|weeks?|percent|%))|\b\d{2}\s*(?:-|–|to)\s*\d{2}\s*(?:years?|yrs?|year[- ]olds?)\b|\bage[- ]?(group|split|band|range)|\bdemograph|\bmale\b|\bfemale\b|\bwomen\b|\bmen\b|\bboys\b|\bgirls\b|\bdate of birth|\bhow old\b/i,
     why: 'No gender, age or date-of-birth field is recorded for anyone, so no split by gender or age exists.',
     instead: 'What it can say: attendance by channel and by registration status.',
     closest: 'Show me the show-up rate for every channel.',

@@ -98,13 +98,14 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
 
       <section className="card" id="manage" aria-labelledby="manage-h">
         <h2 id="manage-h">Managing the channels</h2>
-        <p className="sub">Status, owner, planned budget, the decision taken (scale, change or stop) and notes. {live ? 'Change a field and press Save; the change is logged and the data version goes up.' : ''}</p>
+        <p className="sub">Status, owner, planned budget, the decision taken (scale, change or stop) and notes. Status and Decision are what the team has recorded; &ldquo;Stop rule says&rdquo; is computed, and &ldquo;not yet recorded&rdquo; marks a channel the rule has stopped that the team has not marked yet. {live ? 'Change a field and press Save; the change is logged and the data version goes up.' : ''}</p>
         {live ? null : <EditLock view={view} path="/campaigns#manage" what="these fields" />}
         <table>
           <thead>
             <tr>
               <th scope="col">Channel</th>
               <th scope="col" className="num">Spent so far</th>
+              <th scope="col">Stop rule says</th>
               <th scope="col">Status</th>
               <th scope="col">Owner</th>
               <th scope="col" className="num">Planned budget (Rs)</th>
@@ -119,6 +120,7 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
                 <tr key={c.campaignId}>
                   <th scope="row">{c.campaignName}</th>
                   <td className="num">{inr(c.spend)}</td>
+                  <td>{(() => { const st = statusOf.get(c.campaignId); if (!st) return <span className="chip none">n/a</span>; const ruleStop = statusTone(st) === 'stop'; const mismatch = ruleStop && c.status !== 'stopped' && c.status !== 'paused' && c.decisionTag !== 'stop'; return <><span className={`chip ${statusTone(st)}`} title={statusWords(st)}>{statusShort(st)}</span>{mismatch ? <span className="muted"> · not yet recorded</span> : null}</>; })()}</td>
                   <RowEditor
                     endpoint="/api/edits/campaign"
                     ids={{ campaignId: c.campaignId }}
@@ -137,6 +139,7 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
                 <tr key={c.campaignId}>
                   <th scope="row">{c.campaignName}</th>
                   <td className="num">{inr(c.spend)}</td>
+                  <td>{(() => { const st = statusOf.get(c.campaignId); if (!st) return <span className="chip none">n/a</span>; const ruleStop = statusTone(st) === 'stop'; const mismatch = ruleStop && c.status !== 'stopped' && c.status !== 'paused' && c.decisionTag !== 'stop'; return <><span className={`chip ${statusTone(st)}`} title={statusWords(st)}>{statusShort(st)}</span>{mismatch ? <span className="muted"> · not yet recorded</span> : null}</>; })()}</td>
                   <td>{STATUS_WORDS[c.status] ?? c.status}</td>
                   <td>{text(c.owner)}</td>
                   <td className="num">{inr(c.plannedBudgetInr)}</td>

@@ -38,8 +38,8 @@ before(async () => { await useTestDatabase(); await E.resetLive({ actor: 'test' 
 after(async () => { await E.resetLive({ actor: 'test' }); await closePool(); });
 
 describe('tools', () => {
-  test('the eighteen tools are present', () => {
-    assert.deepEqual(TOOL_NAMES, ['get_funnel', 'get_targets_and_pace', 'get_campaign_metrics', 'compare_campaigns', 'get_weekly_channel', 'get_stop_rule', 'get_release_test', 'get_leak_ledger', 'get_exclusions', 'get_assumptions', 'query_measure', 'calculate', 'simulate_reallocation', 'plan_targets', 'list_tasks', 'describe_data', 'propose_task', 'propose_change']);
+  test('the nineteen tools are present', () => {
+    assert.deepEqual(TOOL_NAMES, ['get_funnel', 'get_targets_and_pace', 'get_campaign_metrics', 'compare_campaigns', 'get_weekly_channel', 'get_stop_rule', 'get_release_test', 'get_leak_ledger', 'get_exclusions', 'get_assumptions', 'query_measure', 'calculate', 'summarise_values', 'simulate_reallocation', 'plan_targets', 'list_tasks', 'describe_data', 'propose_task', 'propose_change']);
   });
   test('every read tool returns { data, facts, meta } with labelled facts', async () => {
     const ctx = new ToolContext('q');

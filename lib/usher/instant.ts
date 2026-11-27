@@ -34,6 +34,9 @@ const CLAUSE_INTENTS: { key: string; re: RegExp }[] = [
 ];
 
 const WHATIF = /where (should|would|do|can|to) .{0,40}\b(go|put|spend|invest|allocat)|\brealloc|\b(move|shift|pull|take|redirect|put|add)\b[^?]{0,30}(rs\.?|₹|inr|\d[\d,.]*\s*(k\b|lakh)?)[^?]{0,60}\b(from|out of|to|into|in|on)\b[^?]{0,20}@@C|what (should|would) (we|you) (scale|prioriti[sz]e|cut|stop|do next|do with)|which (channel|campaign)s? (should|deserves?|to (scale|back|fund|cut|stop))|\brecommend|what (to|should we) (scale|prioriti[sz]e|stop|change)|scale,? change,? or stop/i;
+// calculator questions (blind review, 27 Nov): "how many registrations do we need for 3,000 attendees", "what if show-up were 75%"
+const NEED = /\bhow many (?:more )?(?:registrations?|registrants?|sign-?ups?|people (?:to|must) register)\b[^?]{0,40}\b(?:need(?:ed)?|require[ds]?|must|have to|to (?:get|reach|hit|land))\b|\b(?:registrations?|sign-?ups?) (?:needed|required) (?:for|to)\b/i;
+const SHOWUP_IF = /\b(?:if|what if|suppose|assuming|at)\b[^?]{0,50}\bshow(?:-| )?up(?: rate)?\b[^?]{0,25}?(\d+(?:\.\d+)?)\s*(?:%|percent)|\b(?:at|with) (?:an? )?(\d+(?:\.\d+)?)\s*(?:%|percent) show(?:-| )?up/i;
 const COUNTERFACTUAL = /\bif\b.{0,80}@@(C\d+)@@.{0,80}\b(?:at|had|with|matched|match)\b.{0,30}@@(C\d+)@@(?:'s)?.{0,20}\b(rate|show)/i;
 const TASK = /\b(create|add|set up|make|open|log|raise|draft|put|file|write)\b[^.?!]{0,40}\b(task|to-?do|action item)\b|\b(make|turn) (that|this|it|those) (into )?an? (task|to-?do|action item)\b|^\s*task\b/i;
 const IMPERATIVE = /^\s*(?:please\s+|can you\s+|could you\s+|let'?s\s+|usher,?\s+)?(pause|stop|reopen|resume|restart|activate|mark|tag|flag|set|change|raise|lower|update|assign|increase|decrease|cut|give)\b/i;
@@ -245,8 +248,16 @@ export async function answerInstant(question: string, viewScope: Scope, context:
     plans.push({ intent: 'task', args: a });
   } else if (gapHit) plans.push({ intent: 'gap', args: { key: gapHit.key } });
   else if (/^\s*(help|hi|hello|hey)\b|what can you (do|answer|help)|who are you/i.test(q)) plans.push({ intent: 'help', args: {} });
+  else if (NEED.test(t) && userNumbers(t).some((n) => n >= 10)) {
+    const target = Math.max(...userNumbers(t).filter((n) => n >= 10 && !(n > 1000000)));
+    const pm = /(\d+(?:\.\d+)?)\s*(?:%|percent)/i.exec(t);
+    plans.push({ intent: 'need', args: { target, rate: pm ? Number(pm[1]) / 100 : null, campaignId: ids[0] ?? null } });
+  } else if ((m = SHOWUP_IF.exec(t))) plans.push({ intent: 'showup', args: { rate: Number(m[1] ?? m[2]) / 100, campaignId: ids[0] ?? null } });
   else if ((m = COUNTERFACTUAL.exec(t))) plans.push({ intent: 'counterfactual', args: { campaignId: m[1], benchmarkId: m[2] } });
-  else if (WHATIF.test(t)) {
+  else if ((m = /\b(double|doubling|triple|tripling)\b[^?]{0,40}?@@(C\d+)@@|@@(C\d+)@@[^?]{0,40}?\b(double|doubled|doubling|triple|tripled|tripling)\b/i.exec(t))) {
+    const word = (m[1] ?? m[4]).toLowerCase();
+    plans.push({ intent: 'whatif', args: { amount: null, from: null, to: m[2] ?? m[3], multiple: word.startsWith('tripl') ? 3 : 2 } });
+  } else if (WHATIF.test(t)) {
     const amount = findAmount(t);
     let fromId: string | null = null;
     let toId: string | null = null;
@@ -270,12 +281,18 @@ export async function answerInstant(question: string, viewScope: Scope, context:
       else groups.push({ intent: k, clauses: [...(groups.length ? [] : pendingFirst.splice(0)), c] });
     }
     const multi = groups.length > 1;
+    let lastRankIds: string[] = [];
     for (const g of groups) {
       const text = g.clauses.join(' , ');
       const own = idsIn(text);
       const gIds = multi ? (own.length ? own : []) : inherit(own.length ? own : ids);
       switch (g.intent) {
-        case 'kpi': plans.push({ intent: 'kpi', args: buildKpi(g.clauses, multi ? [] : inherit([])) }); break;
+        case 'kpi': {
+          const ms2 = findMeasures(stripCampaignTokens(text));
+          if (!own.length && lastRankIds.length >= 2 && ms2.length && !findDimension(text)) { for (const mm of ms2) plans.push({ intent: 'rank', args: { measure: mm, campaignIds: lastRankIds, pooled: null, direction: null } }); break; }
+          plans.push({ intent: 'kpi', args: buildKpi(g.clauses, multi ? [] : inherit([])) });
+          break;
+        }
         case 'rank': {
           const ms = findMeasures(stripCampaignTokens(text));
           if (own.length <= 1 && ms.length && twoMonths && !/channel|campaign/i.test(text)) { plans.push({ intent: 'kpi', args: { items: ms.map((mm) => ({ measure: mm, campaignIds: own.length ? own : null, dimension: 'month' })), pooled: null } }); break; }
@@ -287,7 +304,12 @@ export async function answerInstant(question: string, viewScope: Scope, context:
           const measure = ms[0] ?? (/\b(that|it|this|those|same)\b/i.test(text) || elliptical ? last?.measures?.[0] ?? null : null);
           const pooled = REST_WORDS.test(text) && rIds.length ? { group: rIds, rest: true } : null;
           const direction = /\bworst\b|\bbottom\b|weakest|poorest|least effective/i.test(text) ? 'worst' : /\bbest\b|\btop\b|strongest|most effective/i.test(text) ? 'best' : /cheapest|cheaper|\blowest\b|\bleast\b|\bfewest\b/i.test(text) ? 'low' : /\bhighest\b|\bmost\b|priciest|expensive|costliest/i.test(text) ? 'high' : null;
-          plans.push({ intent: 'rank', args: { measure, campaignIds: rIds, pooled, direction } });
+          const change = /\bimprov\w*|\bgot (?:better|worse)|\bworsen\w*|\bdeteriorat\w*|\bdeclin\w*|\b(?:grew|growth|rose|risen|fell|fallen|slipped|jumped|surged)\b|\b(?:biggest|largest|most) (?:change|increase|rise|jump|gain|fall|decline)\b/i.test(text);
+          const yesNo = /^\s*(?:is|was|are|were|does|did|has|have)\b/i.test(text) && rIds.length === 1;
+          // "compare A and B on cost per registration and show-up": one comparison per measure (blind review, 27 Nov)
+          if (rIds.length >= 2 && ms.length > 1) { for (const mm of ms) plans.push({ intent: 'rank', args: { measure: mm, campaignIds: rIds, pooled: null, direction } }); lastRankIds = rIds; break; }
+          plans.push({ intent: 'rank', args: { measure, campaignIds: rIds, pooled, direction, change, yesNo } });
+          if (rIds.length >= 2) lastRankIds = rIds;
           break;
         }
         case 'stop': {
@@ -318,7 +340,13 @@ export async function answerInstant(question: string, viewScope: Scope, context:
           if (/what (has |have )?changed|what'?s (new|different)/i.test(text) && (from || to)) plans.push({ intent: 'kpi', args: { items: [{ measure: 'spend', campaignIds: null, dimension: null }, { measure: 'registrations', campaignIds: null, dimension: null }], pooled: null } });
           break;
         }
-        case 'funnel': plans.push({ intent: 'funnel', args: { bottleneck: /bottleneck|biggest drop|where .*\b(drop|lose)/i.test(text) } }); break;
+        case 'funnel': {
+          // "which channel had the biggest drop from registration to confirmation": a channel ranking on that step (blind review, 27 Nov)
+          const step = findMeasures(stripCampaignTokens(text)).find((x) => ['confirm_rate', 'show_rate', 'show_rate_confirmed', 'session_to_start', 'start_to_registration'].includes(x));
+          if (/which (?:channel|campaign)|by channel|each channel/i.test(text) && step) { plans.push({ intent: 'rank', args: { measure: step, campaignIds: [], pooled: null, direction: 'worst' } }); break; }
+          plans.push({ intent: 'funnel', args: { bottleneck: /bottleneck|biggest drop|where .*\b(drop|lose)/i.test(text) } });
+          break;
+        }
         case 'quality': plans.push({ intent: 'quality', args: {} }); break;
         case 'summary': plans.push({ intent: 'summary', args: { campaignIds: gIds } }); break;
         case 'owner': plans.push({ intent: 'owner', args: { campaignIds: gIds } }); break;

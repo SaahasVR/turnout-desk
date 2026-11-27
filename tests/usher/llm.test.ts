@@ -48,7 +48,7 @@ describe('configuration', () => {
   });
   test('function declarations are plain JSON schema objects for every tool', () => {
     const d = toolDeclarations();
-    assert.equal(d.length, 18);
+    assert.equal(d.length, 19);
     for (const f of d) {
       assert.match(f.name, /^[a-z_]+$/);
       assert.equal(f.parameters.type, 'object');
@@ -168,7 +168,7 @@ describe('unrecognised question: the model picks tools, code runs them', () => {
     assert.equal(r.outcome, 'answered');
     assert.match(r.answer, /2,050 people attended/);
     assert.equal(calls.length, 2);
-    assert.ok(calls[0].body.tools[0].functionDeclarations.length === 18);
+    assert.ok(calls[0].body.tools[0].functionDeclarations.length === 19);
     assert.match(calls[0].body.systemInstruction.parts[0].text, /Every number you write must be the value of a fact/);
     const second = calls[1].body.contents;
     assert.equal(second.length, 3);

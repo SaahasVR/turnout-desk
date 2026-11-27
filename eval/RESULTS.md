@@ -1,6 +1,6 @@
 # Usher evaluation results: instant answers
 
-Run: 2026-11-27T08:28:11.088Z  Commit: a5e26c4  Data version at start: 1024  Where: local test database
+Run: 2026-11-27T14:36:37.436Z  Commit: 35960ca  Data version at start: 1429  Where: local test database
 
 AI wording on: run separately against the live deployment (see the README and the /eval page); this file is the instant-answer run.
 
@@ -57,7 +57,7 @@ Date matches the question: 40/40. Data copy matches: 40/40. Row counts present: 
 | A05 | as-of | pass | Paid Social is not stopped. Latest weekly reading: Rs 265 on 23 March 2025, over the Rs 250 stop line; the reading before it was Rs 210 (not over the stop line) |
 | D01 | changed-data re-ask | pass | Net marketing spend: Rs 2,84,000 (debits less vendor credits). Cost per attendee has two valid definitions. Per verified attendee: Rs 139 (Rs 2,84,000 / 2,050 v |
 | D02 | changed-data re-ask | pass | Creator Partners is stopped. It was stopped on 9 March 2025, the second Sunday in a row with a weekly reading over the Rs 320 stop line (Rs 336, then Rs 357). I |
-| D03 | changed-data re-ask | pass | Verified attendees: 2,050, which is 78.8% of the visitor goal of 2,600 (targets version "Attendee revised plan", in force since 15 March 2025). Paid Social is n |
+| D03 | changed-data re-ask | pass | Verified attendees: 2,050, which is 78.8% of the visitor goal of 2,600 (targets version "Attendee revised plan", in force since 15 March 2025). Approved budget: |
 | D04 | changed-data re-ask | pass | Creator Partners is not stopped. Latest weekly reading: Rs 260 on 9 March 2025, over the Rs 250 stop line; the reading before it was Rs 210 (not over the stop l |
 | D05 | changed-data re-ask | pass | No. Week-4 checkpoint (Sunday 16 February 2025): not released (the test fails). Cost: pooled cost per registration over the last four weeks was Rs 210.6 the Sun |
 | F01 | follow-up | pass | Creator Partners, registrations: 350. Creator Partners, registrants who attended: 175. Creator Partners, net spend: Rs 59,000. |
