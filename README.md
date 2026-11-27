@@ -82,7 +82,7 @@ Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 
 | Rs 155 per added attendee, second tranche | 1.8 x Rs 86.5 | ASSUMPTION, weakest grade |
 | Stop / scale lines; release lines and pace | Rs 250 / Rs 130; 2025 x 1.17, 22% / 41% | ASSUMPTION, calibrated on 2025, not validated |
 | Tamil Nadu GER 52.3 vs India 30.0 | AISHE 2023-24 | BENCHMARK |
-| Venue | Holding the festival at YMCA Grounds, Nandanam is my choice; the brief names no venue. It is an open ground used for large Chennai events. No published capacity or hire rate was found. The plan needs room for about 1,720 people across day one in the base case; hire is outside the Rs 3,00,000 marketing budget | ASSUMPTION |
+| Venue | Holding the festival at YMCA Grounds, Nandanam is my choice; the brief names no venue. It is the open ground of the YMCA College of Physical Education. It has no published capacity, but an organiser reported over 17,000 people at the KYN Live concert there in March 2025, and a 2011 concert is listed at 20,000. The plan needs room for about 1,720 people on day one in the base case and about 3,070 with the second tranche, so the ground is not the constraint. Hire is outside the Rs 3,00,000 marketing budget and is not costed | ASSUMPTION (choice of venue); BENCHMARK (crowd figures from press reports, not verified counts) |
 | Pilot colleges for contingents | Loyola, Presidency, Madras Christian College (NIRF 2025 college ranks 14, 15, 16), Stella Maris, Ethiraj, Women's Christian College, Queen Mary's, College of Engineering Guindy, SRM Kattankulathur, SSN | A shortlist to approach; none has been contacted |
 
 ## Data sources
@@ -92,6 +92,7 @@ Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 
 - [Cochrane review](https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments): text reminders, attendance 67.8% -> 78.6% (health appointments, not festivals).
 - [BMC Public Health, Punjab trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC11382525): WhatsApp reminders, no significant effect at a low baseline.
 - [Milkman et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3127912): writing down a date and time raised uptake 33.1% -> 37.1%.
+- [Chennaivision, KYN Live at YMCA Grounds](https://chennaivision.com/chennai-grooves-at-the-kyn-live-fusion-music-concert/) and [Wikipedia, Yuvan: Live in Concert](https://en.wikipedia.org/wiki/Yuvan_%E2%80%93_Live_in_Concert): crowd figures at the proposed venue (17,000 and 20,000; organiser and encyclopaedia figures, not audited).
 - [PheedLoop Report #05](https://pheedloop.com/blog/event-data-lab-report-5): median no-show about 28% for free events.
 
 ## Prioritization framework
@@ -155,7 +156,7 @@ Nothing was reused from another project, and no code was taken from other candid
 - Show-up is observed once, on event day. In season the rule runs on the planned show-up rate, so it catches cost, not low-intent registrations.
 - The second-tranche figure rests on one assumed cost (Rs 155). At Rs 250 it is 3,670, not 4,400.
 - Channel overlap is assumed, not measured; attribution is the one campaign on the registration row.
-- No college, city, gender, age or group field exists, so contingent and commute mechanisms are inferences to test. Venue capacity is unknown.
+- No college, city, gender, age or group field exists, so contingent and commute mechanisms are inferences to test. The venue has no published capacity; the crowd figures cited for it are press reports.
 - Reported reach is summed over days; it is not unique people.
 - No sign-in. The Working copy is shared by all visitors; edits carry a daily write limit.
 - AI wording has no measured pass rate (see the evaluation section). It can be slow: Google's larger model returned "high demand" errors during testing, which is why the smaller model is tried first and the timeout is 20 seconds. When the model fails, is slow, or writes a number that is not in the facts, Usher shows the instant answer and says why.

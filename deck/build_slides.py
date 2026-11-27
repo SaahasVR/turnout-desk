@@ -202,8 +202,8 @@ def slide1(c):
     wl = [88, 116, 58, 56, 268, 256, 58]
     h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(4.6, 4.6))
     y -= h + 5
-    h = para(c, "Proposed venue (ASSUMPTION: my choice): {@venue}, an open ground. It needs room for about {d1.base} to {d1.stretch} people on day one "
-                "and {pk.base} to {pk.stretch} arrivals in the busiest hour. Capacity and hire are to be agreed with the venue; hire is outside the marketing budget.", M, y, CW, S_SMALLG)
+    h = para(c, "Capacity. Proposed venue (ASSUMPTION: my choice): {@venue}. This plan needs room for about {d1.base} to {d1.stretch} people on day one "
+                "and {pk.base} to {pk.stretch} arrivals in the busiest hour, so the ground is not the constraint. Hire is outside the marketing budget.", M, y, CW, S_SMALLG)
     y -= h + 7
 
     # funnel rows (left) and audience table (right)
