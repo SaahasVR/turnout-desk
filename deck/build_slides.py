@@ -464,7 +464,7 @@ def build():
     c.setTitle("Turnout Desk: growth strategy, three slides"); c.setAuthor(CAND)
     for fn in (slide1, slide2, slide3):
         fn(c)
-        c.setFont("LS", 9); c.setFillColor(LIGHT); c.drawRightString(W - M, 5, str(SLIDE))
+        c.setFont("LS", 9); c.setFillColor(LIGHT); c.drawRightString(W - M, 5, str(SLIDE)); c.drawString(M, 5, "RISA Labs Growth APM Assignment | Challenge A: attendee growth")
         if IS_DRAFT:
             c.setFont("LS-B", 9); c.setFillColor(HexColor("#b00020")); c.drawString(M, 5, "DRAFT: candidate name not confirmed")
         c.showPage()
