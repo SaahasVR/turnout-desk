@@ -40,7 +40,7 @@ describe('configuration', () => {
     assert.equal(llmConfigFromEnv({}), null);
     assert.equal(llmConfigFromEnv({ GEMINI_API_KEY: '  ' }), null);
     const c = llmConfigFromEnv({ GEMINI_API_KEY: 'k' })!;
-    assert.deepEqual([c.model, c.fallbackModel, c.timeoutMs], [DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL, 8000]);
+    assert.deepEqual([c.model, c.fallbackModel, c.timeoutMs], [DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL, 20000]);
     assert.equal(llmConfigFromEnv({ GEMINI_API_KEY: 'k', GEMINI_MODEL: 'some-flash' })!.model, 'some-flash');
     assert.equal(dailyLimit({}), 300);
     assert.equal(dailyLimit({ USHER_DAILY_LLM_LIMIT: '5' }), 5);

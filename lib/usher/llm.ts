@@ -11,7 +11,7 @@ import { ToolContext, runTool, toolDeclarations } from './tools.ts';
 export const DEFAULT_MODEL = 'gemini-3.8-flash';
 export const DEFAULT_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 export const MAX_MODEL_CALLS_PER_TURN = 2;
-export const MODEL_TIMEOUT_MS = 8000;
+export const MODEL_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) > 0 ? Number(process.env.GEMINI_TIMEOUT_MS) : 20000; // live calls took longer than the first 8 s setting
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal }) => Promise<{ ok: boolean; status: number; json: () => Promise<unknown>; text?: () => Promise<string> }>;
