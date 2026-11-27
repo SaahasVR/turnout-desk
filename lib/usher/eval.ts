@@ -245,10 +245,10 @@ export function reportMarkdown(rep: EvalReport, commit = ''): string {
   const lines: string[] = [];
   lines.push('# Usher evaluation results: instant answers', '');
   lines.push(`Run: ${rep.runAt}  Commit: ${commit || 'n/a'}  Data version at start: ${rep.dataVersionAtStart}  Where: ${rep.where}`, '');
-  lines.push('AI wording on: not run. The sandbox this was built in cannot reach the model API, so the AI column is empty rather than estimated.', '');
+  lines.push('AI wording on: run separately against the live deployment (see the README and the /eval page); this file is the instant-answer run.', '');
   lines.push('| Category | n | Instant answers | AI wording on |', '|---|---|---|---|');
-  for (const c of rep.byCategory) lines.push(`| ${c.category} | ${c.n} | ${c.passed}/${c.n - c.skipped}${c.skipped ? ` (${c.skipped} skipped)` : ''} | not run |`);
-  lines.push(`| Total | ${rep.total.n} | ${rep.total.passed}/${rep.total.n - rep.total.skipped}${rep.total.skipped ? ` (${rep.total.skipped} skipped)` : ''} | not run |`, '');
+  for (const c of rep.byCategory) lines.push(`| ${c.category} | ${c.n} | ${c.passed}/${c.n - c.skipped}${c.skipped ? ` (${c.skipped} skipped)` : ''} | see /eval |`);
+  lines.push(`| Total | ${rep.total.n} | ${rep.total.passed}/${rep.total.n - rep.total.skipped}${rep.total.skipped ? ` (${rep.total.skipped} skipped)` : ''} | see /eval |`, '');
   const failures = rep.results.filter((r) => !r.passed && !r.skipped);
   lines.push('## Failures', '');
   if (!failures.length) lines.push('None.');

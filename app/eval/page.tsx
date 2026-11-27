@@ -1,5 +1,5 @@
 // /eval : results of the Usher evaluation set. Shows the offline run stored in the repository and the latest
-// run made from this page. Instant answers only; the AI-wording column is empty until that run exists.
+// run made from this page, plus the latest AI-wording run against this deployment (stored per question).
 import storedFile from '@/eval/results.instant.json';
 import { getPool } from '@/lib/db';
 import { CATEGORY_ORDER } from '@/lib/usher/eval';
@@ -15,6 +15,15 @@ async function inApp(): Promise<Record<string, EvalReport>> {
   try {
     const r = await getPool().query('select value from app.meta where key = $1', ['usher_eval_inapp']);
     return r.rows.length ? ((JSON.parse(r.rows[0].value) as { byCategory: Record<string, EvalReport> }).byCategory ?? {}) : {};
+  } catch {
+    return {};
+  }
+}
+
+async function aiRun(): Promise<Record<string, EvalResult>> {
+  try {
+    const r = await getPool().query('select value from app.meta where key = $1', ['usher_eval_inapp_ai']);
+    return r.rows.length ? (JSON.parse(r.rows[0].value) as Record<string, EvalResult>) : {};
   } catch {
     return {};
   }
@@ -43,6 +52,8 @@ function Row({ r }: { r: EvalResult }) {
 
 export default async function EvalPage() {
   const live = await inApp();
+  const ai = Object.values(await aiRun());
+  const aiCell = (rs: EvalResult[]) => (rs.length ? `${rs.filter((r) => r.passed).length} of ${rs.filter((r) => !r.skipped).length}` : 'not run');
   const liveCats = Object.keys(live);
   const liveResults = CATEGORY_ORDER.flatMap((c) => live[c]?.results ?? []);
   const shown = liveResults.length ? liveResults : offline.results;
@@ -76,7 +87,7 @@ export default async function EvalPage() {
                 <td style={cell}>{o?.n ?? l?.n ?? ''}</td>
                 <td style={cell}>{o ? `${o.passed} of ${o.n - o.skipped}` : 'not run'}</td>
                 <td style={cell}>{l ? `${l.passed} of ${l.n - l.skipped}${l.skipped ? ` (${l.skipped} skipped)` : ''} · ${when(live[c].runAt)}` : 'not run yet'}{live[c]?.note ? <><br /><span style={{ color: '#8a5a00', fontSize: 12 }}>{live[c].note}</span></> : null}</td>
-                <td style={cell}>not run</td>
+                <td style={cell}>{aiCell(ai.filter((r) => r.category === c))}</td>
               </tr>
             );
           })}
@@ -85,12 +96,12 @@ export default async function EvalPage() {
             <td style={cell}>{offline.total.n}</td>
             <td style={{ ...cell, fontWeight: 600 }}>{offline.total.passed} of {offline.total.n - offline.total.skipped}</td>
             <td style={{ ...cell, fontWeight: 600 }}>{liveCats.length ? `${liveResults.filter((r) => r.passed).length} of ${liveResults.filter((r) => !r.skipped).length}${liveCats.length < CATEGORY_ORDER.length ? ` (${liveCats.length} of ${CATEGORY_ORDER.length} categories run)` : ''}` : 'not run yet'}</td>
-            <td style={cell}>not run</td>
+            <td style={{ ...cell, fontWeight: 600 }}>{aiCell(ai)}</td>
           </tr>
         </tbody>
       </table>
       <p style={{ color: '#5c5c5c', fontSize: 13 }}>
-        AI wording on has not been evaluated: the build environment could not reach the model service, so that column is left empty rather than estimated. With AI wording on, every number in an answer is still checked against the same figures, and an answer that fails the check is replaced by the instant answer.
+        The AI-wording column is the latest result for each question, run against this deployment with the live model (27 November 2026); model output varies between runs. The first full run scored 42 of 45; the README explains the three failures. With AI wording on, every number in an answer is still checked against the same figures, and an answer that fails the check is replaced by the instant answer.
       </p>
       <h2>Failures ({liveResults.length ? 'latest run from this page' : 'offline run'})</h2>
       {failures.length === 0 ? <p>None.</p> : (

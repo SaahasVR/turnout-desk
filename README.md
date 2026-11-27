@@ -10,27 +10,39 @@ Festival growth dashboard, campaign and task manager, and an embedded analyst (U
 
 Three things to try: (1) Diagnose, Original data, date 15 March 2025: the day the budget was raised, with the stop rule's readings as they stood. (2) Switch to the Working copy, change a daily spend row or a goal on Campaigns, and ask Usher the same question again: every screen and the answer recompute. (3) Switch AI wording off: the answers keep their numbers, because the numbers never come from the model.
 
-## Evaluation results (45 questions; expected answers computed independently)
+## How well the chatbot answers
+
+Two tests, both run on 27 November 2026. The first is a fixed set of 45 questions with expected answers computed by a separate pandas script. The second is 20 new questions written afterwards and judged by hand. The second is the better guide to how it handles a question it has not seen.
+
+**Fresh questions (20, written after the build, judged by hand on the live site)**
+
+| | Right | Partial or off target | Wrong |
+|---|---|---|---|
+| Instant answers (no model) | 12 | 5 | 3 |
+| AI wording on | 13 | 4 | 3 |
+
+- The three wrong answers are pattern misreads, in both modes. "Registered through Student Referrals and actually came" returned registrations (350) instead of attendees (275). "How much of the budget is left" returned the money the stop rule would have held back (Rs 41,200) instead of Rs 26,000. "Was Student Referrals cheaper per attendee" returned attendee counts, not costs.
+- The partial answers give the parts but not the result asked for: Paid Social's 680 registrations but not its 24.3% share; each channel's cost per registration but not the overall average; 2,050 against a goal of 2,200 but not the 150 gap; Creator Partners' 60.3% show-up of confirmed but not the 115 who confirmed and stayed away.
+- AI wording fixed one answer the instant reader got wrong-footed on: asked for the budget before it was raised, it led with Rs 2,40,000 rather than Rs 3,00,000.
+- **A fault found and fixed during this test.** Before the fix, AI wording three times said the data could not answer when the figures had been found (for example "the data does not contain the total registrations"). The product now discards AI wording that claims missing data when the tools returned figures, and shows the instant answer instead. The table above counts the answers after the fix; before it, AI wording had 4 wrong answers.
+
+**The fixed set of 45**
 
 | Category | n | Instant answers (no model) | AI wording on |
 |---|---|---|---|
-| Lookup | 8 | 8/8 | not run |
-| Multi-step calculation | 8 | 8/8 | not run |
-| Unfamiliar wording | 6 | 6/6 | not run |
-| As-of date | 5 | 5/5 | not run |
-| Changed data, re-asked | 5 | 5/5 | not run |
-| Follow-up | 4 | 4/4 | not run |
-| Cannot answer | 5 | 5/5 | not run |
-| Task creation with confirmation | 4 | 4/4 | not run |
-| Total | 45 | 45/45 | not run |
+| Lookup | 8 | 8/8 | 8/8 |
+| Multi-step calculation | 8 | 8/8 | 8/8 |
+| Unfamiliar wording | 6 | 6/6 | 6/6 |
+| As-of date | 5 | 5/5 | 5/5 |
+| Changed data, re-asked | 5 | 5/5 | 3/5 |
+| Follow-up | 4 | 4/4 | 3/4 |
+| Cannot answer | 5 | 5/5 | 5/5 |
+| Task creation with confirmation | 4 | 4/4 | 4/4 |
+| Total | 45 | 45/45 | 42/45 |
 
-Run on 27 November 2026 with `npm run eval`; results in `eval/RESULTS.md`. Read this table with three cautions.
-
-- **The set was visible while the instant-answer reader was built**, so 45/45 is an upper bound. The first run scored 42/45 (three changed-data questions failed and were fixed with general rules; no answer is keyed to a question).
-- **On 25 fresh questions written afterwards and judged by hand before any fix: 13 right, 2 confidently wrong, 10 partial or off target.** The two wrong ones and three others were then fixed. Known misses are listed under limitations.
-- **The AI-wording column was not run as a set.** AI wording was checked by hand on the live site on 27 November (model `gemini-3.5-flash-lite`): two questions, both reworded correctly with every number passing the code check. That is a smoke test, not a pass rate.
-
-The brief says the chatbot "will be tested on unfamiliar questions, changed data, calculations and when to say the data cannot answer". Questions, expected answers and scoring rules: `eval/EVAL_README.md`. Expected values come from `eval/make_expected.py`, a pandas script that shares no code with the product and reproduces 87 of 87 reference figures from the raw workbook.
+- **Instant answers, 45/45, is an upper bound.** The set was visible while the reader was built; the first run scored 42/45 and the three failures were fixed with general rules, not answers keyed to questions.
+- **AI wording, 42/45**, run against the live site (model `gemini-3.5-flash-lite`, the live database, the Working copy edited and reset for the changed-data questions). 38 of the 45 answers were reworded by the model; refusals and task proposals are never reworded, by design. The three failures: one dropped two of the figures asked for; one was the false "cannot answer" fixed above (it passes now); one names a weekly reading's date that the scoring rule forbids because it is also the stop date in the unedited data. Re-run after the fix, two of the three pass. Model output varies from run to run, so expect a point or two either way.
+- Questions, expected answers and scoring rules: `eval/EVAL_README.md`. Expected values come from `eval/make_expected.py`, which shares no code with the product and reproduces 87 of 87 reference figures from the raw workbook. The instant run is `npm run eval`; the AI run is the `/api/usher/eval` endpoint with `{ "ai": true, "ids": [...] }`.
 
 ## What the 2025 data says (research)
 
@@ -195,8 +207,8 @@ Nothing was reused from another project, and no code was taken from other candid
 - No college, city, gender, age or group field exists, so contingent and commute mechanisms are inferences to test. The venue has no published capacity; the crowd figures cited for it are press reports.
 - Reported reach is summed over days; it is not unique people.
 - No sign-in. The Working copy is shared by all visitors; edits carry a daily write limit.
-- AI wording has no measured pass rate (see the evaluation section). It can be slow: Google's larger model returned "high demand" errors during testing, which is why the smaller model is tried first and the timeout is 20 seconds. When the model fails, is slow, or writes a number that is not in the facts, Usher shows the instant answer and says why.
-- Instant answers match questions by pattern. A question that resembles a known pattern can get a confident answer to a slightly different question; the evidence card shows which figures were used. Known misses: "average spend per day" lists the days without the average; "registered but never confirmed" gives both counts but not the difference; "impressions per rupee" gives impressions only; "when did Paid Social start" is not understood; judgement questions ("is the stop rule too strict") return the status without a judgement.
+- AI wording scored 42/45 on the fixed set and 13 of 20 right on fresh questions (see the evaluation section). It can be slow: Google's larger model returned "high demand" errors during testing, which is why the smaller model is tried first and the timeout is 20 seconds. When the model fails, is slow, or writes a number that is not in the facts, Usher shows the instant answer and says why.
+- Instant answers match questions by pattern. A question that resembles a known pattern can get a confident answer to a slightly different question; the evidence card shows which figures were used. Known misses, from the fresh questions and earlier checks: "registered and actually came" returns registrations, not attendees; "how much of the budget is left" returns the stop rule's held-back money; "cheaper per attendee" returns attendee counts; "average spend per day" lists the days without the average; "registered but never confirmed" gives both counts but not the difference; "impressions per rupee" gives impressions only; "when did Paid Social start" is not understood; judgement questions ("is the stop rule too strict") return the status without a judgement.
 - "Attendees by day" counts each person on their first day only.
 - There are no automated browser tests; pages and edit routes are checked over HTTP, and the chat panel was checked by hand.
 - The site's first request after a quiet period takes about three seconds while the database wakes.

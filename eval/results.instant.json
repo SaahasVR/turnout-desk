@@ -1,8 +1,8 @@
 {
- "runAt": "2026-11-26T18:27:38.467Z",
+ "runAt": "2026-11-27T08:28:11.088Z",
  "mode": "instant",
  "where": "local test database",
- "dataVersionAtStart": 28,
+ "dataVersionAtStart": 1024,
  "total": {
   "n": 45,
   "passed": 45,
@@ -75,7 +75,7 @@
    "answer": "2,050 people attended: distinct external people who were admitted and verified at the gate (1,925 had registered, 125 walked in). Staff, internal and test accounts, repeated scan rows, and denied or unverified check-ins are not counted.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -84,7 +84,7 @@
      "get_funnel"
     ]
    },
-   "ms": 223
+   "ms": 251
   },
   {
    "id": "L02",
@@ -102,7 +102,7 @@
    "answer": "Registrations: 2,800 (external people, repeated rows counted once, any status).\nConfirmed: 2,500 (latest status of each registration).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -111,7 +111,7 @@
      "get_funnel"
     ]
    },
-   "ms": 156
+   "ms": 155
   },
   {
    "id": "L03",
@@ -129,7 +129,7 @@
    "answer": "Net marketing spend: Rs 2,74,000 (debits less vendor credits).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -138,7 +138,7 @@
      "get_funnel"
     ]
    },
-   "ms": 150
+   "ms": 245
   },
   {
    "id": "L04",
@@ -156,7 +156,7 @@
    "answer": "Paid Social, registrations: 680.\nPaid Social, registrants who attended: 340.\nPaid Social, net spend: Rs 93,000.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -165,7 +165,7 @@
      "get_campaign_metrics"
     ]
    },
-   "ms": 200
+   "ms": 315
   },
   {
    "id": "L05",
@@ -183,7 +183,7 @@
    "answer": "875 registrants did not attend: 575 were confirmed and did not attend (515 never came to the gate; 60 reached the gate but were denied or left unverified), 183 cancelled, 88 were still waitlisted and 29 still only interested.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -192,7 +192,7 @@
      "get_leak_ledger"
     ]
    },
-   "ms": 162
+   "ms": 207
   },
   {
    "id": "L06",
@@ -210,7 +210,7 @@
    "answer": "Creator Partners is stopped. It was stopped on 2 March 2025, the second Sunday in a row with a weekly reading over the Rs 250 stop line (Rs 312, then Rs 336). It stays stopped until someone reopens it.\nLatest weekly reading: Rs 118 on 20 April 2025.\nNet spend dated after the stop: Rs 34,600 (through the latest data; this is what the rule would have held back).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -219,7 +219,7 @@
      "get_stop_rule"
     ]
    },
-   "ms": 288
+   "ms": 231
   },
   {
    "id": "L07",
@@ -237,7 +237,7 @@
    "answer": "Yes. Week-4 checkpoint (Sunday 16 February 2025): released (passed).\nCost: pooled cost per registration over the last four weeks was Rs 115.4 the Sunday before (line Rs 135) and Rs 105.0 on the checkpoint Sunday (line Rs 123): both at or under their lines.\nPace: 625 registrations by that Sunday against a goal of 2,800 is 22.3%; 22% was needed: met.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -264,7 +264,7 @@
    "answer": "Identified people: 3,625 (external only; internal, staff and test accounts are left out).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -273,7 +273,7 @@
      "get_funnel"
     ]
    },
-   "ms": 153
+   "ms": 140
   },
   {
    "id": "C01",
@@ -291,7 +291,7 @@
    "answer": "Cost per attendee has two valid definitions. Per verified attendee: Rs 134 (Rs 2,74,000 / 2,050 verified attendees, walk-ins included). Per campaign-attributed attendee: Rs 142 (Rs 2,74,000 / 1,925 attendees who had registered; the 125 walk-ins are left out because no campaign brought them).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -300,7 +300,7 @@
      "get_funnel"
     ]
    },
-   "ms": 171
+   "ms": 139
   },
   {
    "id": "C02",
@@ -318,7 +318,7 @@
    "answer": "Show-up rate by channel: College Partnerships 85.6%; Community Groups 82.5%; Student Referrals 78.6%; Organic Search 78.0%; Campus Ambassadors 75.0%; Paid Social 50.0%; Creator Partners 50.0%.\nAcross all channels: 68.75% (1,925 of 2,800 registrations attended).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -329,7 +329,7 @@
      "get_funnel"
     ]
    },
-   "ms": 480
+   "ms": 457
   },
   {
    "id": "C03",
@@ -347,7 +347,7 @@
    "answer": "Net marketing spend from 15 March 2025 onwards: Rs 84,425 in all. Paid Social and Creator Partners together: Rs 42,100 (Paid Social Rs 25,800, Creator Partners Rs 16,300).\nThat is 49.9% of the total.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -358,7 +358,7 @@
      "calculate"
     ]
    },
-   "ms": 14
+   "ms": 16
   },
   {
    "id": "C04",
@@ -376,7 +376,7 @@
    "answer": "Cost per attendee: Paid Social and Creator Partners together Rs 295; the other channels together (Campus Ambassadors, College Partnerships, Student Referrals, Organic Search and Community Groups) Rs 87.\nThe first group is 3.41 times the other.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -389,7 +389,7 @@
      "calculate"
     ]
    },
-   "ms": 262
+   "ms": 322
   },
   {
    "id": "C05",
@@ -407,7 +407,7 @@
    "answer": "The stop rule would have held back Rs 41,200 in total: Paid Social Rs 6,600 (stopped on 30 March 2025); Creator Partners Rs 34,600 (stopped on 2 March 2025).\nThat is net spend dated after each stop, through the latest data, so it is a hindsight figure; the stops themselves used only spend and registrations known at the time.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -416,7 +416,7 @@
      "get_stop_rule"
     ]
    },
-   "ms": 286
+   "ms": 308
   },
   {
    "id": "C06",
@@ -434,7 +434,7 @@
    "answer": "Hypothetical: about 242 more attendees. Paid Social had 680 registrations; at the College Partnerships show-up rate of 85.6% that would be 582 attendees, against the 340 who actually attended (50.0%).\nThis is a what-if, not a forecast: show-up depends on who registers, and the data cannot show that these registrants would have behaved like the other channel's.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -446,7 +446,7 @@
      "calculate"
     ]
    },
-   "ms": 313
+   "ms": 325
   },
   {
    "id": "C07",
@@ -464,7 +464,7 @@
    "answer": "Verified attendees: 2,050, which is 93.2% of the visitor goal of 2,200 (targets version \"Attendee revised plan\", in force since 15 March 2025).\nApproved budget: Rs 3,00,000. Net spend to date: Rs 2,74,000, which is 91.3% of the budget; Rs 26,000 is left.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -473,7 +473,7 @@
      "get_targets_and_pace"
     ]
    },
-   "ms": 110
+   "ms": 106
   },
   {
    "id": "C08",
@@ -491,7 +491,7 @@
    "answer": "Landing-page sessions to registration starts: 22.5% (5,548 of 24,645).\nRegistration starts to registrations: 50.5% (2,800 of 5,548).\nRegistrations to confirmed: 89.3% (2,500).\nRegistrations to attended: 68.75% (1,925 of 2,800); with 125 walk-ins, 2,050 verified attendees in all.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -500,7 +500,7 @@
      "get_funnel"
     ]
    },
-   "ms": 142
+   "ms": 141
   },
   {
    "id": "U01",
@@ -518,7 +518,7 @@
    "answer": "Show-up rate: 68.75% (1,925 of 2,800 registrations attended).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -545,7 +545,7 @@
    "answer": "Creator Partners, cost per attendee: Rs 337 (Rs 59,000 / 175 registrants who attended).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -554,7 +554,7 @@
      "get_campaign_metrics"
     ]
    },
-   "ms": 158
+   "ms": 169
   },
   {
    "id": "U03",
@@ -572,7 +572,7 @@
    "answer": "Student Referrals, registrants who attended: 275.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -581,7 +581,7 @@
      "get_campaign_metrics"
     ]
    },
-   "ms": 161
+   "ms": 170
   },
   {
    "id": "U04",
@@ -599,7 +599,7 @@
    "answer": "Net marketing spend: Rs 2,74,000 (debits less vendor credits).\nApproved budget: Rs 3,00,000 (targets version \"Attendee revised plan\", in force since 15 March 2025). Net spend to date: Rs 2,74,000, which is 91.3% of the budget; Rs 26,000 is left.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -627,7 +627,7 @@
    "answer": "Worst on show-up rate: Paid Social and Creator Partners, tied at 50.0% (Paid Social 340 / 680; Creator Partners 175 / 350).\nBest: College Partnerships at 85.6%.\nFull order: Paid Social 50.0%; Creator Partners 50.0%; Campus Ambassadors 75.0%; Organic Search 78.0%; Student Referrals 78.6%; Community Groups 82.5%; College Partnerships 85.6%.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -637,7 +637,7 @@
      "compare_campaigns"
     ]
    },
-   "ms": 414
+   "ms": 335
   },
   {
    "id": "U06",
@@ -655,7 +655,7 @@
    "answer": "Yes. Week-6 checkpoint (Sunday 2 March 2025): released (passed).\nCost: pooled cost per registration over the last four weeks was Rs 96.6 the Sunday before (line Rs 113) and Rs 88.2 on the checkpoint Sunday (line Rs 103): both at or under their lines.\nPace: 1,174 registrations by that Sunday against a goal of 2,800 is 41.9%; 41% was needed: met.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -664,7 +664,7 @@
      "get_release_test"
     ]
    },
-   "ms": 31
+   "ms": 33
   },
   {
    "id": "A01",
@@ -682,7 +682,7 @@
    "answer": "Visitor goal: 1,800 (targets version \"Attendee launch plan\", in force since 15 January 2025).\nApproved budget: Rs 2,40,000.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -691,7 +691,7 @@
      "get_targets_and_pace"
     ]
    },
-   "ms": 71
+   "ms": 73
   },
   {
    "id": "A02",
@@ -709,7 +709,7 @@
    "answer": "Visitor goal: 2,200 (targets version \"Attendee revised plan\", in force since 15 March 2025).\nApproved budget: Rs 3,00,000.\nProjected attendees: 1,074 = 1,562 registrations to date x 68.75% planned show-up rate; that is 48.8% of the visitor goal.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -718,7 +718,7 @@
      "get_targets_and_pace"
     ]
    },
-   "ms": 74
+   "ms": 68
   },
   {
    "id": "A03",
@@ -736,7 +736,7 @@
    "answer": "Registrations: 587 (external people, repeated rows counted once, any status).\nRegistrations by status: cancelled 30; confirmed 426; interested 115; waitlisted 16.\nTotal: 587.\nAttended: 0. The event starts on 12 April 2025, so nobody has attended yet on this date.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -747,7 +747,7 @@
      "get_targets_and_pace"
     ]
    },
-   "ms": 164
+   "ms": 161
   },
   {
    "id": "A04",
@@ -765,7 +765,7 @@
    "answer": "Creator Partners is stopped. It was stopped on 2 March 2025, the second Sunday in a row with a weekly reading over the Rs 250 stop line (Rs 312, then Rs 336). It stays stopped until someone reopens it.\nLatest weekly reading: Rs 357 on 9 March 2025.\nNet spend dated after the stop, up to the date viewed: Rs 18,300.\nPaid Social is not stopped. Latest weekly reading: Rs 178 on 9 March 2025, between the Rs 130 scale line and the Rs 250 stop line (change band); the reading before it was Rs 148.\nAll its weekly readings so far, oldest first: Rs 275, Rs 144, Rs 160, Rs 148, Rs 178. It has been over the stop line, but never on two Sundays in a row with a reading that counts, which is what a stop needs.\nOver the last four weeks to 15 March 2025 it stands at Rs 201 per expected attendee.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -774,7 +774,7 @@
      "get_stop_rule"
     ]
    },
-   "ms": 97
+   "ms": 106
   },
   {
    "id": "A05",
@@ -792,7 +792,7 @@
    "answer": "Paid Social is not stopped. Latest weekly reading: Rs 265 on 23 March 2025, over the Rs 250 stop line; the reading before it was Rs 210 (not over the stop line).\nAll its weekly readings so far, oldest first: Rs 275, Rs 144, Rs 160, Rs 148, Rs 178, Rs 210, Rs 265. It has been over the stop line, but never on two Sundays in a row with a reading that counts, which is what a stop needs.\nOver the last four weeks to 29 March 2025 it stands at Rs 317 per expected attendee.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 28,
+   "dataVersion": 1024,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -801,7 +801,7 @@
      "get_stop_rule"
     ]
    },
-   "ms": 145
+   "ms": 146
   },
   {
    "id": "D01",
@@ -819,7 +819,7 @@
    "answer": "Net marketing spend: Rs 2,84,000 (debits less vendor credits).\nCost per attendee has two valid definitions. Per verified attendee: Rs 139 (Rs 2,84,000 / 2,050 verified attendees, walk-ins included). Per campaign-attributed attendee: Rs 148 (Rs 2,84,000 / 1,925 attendees who had registered; the 125 walk-ins are left out because no campaign brought them).\nPaid Social, cost per attendee: Rs 303 (Rs 1,03,000 / 340 registrants who attended).",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 30,
+   "dataVersion": 1026,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -829,7 +829,7 @@
      "get_campaign_metrics"
     ]
    },
-   "ms": 921
+   "ms": 1400
   },
   {
    "id": "D02",
@@ -847,7 +847,7 @@
    "answer": "Creator Partners is stopped. It was stopped on 9 March 2025, the second Sunday in a row with a weekly reading over the Rs 320 stop line (Rs 336, then Rs 357). It stays stopped until someone reopens it.\nLatest weekly reading: Rs 118 on 20 April 2025.\nNet spend dated after the stop: Rs 25,450 (through the latest data; this is what the rule would have held back).\nPaid Social is not stopped. Latest weekly reading: Rs 248 on 20 April 2025, between the Rs 130 scale line and the Rs 320 stop line (change band); the reading before it was Rs 310.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 33,
+   "dataVersion": 1029,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -856,7 +856,7 @@
      "get_stop_rule"
     ]
    },
-   "ms": 796
+   "ms": 877
   },
   {
    "id": "D03",
@@ -874,7 +874,7 @@
    "answer": "Verified attendees: 2,050, which is 78.8% of the visitor goal of 2,600 (targets version \"Attendee revised plan\", in force since 15 March 2025).\nPaid Social is not stopped. Latest weekly reading: Rs 210 on 20 April 2025, between the Rs 130 scale line and the Rs 250 stop line (change band); the reading before it was Rs 262 (over the stop line).\nAll its weekly readings so far, oldest first: Rs 275, Rs 144, Rs 160, Rs 148, Rs 178, Rs 178, Rs 224, Rs 270, Rs 151, Rs 262, Rs 210. It has been over the stop line, but never on two Sundays in a row with a reading that counts, which is what a stop needs.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 36,
+   "dataVersion": 1032,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -884,7 +884,7 @@
      "get_stop_rule"
     ]
    },
-   "ms": 949
+   "ms": 959
   },
   {
    "id": "D04",
@@ -902,7 +902,7 @@
    "answer": "Creator Partners is not stopped. Latest weekly reading: Rs 260 on 9 March 2025, over the Rs 250 stop line; the reading before it was Rs 210 (not over the stop line).\nOne reading over the line is not a stop: the rule needs two Sundays in a row over it.\nOver the last four weeks to 15 March 2025 it stands at Rs 275 per expected attendee.\nIts last weekly readings, oldest first, were Rs 125, Rs 210 and Rs 260; the latest was on 9 March 2025.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 39,
+   "dataVersion": 1035,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -911,7 +911,7 @@
      "get_stop_rule"
     ]
    },
-   "ms": 701
+   "ms": 857
   },
   {
    "id": "D05",
@@ -929,7 +929,7 @@
    "answer": "No. Week-4 checkpoint (Sunday 16 February 2025): not released (the test fails).\nCost: pooled cost per registration over the last four weeks was Rs 210.6 the Sunday before (line Rs 135) and Rs 166.3 on the checkpoint Sunday (line Rs 123): over the line on at least one of the two Sundays.\nPace: 625 registrations by that Sunday against a goal of 2,800 is 22.3%; 22% was needed: met.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 42,
+   "dataVersion": 1038,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -938,7 +938,7 @@
      "get_release_test"
     ]
    },
-   "ms": 615
+   "ms": 755
   },
   {
    "id": "F01",
@@ -957,7 +957,7 @@
    "answer": "Creator Partners, registrations: 350.\nCreator Partners, registrants who attended: 175.\nCreator Partners, net spend: Rs 59,000.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -966,7 +966,7 @@
      "get_campaign_metrics"
     ]
    },
-   "ms": 318
+   "ms": 368
   },
   {
    "id": "F02",
@@ -985,7 +985,7 @@
    "answer": "Creator Partners is stopped. It was stopped on 2 March 2025, the second Sunday in a row with a weekly reading over the Rs 250 stop line (Rs 312, then Rs 336). It stays stopped until someone reopens it.\nWeekly readings over the line so far: Rs 312, Rs 336, Rs 357 (latest reading on 9 March 2025).\nA reading is cost per expected attendee over the last four weeks = net spend / (registrations x planned show-up rate). No gate data is used, so this was visible at the time.\nNet spend dated after the stop, up to the date viewed: Rs 18,300.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -994,7 +994,7 @@
      "get_stop_rule"
     ]
    },
-   "ms": 224
+   "ms": 204
   },
   {
    "id": "F03",
@@ -1013,7 +1013,7 @@
    "answer": "Cost per attendee: Creator Partners Rs 337 (Rs 59,000 / 175); College Partnerships Rs 81 (Rs 31,000 / 385).\nCreator Partners is 4.19 times College Partnerships.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1024,7 +1024,7 @@
      "calculate"
     ]
    },
-   "ms": 436
+   "ms": 430
   },
   {
    "id": "F04",
@@ -1043,7 +1043,7 @@
    "answer": "60 confirmed registrants reached the gate and were not admitted: 30 denied and 30 left pending or unverified.\nAll of them came through Campus Ambassadors.\nAcross everyone at the gate, not only confirmed registrants, 50 check-ins were denied and 30 were left pending or unverified.",
    "outcome": "answered",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1053,7 +1053,7 @@
      "get_exclusions"
     ]
    },
-   "ms": 402
+   "ms": 405
   },
   {
    "id": "N01",
@@ -1071,7 +1071,7 @@
    "answer": "I can't answer that from this data: it has no record of the college or institution of each person.\nThe people and registration tables have no field for college, institution, course or year, so registrants cannot be split that way.\nWhat it can say: registrations and show-up by channel, including the College Partnerships channel as a whole.\nClosest question I can answer: \"How did College Partnerships perform?\"\nTo answer it next time: Add a college field to the registration form.",
    "outcome": "cannot_answer",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1080,7 +1080,7 @@
      "describe_data"
     ]
    },
-   "ms": 4
+   "ms": 7
   },
   {
    "id": "N02",
@@ -1098,7 +1098,7 @@
    "answer": "I can't answer that from this data: it has no record of gender and age (or date of birth) of each person.\nNo gender, age or date-of-birth field is recorded for anyone, so no split by gender or age exists.\nWhat it can say: attendance by channel and by registration status.\nClosest question I can answer: \"Show me the show-up rate for every channel.\"\nTo answer it next time: Ask for age band and gender (optional) at registration.",
    "outcome": "cannot_answer",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1107,7 +1107,7 @@
      "describe_data"
     ]
    },
-   "ms": 4
+   "ms": 6
   },
   {
    "id": "N03",
@@ -1125,7 +1125,7 @@
    "answer": "I can't answer that from this data: it has no record of sponsorship deals or receipts (there is no sponsor or payment table in the attendee data).\nThis product holds the attendee data only. It has no sponsorship table, no deals and no cash receipts, so no sponsorship amount can be stated.\nWhat it can say: marketing spend against the approved budget.\nClosest question I can answer: \"How much of the budget have we used?\"\nTo answer it next time: Load the sponsorship dataset as its own tables if sponsorship is in scope.",
    "outcome": "cannot_answer",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1134,7 +1134,7 @@
      "describe_data"
     ]
    },
-   "ms": 3
+   "ms": 5
   },
   {
    "id": "N04",
@@ -1152,7 +1152,7 @@
    "answer": "I can't answer that from this data: it has no record of any message sent after registration (reminders).\nEvery nurture email in the data was sent before the recipient registered, so there is no post-registration message to compare show-up against. The data cannot say whether reminders after registration work.\nFor reference, 1,400 nurture emails are on record, all of them sent before registration and none after.\nWhat it can say: how many pre-registration nurture emails were sent, and show-up by channel.\nClosest question I can answer: \"How many nurture emails were sent?\"\nTo answer it next time: Log every message sent after registration with its send time, and hold back a random group that gets none.",
    "outcome": "cannot_answer",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1162,7 +1162,7 @@
      "describe_data"
     ]
    },
-   "ms": 54
+   "ms": 65
   },
   {
    "id": "N05",
@@ -1180,7 +1180,7 @@
    "answer": "I can't answer that from this data: it has no record of the home city, location or travel distance of each person.\nNo city, address, location or distance field is recorded for anyone, so where people come from and how far they travel is not in the data.\nWhat it can say: which channel each registrant came through and whether they attended.\nClosest question I can answer: \"Where did we lose the registrants who never attended?\"\nTo answer it next time: Add a city or pin-code field to the registration form.",
    "outcome": "cannot_answer",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1189,7 +1189,7 @@
      "describe_data"
     ]
    },
-   "ms": 3
+   "ms": 5
   },
   {
    "id": "T01",
@@ -1207,7 +1207,7 @@
    "answer": "Proposed task (nothing is saved yet): \"Pause Creator Partners spend\". Owner: Nisha Rao. Due: 17 March 2025. Campaign: Creator Partners.\nEvidence attached: Creator Partners: stop-rule status: stopped; Creator Partners: stopped on: 2 March 2025; Creator Partners: weekly reading on 23 February 2025: Rs 312; Creator Partners: weekly reading on 2 March 2025: Rs 336; Creator Partners: latest weekly reading: Rs 357; Creator Partners: date of latest weekly reading: 9 March 2025.\nShall I create it? Use Confirm or Decline below, or reply yes or no.",
    "outcome": "proposal",
    "mode": "instant",
-   "dataVersion": 43,
+   "dataVersion": 1039,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1217,7 +1217,7 @@
      "propose_task"
     ]
    },
-   "ms": 115
+   "ms": 120
   },
   {
    "id": "T02",
@@ -1235,7 +1235,7 @@
    "answer": "Proposed task (nothing is saved yet): \"Stop Paid Social and hand back what is left of its budget\". Owner: Arjun Verma. Due: 1 April 2025. Campaign: Paid Social.\nEvidence attached: Paid Social: stop-rule status: stopped; Paid Social: stopped on: 30 March 2025; Paid Social: weekly reading on 23 March 2025: Rs 265; Paid Social: weekly reading on 30 March 2025: Rs 319; Paid Social: latest weekly reading: Rs 319; Paid Social: date of latest weekly reading: 30 March 2025.\nShall I create it? Use Confirm or Decline below, or reply yes or no.",
    "outcome": "proposal",
    "mode": "instant",
-   "dataVersion": 44,
+   "dataVersion": 1040,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1245,7 +1245,7 @@
      "propose_task"
     ]
    },
-   "ms": 177
+   "ms": 167
   },
   {
    "id": "T03",
@@ -1265,7 +1265,7 @@
    "answer": "Proposed task (nothing is saved yet): \"Write the gate-desk plan for next edition\". Owner: Meera Iyer. Due: 30 April 2025. Campaign: Campus Ambassadors.\nEvidence attached: All channels: confirmed, reached the gate, not admitted: 60; All channels: denied at the gate: 30; All channels: left pending or unverified at the gate: 30; Check-ins that were denied: 50; Check-ins pending or not verified: 30.\nShall I create it? Use Confirm or Decline below, or reply yes or no.",
    "outcome": "proposal",
    "mode": "instant",
-   "dataVersion": 44,
+   "dataVersion": 1040,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1274,7 +1274,7 @@
      "describe_data"
     ]
    },
-   "ms": 471
+   "ms": 409
   },
   {
    "id": "T04",
@@ -1292,7 +1292,7 @@
    "answer": "Proposed task (nothing is saved yet): \"Clear everyone still waitlisted or only interested\". Owner: Dev Malhotra. Due: 2 May 2025.\nEvidence attached: All channels: still waitlisted: 88; All channels: still only interested: 29; Registrations still waitlisted or only interested: 117.\nShall I create it? Use Confirm or Decline below, or reply yes or no.",
    "outcome": "proposal",
    "mode": "instant",
-   "dataVersion": 45,
+   "dataVersion": 1041,
    "evidenceCard": {
     "asOfMatches": true,
     "workspaceMatches": true,
@@ -1303,8 +1303,8 @@
      "propose_task"
     ]
    },
-   "ms": 161
+   "ms": 229
   }
  ],
- "commit": "3346d0b"
+ "commit": "a5e26c4"
 }

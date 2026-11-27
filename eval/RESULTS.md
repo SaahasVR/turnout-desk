@@ -1,20 +1,20 @@
 # Usher evaluation results: instant answers
 
-Run: 2026-11-26T18:27:38.467Z  Commit: 3346d0b  Data version at start: 28  Where: local test database
+Run: 2026-11-27T08:28:11.088Z  Commit: a5e26c4  Data version at start: 1024  Where: local test database
 
-AI wording on: not run. The sandbox this was built in cannot reach the model API, so the AI column is empty rather than estimated.
+AI wording on: run separately against the live deployment (see the README and the /eval page); this file is the instant-answer run.
 
 | Category | n | Instant answers | AI wording on |
 |---|---|---|---|
-| lookup | 8 | 8/8 | not run |
-| multi-step calculation | 8 | 8/8 | not run |
-| unfamiliar wording | 6 | 6/6 | not run |
-| as-of | 5 | 5/5 | not run |
-| changed-data re-ask | 5 | 5/5 | not run |
-| follow-up | 4 | 4/4 | not run |
-| cannot-answer | 5 | 5/5 | not run |
-| task creation | 4 | 4/4 | not run |
-| Total | 45 | 45/45 | not run |
+| lookup | 8 | 8/8 | see /eval |
+| multi-step calculation | 8 | 8/8 | see /eval |
+| unfamiliar wording | 6 | 6/6 | see /eval |
+| as-of | 5 | 5/5 | see /eval |
+| changed-data re-ask | 5 | 5/5 | see /eval |
+| follow-up | 4 | 4/4 | see /eval |
+| cannot-answer | 5 | 5/5 | see /eval |
+| task creation | 4 | 4/4 | see /eval |
+| Total | 45 | 45/45 | see /eval |
 
 ## Failures
 
