@@ -82,7 +82,7 @@ Script: `deck/model_of_record.py` (reads the raw workbook with pandas; 83 of 83 
 | Rs 155 per added attendee, second tranche | 1.8 x Rs 86.5 | ASSUMPTION, weakest grade |
 | Stop / scale lines; release lines and pace | Rs 250 / Rs 130; 2025 x 1.17, 22% / 41% | ASSUMPTION, calibrated on 2025, not validated |
 | Tamil Nadu GER 52.3 vs India 30.0 | AISHE 2023-24 | BENCHMARK |
-| Venue | YMCA Grounds, Nandanam, an open ground used for large Chennai events; no published capacity or hire rate was found. The plan needs room for about 1,720 people across day one in the base case; hire is outside the Rs 3,00,000 marketing budget | ASSUMPTION |
+| Venue | Holding the festival at YMCA Grounds, Nandanam is my choice; the brief names no venue. It is an open ground used for large Chennai events. No published capacity or hire rate was found. The plan needs room for about 1,720 people across day one in the base case; hire is outside the Rs 3,00,000 marketing budget | ASSUMPTION |
 | Pilot colleges for contingents | Loyola, Presidency, Madras Christian College (NIRF 2025 college ranks 14, 15, 16), Stella Maris, Ethiraj, Women's Christian College, Queen Mary's, College of Engineering Guindy, SRM Kattankulathur, SSN | ASSUMPTION (a shortlist to approach; none has been contacted) |
 
 ## Data sources

@@ -203,8 +203,8 @@ def slide1(c):
     wl = [88, 116, 58, 56, 268, 256, 58]
     h = table(c, [hd, r1, r2, r3], wl, M, y, pad=(3.2, 3.2))
     y -= h + 3
-    h = para(c, "Held at {@venue}, an open ground (ASSUMPTION). Needs room for about {d1.base}, {d1.stretch} and {d1.t2} people across day one and about "
-                "{pk.base}, {pk.stretch} and {pk.t2} arrivals in the busiest hour (DERIVED from {y.event_year} DATA). Capacity is not published, to be confirmed with the venue; "
+    h = para(c, "Proposed venue (ASSUMPTION: my choice): {@venue}, an open ground. Needs room for about {d1.base}, {d1.stretch} and {d1.t2} people across day one and about "
+                "{pk.base}, {pk.stretch} and {pk.t2} arrivals in the busiest hour (DERIVED from {y.event_year} DATA). Capacity is not published; "
                 "hire is outside the {plan.budget} marketing budget, not costed.", M, y, CW, S_SMALLG)
     y -= h + 7
 
