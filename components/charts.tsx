@@ -3,7 +3,7 @@ import type { StopRuleReading, StopRuleStatus } from '@/lib/metrics';
 import { dayShort, inr, num } from '@/lib/format';
 
 /** Colour-blind-safe series colours (Okabe-Ito), assigned to channels in id order. */
-export const SERIES_COLOURS = ['#0072B2', '#D55E00', '#7A4FB5', '#009E73', '#CC79A7', '#A67C00', '#5F6B7A'];
+export const SERIES_COLOURS = ['#0F5BFF', '#072972', '#87ADFF', '#000000', '#8A8A8A', '#D55E00', '#B3261E'];
 
 function niceStep(max: number, target = 5): number {
   const raw = max / target;
@@ -114,7 +114,7 @@ export interface BarDatum {
   title: string;
 }
 
-export function BarChart({ data, ariaLabel, colour = '#1f4e8c', money = false, height = 150 }: { data: BarDatum[]; ariaLabel: string; colour?: string; money?: boolean; height?: number }) {
+export function BarChart({ data, ariaLabel, colour = '#0f5bff', money = false, height = 150 }: { data: BarDatum[]; ariaLabel: string; colour?: string; money?: boolean; height?: number }) {
   if (!data.length) return <p className="note">Nothing to chart yet on this date.</p>;
   const W = 440;
   const H = height;

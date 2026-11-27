@@ -199,7 +199,7 @@ export default async function CampaignDetailPage({ params, searchParams }: { par
             <figcaption>Spend per week (Rs)</figcaption>
           </figure>
           <figure>
-            <BarChart ariaLabel={`Weekly registrations for ${campaign.campaignName}`} colour="#1b6b3a" data={weeks.map((w) => ({ label: dayShort(w.weekStart), value: w.registrations, partial: w.isPartial, title: `Week of ${day(w.weekStart)}: ${num(w.registrations)} registrations` }))} />
+            <BarChart ariaLabel={`Weekly registrations for ${campaign.campaignName}`} colour="#072972" data={weeks.map((w) => ({ label: dayShort(w.weekStart), value: w.registrations, partial: w.isPartial, title: `Week of ${day(w.weekStart)}: ${num(w.registrations)} registrations` }))} />
             <figcaption>Registrations per week</figcaption>
           </figure>
         </div>

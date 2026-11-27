@@ -55,16 +55,17 @@ pdfmetrics.registerFontFamily("LS", normal="LS", bold="LS-B", italic="LS-I", bol
 plt.rcParams["font.family"] = "Liberation Sans"
 plt.rcParams["pdf.fonttype"] = 42
 
-INK, GREY, LIGHT, RULE = HexColor("#1b1b1b"), HexColor("#5f5f5f"), HexColor("#9a9a9a"), HexColor("#c9c9c9")
-NAVY = HexColor("#0b3c5d")
-C_PS, C_CR, C_REL = "#c8500a", "#0b3c5d", "#b9b9b9"
+INK, GREY, LIGHT, RULE = HexColor("#000000"), HexColor("#5c5c5c"), HexColor("#9a9a9a"), HexColor("#c9c9c9")
+NAVY = HexColor("#072972")
+BLUE = HexColor("#0f5bff")   # RISA brand blue
+C_PS, C_CR, C_REL = "#000000", "#0f5bff", "#bfcfee"
 
 
 def st(size, lead=None, font="LS", color=INK, align=TA_LEFT, **kw):
     return ParagraphStyle("s", fontName=font, fontSize=size, leading=lead or size * 1.2, textColor=color, alignment=align, **kw)
 
 
-S_TITLE = st(19.5, 22.5, "LS-B", NAVY)
+S_TITLE = st(19.5, 22.5, "LS-B", INK)
 S_KICK = st(9, 11, color=GREY)
 S_NAME = st(10, 12, "LS-B", align=TA_RIGHT)
 S_BODY = st(10.4, 12.8)
@@ -76,8 +77,8 @@ S_CELLC = st(9.2, 11, align=TA_CENTER)
 S_HEAD = st(9, 10.6, "LS-B", GREY)
 S_HEADR = st(9, 10.6, "LS-B", GREY, align=TA_RIGHT)
 S_HEADC = st(9, 10.6, "LS-B", GREY, align=TA_CENTER)
-S_BIG = st(25, 27, "LS-B", NAVY)
-S_BIG3 = st(25, 23, "LS-B", NAVY)
+S_BIG = st(25, 27, "LS-B", BLUE)
+S_BIG3 = st(25, 23, "LS-B", BLUE)
 S_MID = st(12, 14, "LS-B", INK)
 S_SEC = st(9.5, 11.5, "LS-B", NAVY)
 
@@ -135,7 +136,7 @@ def header(c, title, kicker, name=None):
     h = para(c, title, M, H - 30, CW, S_TITLE)
     assert h <= 2 * S_TITLE.leading + 1, "title runs past two lines"
     y = H - 30 - h - 5
-    c.setStrokeColor(NAVY); c.setLineWidth(1.2); c.line(M, y, W - M, y)
+    c.setStrokeColor(BLUE); c.setLineWidth(1.2); c.line(M, y, W - M, y)
     return y - 7
 
 
@@ -167,7 +168,7 @@ def slide1(c):
                 "while its cost per expected attendee stays under a published line; any second {plan.budget_lakh} is released by a rule of the same kind. "
                 "<font color='#5f5f5f'>(Show-up is known only after the event; on the day, Creator Partners had been over the stop line for {m15.cr_over_count} weekly readings running.)</font>",
              M + 8, y, CW - 8, S_BODY)
-    c.setStrokeColor(NAVY); c.setLineWidth(2); c.line(M + 1, y - 1, M + 1, y - h + 1)
+    c.setStrokeColor(BLUE); c.setLineWidth(2); c.line(M + 1, y - 1, M + 1, y - h + 1)
     y -= h + 5
 
     # ladder: the main exhibit

@@ -30,7 +30,7 @@ export default function EvalRunner({ categories }: { categories: string[] }) {
 
   return (
     <div style={{ margin: '16px 0' }}>
-      <button type="button" onClick={run} disabled={state === 'running'} style={{ border: '1px solid #1b1f24', background: '#1b1f24', color: '#fff', borderRadius: 6, padding: '8px 14px', font: 'inherit', fontWeight: 600, cursor: state === 'running' ? 'wait' : 'pointer' }}>
+      <button type="button" onClick={run} disabled={state === 'running'} style={{ border: '1px solid #000000', background: '#000000', color: '#fff', borderRadius: 6, padding: '8px 14px', font: 'inherit', fontWeight: 600, cursor: state === 'running' ? 'wait' : 'pointer' }}>
         {state === 'running' ? 'Running…' : 'Run the instant-answer evaluation now'}
       </button>
       {progress.length > 0 && (
