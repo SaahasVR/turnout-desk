@@ -86,6 +86,8 @@ export async function generateOnce(cfg: LlmConfig, model: string, body: Record<s
       new Promise<never>((_, reject) => { ac.signal.addEventListener('abort', () => reject(Object.assign(new Error('timeout'), { name: 'AbortError' }))); }),
     ]);
     if (!res.ok) {
+      // Log Google's own error message so a rejected call can be diagnosed. The key is sent in a header and is never logged.
+      try { const detail = res.text ? (await res.text()).slice(0, 600) : ''; console.error(`[usher] model ${model} returned HTTP ${res.status}: ${detail}`); } catch { /* logging must never break an answer */ }
       if (res.status === 429) return { ok: false, reason: 'rate_limited', status: 429, model };
       if (res.status === 404) return { ok: false, reason: 'model_not_found', status: 404, model };
       return { ok: false, reason: 'http_error', status: res.status, model };
