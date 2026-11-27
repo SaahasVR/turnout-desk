@@ -117,7 +117,7 @@ export async function askUsher(req: UsherRequest, options: AskOptions = {}): Pro
         const before = ctx.calls.length;
         const r = await answerWithTools(question, scope, ctx, deps, context.last?.question);
         const gathered = ctx.calls.slice(before).flatMap((c) => c.facts);
-        if (r.text && check(r.text).ok) {
+        if (r.text && check(r.text).ok && !(gathered.some((f) => f.value !== null) && claimsMissing(r.text))) {
           answer = r.text; mode = 'ai'; outcome = r.proposal ? 'proposal' : 'answered'; usedFacts = gathered; proposal = r.proposal;
           modeNote = `AI wording on (${r.model}); every number checked against the facts`;
         } else if (gathered.some((f) => f.value !== null) && (r.text || r.failure)) {
@@ -127,7 +127,7 @@ export async function askUsher(req: UsherRequest, options: AskOptions = {}): Pro
         } else modeNote = `Instant answers (${r.text ? FAILURE_WORDS.unverified : FAILURE_WORDS[r.failure ?? 'no_text']})`;
       } else if (outcome === 'answered' && usedFacts.length) {
         const r = await rephrase(question, answer, usedFacts, scope, deps);
-        if (r.text && check(r.text).ok && r.text.length <= answer.length * 2 + 200) { answer = r.text; mode = 'ai'; modeNote = `AI wording on (${r.model}); every number checked against the facts`; }
+        if (r.text && check(r.text).ok && r.text.length <= answer.length * 2 + 200 && !claimsMissing(r.text)) { answer = r.text; mode = 'ai'; modeNote = `AI wording on (${r.model}); every number checked against the facts`; }
         else modeNote = `Instant answers (${r.text ? FAILURE_WORDS.unverified : FAILURE_WORDS[r.failure ?? 'no_text']})`;
       } else modeNote = 'Instant answers (refusals, proposals and confirmations are never reworded by the AI)';
     } catch (e) {
@@ -160,3 +160,10 @@ export async function askUsher(req: UsherRequest, options: AskOptions = {}): Pro
 }
 
 export type { UsherRequest, UsherResponse, UsherContext } from './types.ts';
+
+
+/** The model may not say the data is missing when the tools returned figures: that would be a false refusal.
+ *  Such wording is discarded and the instant answer is shown instead (found in a live check on 27 Nov 2026). */
+export function claimsMissing(text: string): boolean {
+  return /\b(cannot|can't|can not|unable to)\s+(answer|calculate|compute|determine|say)\b|\bdoes not (contain|exist|include|have)\b|\b(is|are) (missing|not available|unavailable)\b|\bno data\b|\bnot in the data\b/i.test(text);
+}
